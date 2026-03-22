@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mente Serena | Dra. Camila Rocha — Psicóloga Clínica</title>
+<meta name="description" content="Psicóloga clínica especializada em ansiedade, autoconhecimento e terapia cognitivo-comportamental. Atendimento presencial e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf8f4;
+  --offwhite:#f3f0eb;
+  --lav:#9b8ec4;
+  --lav-light:#c4b9e0;
+  --lav-pale:#ede9f6;
+  --sage:#8aab9a;
+  --dark:#2a2435;
+  --mid:#5a5270;
+  --text:#3d3650;
+  --line:rgba(155,142,196,.18);
+  --shadow:0 8px 40px rgba(42,36,53,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;transition:background .4s,box-shadow .4s;}
+nav.scrolled{background:rgba(250,248,244,.95);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(42,36,53,.07);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--dark);letter-spacing:.02em;}
+.nav-logo span{color:var(--lav);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:.88rem;font-weight:500;color:var(--mid);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover{color:var(--lav);}
+.nav-cta{background:var(--lav);color:#fff;padding:11px 26px;border-radius:50px;font-size:.84rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .3s,transform .2s;}
+.nav-cta:hover{background:var(--dark);transform:translateY(-1px);}
+.nav-ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+.nav-ham span{display:block;width:24px;height:2px;background:var(--dark);transition:.3s;}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--cream);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--dark);text-decoration:none;}
+.mob-menu a:hover{color:var(--lav);}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 6% 80px;gap:60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:var(--lav-pale);filter:blur(80px);opacity:.7;pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--lav-pale);border:1px solid var(--lav-light);padding:7px 16px;border-radius:50px;font-size:.78rem;font-weight:500;color:var(--lav);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px;}
+.hero-tag i{font-size:.9rem;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.4rem);font-weight:300;line-height:1.1;color:var(--dark);margin-bottom:20px;}
+.hero-title em{font-style:italic;color:var(--lav);}
+.hero-sub{font-size:1.05rem;font-weight:300;color:var(--mid);line-height:1.8;max-width:440px;margin-bottom:40px;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-prim{background:var(--lav);color:#fff;padding:15px 34px;border-radius:50px;font-size:.9rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:background .3s,transform .2s,box-shadow .3s;}
+.btn-prim:hover{background:var(--dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(155,142,196,.35);}
+.btn-sec{background:transparent;color:var(--lav);border:1.5px solid var(--lav);padding:15px 34px;border-radius:50px;font-size:.9rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.3s;}
+.btn-sec:hover{background:var(--lav-pale);}
+.hero-img{position:relative;display:flex;justify-content:center;}
+.hero-img-wrap{width:100%;max-width:460px;border-radius:30px 30px 120px 30px;overflow:hidden;position:relative;box-shadow:var(--shadow);}
+.hero-img-wrap img{width:100%;height:580px;object-fit:cover;display:block;}
+.hero-badge{position:absolute;bottom:32px;left:-24px;background:#fff;border-radius:16px;padding:16px 22px;box-shadow:0 8px 30px rgba(42,36,53,.12);display:flex;align-items:center;gap:14px;}
+.hero-badge-icon{width:44px;height:44px;border-radius:12px;background:var(--lav-pale);display:flex;align-items:center;justify-content:center;color:var(--lav);font-size:1.2rem;}
+.hero-badge-text strong{display:block;font-size:.94rem;font-weight:600;color:var(--dark);}
+.hero-badge-text span{font-size:.78rem;color:var(--mid);}
+.hero-badge2{position:absolute;top:40px;right:-20px;background:var(--lav);border-radius:16px;padding:14px 20px;box-shadow:0 8px 24px rgba(155,142,196,.35);color:#fff;text-align:center;}
+.hero-badge2 strong{display:block;font-size:1.4rem;font-family:'Cormorant Garamond',serif;}
+.hero-badge2 span{font-size:.75rem;opacity:.85;}
+
+/* STRIP */
+.strip{background:var(--dark);padding:18px 6%;display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;}
+.strip-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-size:.85rem;font-weight:300;letter-spacing:.06em;}
+.strip-item i{color:var(--lav-light);font-size:1.1rem;}
+
+/* SOBRE */
+.sobre{padding:110px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.sobre-img{position:relative;}
+.sobre-img-wrap{border-radius:20px 80px 20px 20px;overflow:hidden;box-shadow:var(--shadow);}
+.sobre-img-wrap img{width:100%;height:500px;object-fit:cover;display:block;}
+.sobre-deco{position:absolute;top:-24px;left:-24px;width:120px;height:120px;border:2px solid var(--lav-light);border-radius:20px 60px 20px 20px;z-index:-1;}
+.sobre-tag{font-size:.78rem;font-weight:600;color:var(--lav);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;}
+.sobre-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:300;line-height:1.2;color:var(--dark);margin-bottom:20px;}
+.sobre-title em{font-style:italic;color:var(--lav);}
+.sobre-text{font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.9;margin-bottom:30px;}
+.sobre-creds{display:flex;flex-direction:column;gap:12px;margin-bottom:36px;}
+.cred-item{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--text);}
+.cred-item i{color:var(--lav);font-size:1.05rem;flex-shrink:0;}
+
+/* ABORDAGENS */
+.abordagens{background:var(--offwhite);padding:110px 6%;}
+.sec-header{text-align:center;max-width:580px;margin:0 auto 64px;}
+.sec-tag{font-size:.78rem;font-weight:600;color:var(--lav);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:300;line-height:1.2;color:var(--dark);}
+.sec-title em{font-style:italic;color:var(--lav);}
+.sec-sub{font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.8;margin-top:14px;}
+.abord-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.abord-card{background:#fff;border-radius:20px;padding:36px 32px;box-shadow:0 4px 20px rgba(42,36,53,.06);transition:transform .3s,box-shadow .3s;cursor:default;}
+.abord-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(42,36,53,.1);}
+.abord-icon{width:56px;height:56px;border-radius:16px;background:var(--lav-pale);display:flex;align-items:center;justify-content:center;color:var(--lav);font-size:1.5rem;margin-bottom:24px;}
+.abord-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--dark);margin-bottom:12px;}
+.abord-text{font-size:.9rem;font-weight:300;color:var(--mid);line-height:1.8;}
+
+/* ESPECIALIDADES */
+.espec{padding:110px 6%;}
+.espec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:64px;}
+.espec-item{display:flex;align-items:flex-start;gap:20px;padding:28px;border:1px solid var(--line);border-radius:16px;transition:.3s;}
+.espec-item:hover{background:var(--lav-pale);border-color:var(--lav-light);}
+.espec-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--lav);opacity:.4;line-height:1;flex-shrink:0;}
+.espec-body h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--dark);margin-bottom:6px;}
+.espec-body p{font-size:.88rem;font-weight:300;color:var(--mid);line-height:1.7;}
+
+/* COMO FUNCIONA */
+.como{background:var(--dark);padding:110px 6%;}
+.como .sec-title,.como .sec-tag,.como .sec-sub{color:rgba(255,255,255,.9);}
+.como .sec-tag{color:var(--lav-light);}
+.como-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;}
+.step{text-align:center;}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:600;color:var(--lav-light);opacity:.3;line-height:1;margin-bottom:16px;}
+.step-icon{width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(155,142,196,.35);display:flex;align-items:center;justify-content:center;color:var(--lav-light);font-size:1.5rem;margin:0 auto 20px;}
+.step h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:#fff;margin-bottom:10px;}
+.step p{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.7;}
+
+/* DEPOIMENTOS */
+.depoi{background:var(--offwhite);padding:110px 6%;}
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;}
+.depoi-card{background:#fff;border-radius:20px;padding:36px 32px;box-shadow:0 4px 20px rgba(42,36,53,.06);}
+.depoi-stars{display:flex;gap:4px;color:#f0c94a;margin-bottom:20px;}
+.depoi-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--text);line-height:1.7;margin-bottom:24px;}
+.depoi-author{display:flex;align-items:center;gap:14px;}
+.depoi-avatar{width:44px;height:44px;border-radius:50%;background:var(--lav-pale);display:flex;align-items:center;justify-content:center;color:var(--lav);font-weight:600;font-size:1rem;flex-shrink:0;}
+.depoi-author strong{display:block;font-size:.92rem;color:var(--dark);}
+.depoi-author span{font-size:.8rem;color:var(--mid);}
+
+/* FAQ */
+.faq{padding:110px 6%;max-width:760px;margin:0 auto;}
+.faq-list{margin-top:64px;display:flex;flex-direction:column;gap:12px;}
+.faq-item{border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.faq-q{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:500;color:var(--dark);transition:.3s;}
+.faq-q:hover{background:var(--lav-pale);}
+.faq-q i{color:var(--lav);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 28px 22px;font-size:.92rem;font-weight:300;color:var(--mid);line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+
+/* AGENDAMENTO */
+.agenda{padding:110px 6%;background:var(--lav-pale);}
+.agenda-wrap{max-width:840px;margin:0 auto;background:#fff;border-radius:28px;padding:60px;box-shadow:var(--shadow);}
+.agenda-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:300;color:var(--dark);margin-bottom:10px;}
+.agenda-sub{font-size:.95rem;color:var(--mid);margin-bottom:40px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-full{grid-column:1/-1;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-group label{font-size:.82rem;font-weight:500;color:var(--dark);letter-spacing:.04em;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{padding:14px 18px;border:1.5px solid var(--line);border-radius:12px;font-family:'Jost',sans-serif;font-size:.95rem;color:var(--text);background:#faf8f4;transition:border .3s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--lav);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-modal-btns{margin-top:28px;display:flex;gap:14px;}
+.btn-form{background:var(--lav);color:#fff;padding:15px 36px;border-radius:50px;font-size:.9rem;font-weight:500;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-family:'Jost',sans-serif;transition:.3s;}
+.btn-form:hover{background:var(--dark);}
+.btn-form-wpp{background:#25d366;color:#fff;padding:15px 36px;border-radius:50px;font-size:.9rem;font-weight:500;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-family:'Jost',sans-serif;transition:.3s;}
+.btn-form-wpp:hover{background:#1ebe5c;}
+
+/* FOOTER */
+footer{background:var(--dark);padding:80px 6% 30px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px;}
+.footer-brand .nav-logo{color:#fff;font-size:1.6rem;}
+.footer-brand p{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.8;margin-top:16px;max-width:260px;}
+.footer-col h5{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul a{font-size:.9rem;color:rgba(255,255,255,.6);text-decoration:none;transition:color .3s;}
+.footer-col ul a:hover{color:var(--lav-light);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-bottom p{font-size:.82rem;color:rgba(255,255,255,.35);}
+.footer-soc{display:flex;gap:14px;}
+.soc-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:1rem;text-decoration:none;transition:.3s;}
+.soc-btn:hover{background:var(--lav);border-color:var(--lav);color:#fff;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;text-align:center;}
+  .hero-sub{max-width:100%;}
+  .hero-btns{justify-content:center;}
+  .hero-img{display:none;}
+  .sobre{grid-template-columns:1fr;}
+  .sobre-img{display:none;}
+  .abord-grid{grid-template-columns:1fr 1fr;}
+  .como-steps{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .nav-ham{display:flex;}
+  .hero{padding:100px 5% 60px;}
+  .strip{gap:30px;}
+  .abord-grid{grid-template-columns:1fr;}
+  .espec-grid{grid-template-columns:1fr;}
+  .como-steps{grid-template-columns:1fr 1fr;}
+  .depoi-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .agenda-wrap{padding:36px 24px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+@media(max-width:480px){
+  .como-steps{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;}
+  .form-modal-btns{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<a href="javascript:history.back()" style="position:fixed;top:20px;left:20px;z-index:9999;background:var(--lav);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(155,142,196,.3);transition:background .3s;" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Mente<span>Serena</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#abordagens">Abordagens</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#agendamento" class="nav-cta">Agendar Sessão</a>
+  <button class="nav-ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob"><button onclick="closeMob()" style="position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark);" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#sobre" onclick="closeMob()">Sobre</a>
+  <a href="#abordagens" onclick="closeMob()">Abordagens</a>
+  <a href="#especialidades" onclick="closeMob()">Especialidades</a>
+  <a href="#depoimentos" onclick="closeMob()">Depoimentos</a>
+  <a href="#agendamento" onclick="closeMob()">Agendar Sessão</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag"><i class="ri-mental-health-line"></i> Psicologia Clínica</div>
+    <h1 class="hero-title">Um espaço seguro<br>para <em>se reconectar</em><br>com você mesmo.</h1>
+    <p class="hero-sub">Atendimento psicológico especializado em ansiedade, autoconhecimento e bem-estar emocional. Presencial em Recife e online para todo o Brasil.</p>
+    <div class="hero-btns">
+      <a href="#agendamento" class="btn-prim"><i class="ri-calendar-line"></i> Agendar Primeira Sessão</a>
+      <a href="#sobre" class="btn-sec"><i class="ri-user-heart-line"></i> Conhecer a Psicóloga</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&h=1000&fit=crop&crop=face" alt="Dra. Camila Rocha">
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-icon"><i class="ri-award-line"></i></div>
+      <div class="hero-badge-text">
+        <strong>CRP 06/123456</strong>
+        <span>Registro Ativo CRP</span>
+      </div>
+    </div>
+    <div class="hero-badge2">
+      <strong>8+</strong>
+      <span>Anos de<br>experiência</span>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><i class="ri-map-pin-line"></i> Atendimento Presencial — Recife, PE</div>
+  <div class="strip-item"><i class="ri-video-line"></i> Atendimento Online — Todo o Brasil</div>
+  <div class="strip-item"><i class="ri-time-line"></i> Seg a Sáb · 8h às 20h</div>
+  <div class="strip-item"><i class="ri-shield-check-line"></i> Sigilo e Ética Profissional</div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-img">
+    <div class="sobre-img-wrap">
+      <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=700&h=900&fit=crop" alt="Consultório">
+    </div>
+    <div class="sobre-deco"></div>
+  </div>
+  <div class="sobre-content">
+    <div class="sobre-tag">Sobre mim</div>
+    <h2 class="sobre-title">Dra. Camila Rocha,<br><em>Psicóloga Clínica</em></h2>
+    <p class="sobre-text">Sou psicóloga clínica com oito anos de experiência, apaixonada por ajudar pessoas a reencontrarem o equilíbrio emocional e viverem com mais leveza. Minha prática é baseada na escuta genuína e em técnicas comprovadas pela ciência.</p>
+    <p class="sobre-text">Acredito que cada pessoa carrega dentro de si os recursos necessários para superar seus desafios. Meu papel é ser a ponte que facilita essa reconexão consigo mesmo.</p>
+    <div class="sobre-creds">
+      <div class="cred-item"><i class="ri-graduation-cap-line"></i> Psicologia — Universidade Federal de Pernambuco (UFPE)</div>
+      <div class="cred-item"><i class="ri-award-line"></i> Especialização em TCC — Instituto Beck (SP)</div>
+      <div class="cred-item"><i class="ri-heart-pulse-line"></i> Formação em Mindfulness — MBSR</div>
+      <div class="cred-item"><i class="ri-group-line"></i> Mais de 1.200 pacientes atendidos</div>
+    </div>
+    <a href="#agendamento" class="btn-prim"><i class="ri-calendar-line"></i> Agendar uma Conversa</a>
+  </div>
+</section>
+
+<!-- ABORDAGENS -->
+<section class="abordagens" id="abordagens">
+  <div class="sec-header">
+    <div class="sec-tag">Como trabalho</div>
+    <h2 class="sec-title">Abordagens <em>terapêuticas</em></h2>
+    <p class="sec-sub">Utilizo uma combinação de abordagens baseadas em evidências para oferecer um atendimento personalizado às suas necessidades.</p>
+  </div>
+  <div class="abord-grid">
+    <div class="abord-card">
+      <div class="abord-icon"><i class="ri-brain-line"></i></div>
+      <div class="abord-title">Terapia Cognitivo-Comportamental</div>
+      <p class="abord-text">A TCC trabalha a relação entre pensamentos, emoções e comportamentos. Identificamos padrões que causam sofrimento e construímos novas formas de reagir ao mundo.</p>
+    </div>
+    <div class="abord-card">
+      <div class="abord-icon"><i class="ri-focus-3-line"></i></div>
+      <div class="abord-title">Mindfulness & Atenção Plena</div>
+      <p class="abord-text">Práticas de meditação e presença para reduzir a ansiedade, diminuir o estresse e cultivar uma relação mais gentil e consciente com seus pensamentos.</p>
+    </div>
+    <div class="abord-card">
+      <div class="abord-icon"><i class="ri-seedling-line"></i></div>
+      <div class="abord-title">Psicologia Positiva</div>
+      <p class="abord-text">Foco no desenvolvimento das forças pessoais, resiliência e bem-estar. Trabalhamos para identificar e potencializar o que há de melhor em você.</p>
+    </div>
+    <div class="abord-card">
+      <div class="abord-icon"><i class="ri-heart-2-line"></i></div>
+      <div class="abord-title">Terapia de Aceitação e Compromisso</div>
+      <p class="abord-text">A ACT ensina a aceitar pensamentos difíceis sem lutar contra eles, direcionando energia para ações alinhadas com seus valores mais profundos.</p>
+    </div>
+    <div class="abord-card">
+      <div class="abord-icon"><i class="ri-user-heart-line"></i></div>
+      <div class="abord-title">Abordagem Humanista</div>
+      <p class="abord-text">Centrada na pessoa, essa abordagem valoriza sua autonomia e potencial de crescimento. O relacionamento terapêutico é a base da transformação.</p>
+    </div>
+    <div class="abord-card">
+      <div class="abord-icon"><i class="ri-mental-health-line"></i></div>
+      <div class="abord-title">Neuropsicologia Aplicada</div>
+      <p class="abord-text">Compreendendo como o cérebro influencia emoções e comportamentos, utilizamos esse conhecimento para criar intervenções mais precisas e eficazes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section class="espec" id="especialidades">
+  <div class="sec-header">
+    <div class="sec-tag">Áreas de atuação</div>
+    <h2 class="sec-title">O que posso <em>te ajudar</em></h2>
+    <p class="sec-sub">Atendo diversas demandas emocionais com cuidado, ética e técnica comprovada.</p>
+  </div>
+  <div class="espec-grid">
+    <div class="espec-item">
+      <div class="espec-num">01</div>
+      <div class="espec-body">
+        <h4>Ansiedade e Síndrome do Pânico</h4>
+        <p>Tratamento de transtornos de ansiedade, ataques de pânico, fobias e preocupações excessivas que afetam a qualidade de vida.</p>
+      </div>
+    </div>
+    <div class="espec-item">
+      <div class="espec-num">02</div>
+      <div class="espec-body">
+        <h4>Depressão e Humor</h4>
+        <p>Acompanhamento especializado para episódios depressivos, melancolia, desmotivação e recuperação da alegria de viver.</p>
+      </div>
+    </div>
+    <div class="espec-item">
+      <div class="espec-num">03</div>
+      <div class="espec-body">
+        <h4>Autoestima e Autoconhecimento</h4>
+        <p>Fortalecimento da identidade, desenvolvimento de autoconfiança e uma relação mais compassiva com você mesmo.</p>
+      </div>
+    </div>
+    <div class="espec-item">
+      <div class="espec-num">04</div>
+      <div class="espec-body">
+        <h4>Relacionamentos e Vínculos</h4>
+        <p>Padrões relacionais, dificuldades na comunicação, relacionamentos afetivos e familiares, codependência emocional.</p>
+      </div>
+    </div>
+    <div class="espec-item">
+      <div class="espec-num">05</div>
+      <div class="espec-body">
+        <h4>Estresse Ocupacional e Burnout</h4>
+        <p>Esgotamento profissional, dificuldade em estabelecer limites, pressão no trabalho e retomada do equilíbrio vida-carreira.</p>
+      </div>
+    </div>
+    <div class="espec-item">
+      <div class="espec-num">06</div>
+      <div class="espec-body">
+        <h4>Luto e Perdas</h4>
+        <p>Apoio no processo de luto por perdas de pessoas queridas, relacionamentos, empregos ou fases de vida.</p>
+      </div>
+    </div>
+    <div class="espec-item">
+      <div class="espec-num">07</div>
+      <div class="espec-body">
+        <h4>Desenvolvimento Pessoal</h4>
+        <p>Para quem deseja crescer, se conhecer melhor e construir uma vida mais alinhada com seus valores e objetivos.</p>
+      </div>
+    </div>
+    <div class="espec-item">
+      <div class="espec-num">08</div>
+      <div class="espec-body">
+        <h4>Fobia Social e Timidez</h4>
+        <p>Superação do medo de julgamento, dificuldades de socialização, vergonha e insegurança em contextos sociais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como" id="como">
+  <div class="sec-header">
+    <div class="sec-tag">Processo terapêutico</div>
+    <h2 class="sec-title" style="color:#fff;">Como funciona<br><em style="color:var(--lav-light);">o atendimento</em></h2>
+    <p class="sec-sub" style="color:rgba(255,255,255,.55);">Um caminho simples e acolhedor para começar sua jornada de transformação.</p>
+  </div>
+  <div class="como-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon"><i class="ri-calendar-check-line"></i></div>
+      <h4>Agende sua Sessão</h4>
+      <p>Escolha o horário que melhor se encaixa na sua rotina. Presencial em Recife ou online.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon"><i class="ri-chat-heart-line"></i></div>
+      <h4>Primeira Conversa</h4>
+      <p>Uma sessão inicial para nos conhecermos, entender suas necessidades e alinhar expectativas.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon"><i class="ri-route-line"></i></div>
+      <h4>Plano Terapêutico</h4>
+      <p>Criamos juntos um plano personalizado com objetivos claros para o seu processo terapêutico.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon"><i class="ri-sparkling-2-line"></i></div>
+      <h4>Transformação Real</h4>
+      <p>Sessões regulares com acompanhamento contínuo e resultados que se refletem na sua vida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoi" id="depoimentos">
+  <div class="sec-header">
+    <div class="sec-tag">Depoimentos</div>
+    <h2 class="sec-title">O que dizem<br><em>meus pacientes</em></h2>
+    <p class="sec-sub">Histórias reais de transformação e crescimento pessoal.</p>
+  </div>
+  <div class="depoi-grid">
+    <div class="depoi-card">
+      <div class="depoi-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+      <p class="depoi-text">"Depois de meses lutando contra a ansiedade, finalmente encontrei um lugar seguro para me trabalhar. A Dra. Camila tem uma escuta incrível e me ajudou a entender meus padrões."</p>
+      <div class="depoi-author">
+        <div class="depoi-avatar">M</div>
+        <div>
+          <strong>Mariana S.</strong>
+          <span>Paciente há 1 ano</span>
+        </div>
+      </div>
+    </div>
+    <div class="depoi-card">
+      <div class="depoi-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+      <p class="depoi-text">"O processo foi revelador. Entrei pensando que precisava resolver um problema específico e acabei descobrindo coisas sobre mim que nunca tinha percebido. Gratidão eterna."</p>
+      <div class="depoi-author">
+        <div class="depoi-avatar">R</div>
+        <div>
+          <strong>Rafael M.</strong>
+          <span>Paciente há 8 meses</span>
+        </div>
+      </div>
+    </div>
+    <div class="depoi-card">
+      <div class="depoi-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div>
+      <p class="depoi-text">"Estava em burnout total quando comecei. Hoje me sinto capaz de estabelecer limites e priorizar minha saúde. O atendimento online funcionou perfeitamente para minha rotina."</p>
+      <div class="depoi-author">
+        <div class="depoi-avatar">J</div>
+        <div>
+          <strong>Juliana P.</strong>
+          <span>Paciente há 6 meses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="sec-header">
+    <div class="sec-tag">Dúvidas frequentes</div>
+    <h2 class="sec-title">Perguntas <em>comuns</em></h2>
+    <p class="sec-sub">Tire suas dúvidas antes de agendar sua sessão.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+        <span>Como sei se preciso de terapia?</span><i class="ri-add-line"></i>
+      </div>
+      <div class="faq-a">Qualquer pessoa pode se beneficiar da terapia, independente da intensidade dos seus desafios. Se você sente que algo te pesa, que quer se conhecer melhor, ou que precisa de um espaço seguro para se expressar, isso já é razão suficiente para começar.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+        <span>Qual é a frequência ideal das sessões?</span><i class="ri-add-line"></i>
+      </div>
+      <div class="faq-a">Geralmente, recomendo sessões semanais no início do processo. Com o tempo e conforme as demandas, podemos espaçar para quinzenal. Cada caso é avaliado individualmente na primeira sessão.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+        <span>O atendimento online é tão eficaz quanto o presencial?</span><i class="ri-add-line"></i>
+      </div>
+      <div class="faq-a">Sim! Pesquisas mostram que a terapia online tem eficácia equivalente ao atendimento presencial. O importante é ter um ambiente privado e confortável durante as sessões. Muitos pacientes preferem o online pela praticidade.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+        <span>Minha identidade é mantida em sigilo?</span><i class="ri-add-line"></i>
+      </div>
+      <div class="faq-a">Absolutamente. O sigilo profissional é um dever ético garantido pelo Código de Ética do Psicólogo. Tudo o que for compartilhado na terapia é completamente confidencial, salvo situações previstas em lei.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+        <span>Você aceita convênio ou plano de saúde?</span><i class="ri-add-line"></i>
+      </div>
+      <div class="faq-a">No momento atendo de forma particular. Posso fornecer recibo para reembolso caso seu plano de saúde ofereça essa possibilidade. Entre em contato para verificar os valores e formas de pagamento.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this.parentElement)">
+        <span>Como é a primeira sessão?</span><i class="ri-add-line"></i>
+      </div>
+      <div class="faq-a">A primeira sessão é uma conversa tranquila onde nos conhecemos. Você conta um pouco sobre você, o que te trouxe até aqui e o que espera da terapia. Não há pressão — é um espaço completamente seguro e sem julgamentos.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section class="agenda" id="agendamento">
+  <div class="agenda-wrap">
+    <div class="sec-tag">Agende sua sessão</div>
+    <h2 class="agenda-title">Dê o primeiro passo<br>para o seu bem-estar</h2>
+    <p class="agenda-sub">Preencha o formulário e entrarei em contato para confirmar o horário.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" id="fNome" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input type="tel" id="fTel" placeholder="(81) 9 0000-0000">
+      </div>
+      <div class="form-group">
+        <label>Modalidade</label>
+        <select id="fMod">
+          <option value="">Selecione</option>
+          <option>Presencial — Recife, PE</option>
+          <option>Online — Videochamada</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Horário preferido</label>
+        <select id="fHor">
+          <option value="">Selecione</option>
+          <option>Manhã (8h–12h)</option>
+          <option>Tarde (12h–17h)</option>
+          <option>Noite (17h–20h)</option>
+        </select>
+      </div>
+      <div class="form-group form-full">
+        <label>O que te trouxe até aqui? (opcional)</label>
+        <textarea id="fMsg" placeholder="Pode compartilhar um pouco sobre o que está sentindo ou o que busca na terapia..."></textarea>
+      </div>
+    </div>
+    <div class="form-modal-btns">
+      <button class="btn-form-wpp" onclick="enviarWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+      <button class="btn-form" onclick="enviarEmail()"><i class="ri-mail-line"></i> Enviar por E-mail</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Mente<span style="color:var(--lav-light)">Serena</span></div>
+      <p>Psicologia clínica com escuta genuína, ciência e cuidado. Um espaço seguro para sua jornada de autoconhecimento.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navegação</h5>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#abordagens">Abordagens</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Atendimento</h5>
+      <ul>
+        <li><a href="#">Presencial — Recife</a></li>
+        <li><a href="#">Online — Brasil</a></li>
+        <li><a href="#">Seg a Sáb</a></li>
+        <li><a href="#">8h às 20h</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="https://wa.me/5581996273630">(81) 9 9627-3630</a></li>
+        <li><a href="mailto:camila@menteserena.com.br">camila@menteserena.com.br</a></li>
+        <li><a href="#">CRP 06/123456</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Mente Serena · Dra. Camila Rocha CRP 06/123456 · Todos os direitos reservados. Desenvolvido pela TechCoDesign.</p>
+    <div class="footer-soc">
+      <a href="#" class="soc-btn"><i class="ri-instagram-line"></i></a>
+      <a href="#" class="soc-btn"><i class="ri-whatsapp-line"></i></a>
+      <a href="#" class="soc-btn"><i class="ri-linkedin-line"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" style="position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;" aria-label="Fale pelo WhatsApp" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform=''"><i class="ri-whatsapp-line"></i></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('navbar');
+  window.addEventListener('scroll',function(){
+    nav.classList.toggle('scrolled',window.scrollY>60);
+  });
+  var ham=document.getElementById('ham');
+  var mob=document.getElementById('mob');
+  ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+  window.closeMob=function(){mob.classList.remove('open');document.body.style.overflow='';};
+  window.toggleFaq=function(item){
+    var open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
+    if(!open)item.classList.add('open');
+  };
+  window.enviarWpp=function(){
+    var nome=document.getElementById('fNome').value.trim();
+    var tel=document.getElementById('fTel').value.trim();
+    var mod=document.getElementById('fMod').value;
+    var hor=document.getElementById('fHor').value;
+    var msg=document.getElementById('fMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var texto='*🌿 Solicitação de Agendamento — Mente Serena*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')
+      +(hor?'%0A*Horário preferido:* '+encodeURIComponent(hor):'')
+      +(msg?'%0A%0A*Sobre o que estou buscando:*%0A'+encodeURIComponent(msg):'')
+      +'%0A%0A_Aguardo seu retorno. Obrigado(a)!_';
+    window.open('https://wa.me/5581996273630?text='+texto,'_blank');
+  };
+  window.enviarEmail=function(){
+    var nome=document.getElementById('fNome').value.trim();
+    var tel=document.getElementById('fTel').value.trim();
+    var msg=document.getElementById('fMsg').value.trim();
+      
+    </body>
+    </html>

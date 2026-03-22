@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Isabela Fontes | Nutrição Feminina & Saúde da Mulher · Recife PE</title>
+<meta name="description" content="Nutricionista especializada em saúde feminina: SOP, ciclo menstrual, gestação, menopausa e emagrecimento hormonal. Recife e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --rose:#c4546a;
+  --rose-light:#e8899a;
+  --rose-pale:#fdf0f3;
+  --blush:#f7dde4;
+  --cream:#fdf8f9;
+  --dark:#2a1520;
+  --mid:#7a4a58;
+  --gray:#9a7080;
+  --border:#eecdd5;
+  --white:#fff;
+  --shadow:0 8px 40px rgba(42,21,32,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Mulish',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+
+.btn-voltar{position:fixed;top:20px;left:20px;z-index:9999;background:var(--rose);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(196,84,106,.35);transition:background .3s;}
+.btn-voltar:hover{background:#a83e54;}
+
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;transition:.4s;}
+nav.scrolled{background:rgba(253,248,249,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(42,21,32,.07);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--dark);text-decoration:none;letter-spacing:.02em;}
+.nav-logo span{color:var(--rose);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:.86rem;font-weight:500;color:var(--gray);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--rose);}
+.nav-btn{background:var(--rose);color:#fff;padding:11px 26px;border-radius:50px;font-size:.85rem;font-weight:600;text-decoration:none;transition:.3s;}
+.nav-btn:hover{background:#a83e54;}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.ham span{width:22px;height:2px;background:var(--dark);border-radius:2px;display:block;transition:.3s;}
+.mob{display:none;position:fixed;inset:0;background:var(--cream);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mob.open{display:flex;}
+.mob a{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--dark);text-decoration:none;transition:color .3s;}
+.mob a:hover{color:var(--rose);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark);}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;padding-top:5rem;background:var(--cream);}
+.hero-left{padding:6rem 3rem 5rem 8%;display:flex;flex-direction:column;justify-content:center;}
+.hero-pre{font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:1.5rem;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:400;line-height:1.15;margin-bottom:1.5rem;color:var(--dark);}
+.hero-title em{color:var(--rose);font-style:italic;}
+.hero-divider{width:60px;height:1.5px;background:var(--rose);margin-bottom:1.5rem;}
+.hero-sub{font-size:.97rem;color:var(--gray);line-height:1.9;max-width:420px;margin-bottom:2.5rem;font-weight:300;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-rose{background:var(--rose);color:#fff;padding:14px 30px;border-radius:50px;font-size:.88rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-rose:hover{background:#a83e54;transform:translateY(-2px);}
+.btn-out{background:transparent;color:var(--rose);border:1.5px solid var(--rose);padding:14px 30px;border-radius:50px;font-size:.88rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-out:hover{background:var(--rose);color:#fff;}
+.hero-stats{display:flex;gap:32px;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;}
+.hs-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;color:var(--rose);display:block;line-height:1;}
+.hs-lbl{font-size:.72rem;color:var(--gray);letter-spacing:.5px;margin-top:.2rem;}
+.hero-right{background:var(--blush);position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;min-height:560px;display:block;}
+.hero-right::before{content:'';position:absolute;inset:0;background:rgba(196,84,106,.06);z-index:1;}
+
+/* SEÇÕES */
+section{padding:100px 6%;}
+.sec-inner{max-width:1100px;margin:0 auto;}
+.sec-tag{font-size:.72rem;font-weight:700;color:var(--rose);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;}
+.sec-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:400;line-height:1.2;color:var(--dark);margin-bottom:16px;}
+.sec-h em{color:var(--rose);font-style:italic;}
+.sec-sub{font-size:.95rem;color:var(--gray);line-height:1.8;font-weight:300;}
+.center{text-align:center;}
+.center .sec-sub{max-width:560px;margin:0 auto 56px;}
+.bg-white{background:var(--white);}
+.bg-blush{background:var(--blush);}
+
+/* SOBRE */
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.sobre-img{position:relative;}
+.sobre-img-wrap{border-radius:4px;overflow:hidden;box-shadow:var(--shadow);}
+.sobre-img-wrap img{width:100%;height:520px;object-fit:cover;display:block;}
+.sobre-img::before{content:'';position:absolute;top:20px;left:20px;right:-20px;bottom:-20px;border:1.5px solid var(--rose);border-radius:4px;z-index:-1;}
+.creds{margin:20px 0;display:flex;flex-direction:column;gap:12px;}
+.cred{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--gray);}
+.cred i{color:var(--rose);flex-shrink:0;}
+
+/* CICLO */
+.ciclo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;}
+.fase{border-radius:16px;padding:28px 22px;text-align:center;transition:.3s;}
+.fase:hover{transform:translateY(-4px);}
+.fase-emoji{font-size:2rem;margin-bottom:12px;}
+.fase-nome{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--dark);margin-bottom:8px;}
+.fase-dias{font-size:.75rem;font-weight:700;color:var(--rose);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;}
+.fase-desc{font-size:.82rem;color:var(--gray);line-height:1.65;}
+.fase-1{background:#fde8f0;}
+.fase-2{background:#fdf0e8;}
+.fase-3{background:#e8fde8;}
+.fase-4{background:#e8edf8;}
+
+/* ESPECIALIDADES */
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:56px;}
+.spec-card{border:1.5px solid var(--border);border-radius:16px;padding:28px;transition:.3s;background:var(--white);}
+.spec-card:hover{border-color:var(--rose);box-shadow:0 12px 40px rgba(196,84,106,.1);}
+.spec-icon{width:48px;height:48px;background:var(--rose-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:1.2rem;margin-bottom:16px;}
+.spec-card h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--dark);margin-bottom:8px;}
+.spec-card p{font-size:.84rem;color:var(--gray);line-height:1.65;}
+
+/* DEPOIMENTOS */
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.dcard{background:var(--rose-pale);border-radius:16px;padding:28px;}
+.dcard-quote{font-size:2rem;color:var(--rose);opacity:.3;font-family:'Cormorant Garamond',serif;line-height:1;margin-bottom:12px;}
+.dcard-text{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--dark);line-height:1.7;margin-bottom:18px;}
+.dcard-name{font-size:.88rem;font-weight:700;color:var(--dark);}
+.dcard-info{font-size:.75rem;color:var(--gray);}
+
+/* FAQ */
+.faq-list{max-width:740px;margin:48px auto 0;display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:var(--white);border-radius:12px;overflow:hidden;border:1px solid var(--border);}
+.faq-q{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;font-size:.93rem;color:var(--dark);user-select:none;}
+.faq-q:hover{background:var(--rose-pale);}
+.faq-q i{color:var(--rose);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 24px 20px;font-size:.9rem;color:var(--gray);line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+
+/* CONTATO */
+.contato-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start;margin-top:56px;}
+.ci-item{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.ci-icon{width:40px;height:40px;background:var(--rose-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--rose);flex-shrink:0;}
+.ci-label{font-size:.72rem;font-weight:700;color:var(--dark);display:block;letter-spacing:.06em;text-transform:uppercase;}
+.ci-text{font-size:.88rem;color:var(--gray);}
+.form-box{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:40px;box-shadow:var(--shadow);}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.fg label{font-size:.72rem;font-weight:700;color:var(--dark);letter-spacing:.06em;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:'Mulish',sans-serif;font-size:.93rem;color:var(--dark);background:var(--cream);transition:border .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--rose);}
+.fg textarea{resize:vertical;min-height:80px;}
+.btn-wpp{width:100%;background:#25d366;color:#fff;padding:15px;border-radius:50px;font-family:'Mulish',sans-serif;font-size:.95rem;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.3s;margin-top:8px;}
+.btn-wpp:hover{background:#1da851;}
+
+footer{background:var(--dark);padding:64px 6% 28px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.foot-brand p{font-size:.88rem;color:rgba(255,255,255,.4);line-height:1.8;margin-top:14px;max-width:240px;}
+.foot-col h5{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col ul a{font-size:.88rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s;}
+.foot-col ul a:hover{color:var(--rose-light);}
+.foot-bot{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-bot p{font-size:.78rem;color:rgba(255,255,255,.25);}
+.soc-row{display:flex;gap:10px;}
+.soc-a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);text-decoration:none;transition:.3s;}
+.soc-a:hover{background:var(--rose);border-color:var(--rose);color:#fff;}
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:7rem 6% 4rem;}
+  .sobre-grid{grid-template-columns:1fr;}
+  .sobre-img{display:none;}
+  .ciclo-grid{grid-template-columns:1fr 1fr;}
+  .depoi-grid{grid-template-columns:1fr 1fr;}
+  .contato-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-btn{display:none;}
+  .ham{display:flex;}
+  .ciclo-grid{grid-template-columns:1fr 1fr;}
+  .depoi-grid{grid-template-columns:1fr;}
+  .spec-grid{grid-template-columns:1fr 1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .foot-bot{flex-direction:column;text-align:center;}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column;}
+  .ciclo-grid{grid-template-columns:1fr;}
+  .spec-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<a href="javascript:history.back()" class="btn-voltar" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+<nav id="nav" aria-label="Navegação principal">
+  <a href="#" class="nav-logo">Isabela <span>Fontes</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#ciclo">Ciclo Menstrual</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-btn">Agendar Consulta</a>
+  <button class="ham" id="ham" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob" id="mob" role="dialog" aria-label="Menu mobile">
+  <button class="mob-close" id="mob-close" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#sobre" onclick="cM()">Sobre</a>
+  <a href="#ciclo" onclick="cM()">Ciclo Menstrual</a>
+  <a href="#especialidades" onclick="cM()">Especialidades</a>
+  <a href="#depoimentos" onclick="cM()">Depoimentos</a>
+  <a href="#contato" onclick="cM()">Agendar</a>
+</div>
+
+<!-- HERO -->
+<div class="hero" aria-label="Apresentação">
+  <div class="hero-left">
+    <p class="hero-pre">Nutricionista · CRN 1/34567 · Saúde Feminina</p>
+    <h1 class="hero-title">Nutrição que <em>respeita</em><br>seu corpo e<br>seu ciclo.</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Especializada em saúde feminina: SOP, endometriose, emagrecimento hormonal, gestação e menopausa. Cuidado que vai além da dieta.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-rose"><i class="ri-calendar-line"></i> Agendar Consulta</a>
+      <a href="#sobre" class="btn-out"><i class="ri-arrow-down-line"></i> Conheça meu trabalho</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="hs-num">9+</span><span class="hs-lbl">Anos de prática</span></div>
+      <div><span class="hs-num">600+</span><span class="hs-lbl">Mulheres atendidas</span></div>
+      <div><span class="hs-num">100%</span><span class="hs-lbl">Foco feminino</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1607748862156-7c548e7e98f4?w=800&h=1000&fit=crop&auto=format" alt="Dra. Isabela Fontes — Nutricionista" loading="eager">
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre" class="bg-white">
+  <div class="sec-inner">
+    <div class="sobre-grid">
+      <div class="sobre-img">
+        <div class="sobre-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=700&h=800&fit=crop&auto=format" alt="Consultório da Dra. Isabela" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <div class="sec-tag">Sobre mim</div>
+        <h2 class="sec-h">Olá, sou a <em>Dra. Isabela!</em></h2>
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.9;margin-bottom:14px;">Sou nutricionista com 9 anos de experiência dedicados exclusivamente à saúde feminina. Entendo que o corpo da mulher é cíclico, hormonal e único — e que qualquer abordagem nutricional precisa respeitar isso.</p>
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.9;">Meu trabalho vai além de cardápios: é sobre equilíbrio hormonal, relação com o alimento e qualidade de vida em cada fase da vida feminina.</p>
+        <div class="creds">
+          <div class="cred"><i class="ri-graduation-cap-line"></i> Nutrição — UFPE (2015)</div>
+          <div class="cred"><i class="ri-award-line"></i> Especialização em Nutrição Funcional Feminina</div>
+          <div class="cred"><i class="ri-heart-line"></i> Formação em Nutrição na Gestação e Lactação</div>
+          <div class="cred"><i class="ri-id-card-line"></i> CRN 1/34567 — Ativo</div>
+        </div>
+        <a href="#contato" class="btn-rose" style="width:fit-content;margin-top:20px;display:inline-flex;"><i class="ri-calendar-line"></i> Agendar consulta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUTRIÇÃO NO CICLO -->
+<section id="ciclo">
+  <div class="sec-inner">
+    <div class="center">
+      <div class="sec-tag">Nutrição sincronizada</div>
+      <h2 class="sec-h">Alimentação respeitando <em>seu ciclo</em></h2>
+      <p class="sec-sub">Cada fase do ciclo menstrual tem necessidades nutricionais específicas. Aprenda a comer de acordo com seu corpo.</p>
+    </div>
+    <div class="ciclo-grid">
+      <div class="fase fase-1"><div class="fase-emoji">🌸</div><div class="fase-nome">Menstrual</div><div class="fase-dias">Dias 1–5</div><p class="fase-desc">Foco em ferro, vitamina C e alimentos anti-inflamatórios para reduzir cólicas e repor perdas.</p></div>
+      <div class="fase fase-2"><div class="fase-emoji">☀️</div><div class="fase-nome">Folicular</div><div class="fase-dias">Dias 6–13</div><p class="fase-desc">Energia alta — ideal para carboidratos complexos e alimentos que suportam o aumento de estrogênio.</p></div>
+      <div class="fase fase-3"><div class="fase-emoji">🌕</div><div class="fase-nome">Ovulatória</div><div class="fase-dias">Dias 14–16</div><p class="fase-desc">Pico de energia. Alimentos com zinco e antioxidantes para apoiar a ovulação e a fertilidade.</p></div>
+      <div class="fase fase-4"><div class="fase-emoji">🌙</div><div class="fase-nome">Lútea</div><div class="fase-dias">Dias 17–28</div><p class="fase-desc">Magnésio, cálcio e triptofano para reduzir TPM, ansiedade e compulsão alimentar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades" class="bg-white">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Especialidades</div><h2 class="sec-h">Cuido de <em>você em cada fase</em></h2></div>
+    <div class="spec-grid">
+      <div class="spec-card"><div class="spec-icon"><i class="ri-women-line"></i></div><h4>SOP & Endometriose</h4><p>Protocolo nutricional para reduzir inflamação, equilibrar hormônios e aliviar sintomas.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-heart-pulse-line"></i></div><h4>Emagrecimento Hormonal</h4><p>Estratégias específicas para mulheres que não conseguem emagrecer devido ao desequilíbrio hormonal.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-seedling-line"></i></div><h4>Gestação & Pós-parto</h4><p>Acompanhamento nutricional completo durante e após a gestação, incluindo apoio à amamentação.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-fire-line"></i></div><h4>Menopausa</h4><p>Nutrição para controle de ondas de calor, ganho de peso e proteção cardiovascular na menopausa.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-mental-health-line"></i></div><h4>Nutrição & Emoções</h4><p>Relação entre alimentação, ansiedade, humor e comportamento alimentar emocional.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-scales-3-line"></i></div><h4>Reeducação Alimentar</h4><p>Transformação sustentável dos hábitos alimentares sem dietas restritivas ou culpa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" class="bg-blush">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Depoimentos</div><h2 class="sec-h">Mulheres que <em>transformaram</em> sua saúde</h2></div>
+    <div class="depoi-grid">
+      <div class="dcard"><div class="dcard-quote">"</div><p class="dcard-text">A Dra. Isabela foi a única profissional que entendeu meu corpo com SOP. Emagreci 8kg sem dieta restritiva e a TPM praticamente sumiu.</p><div class="dcard-name">Mariana C., 29 anos</div><div class="dcard-info">Paciente há 7 meses</div></div>
+      <div class="dcard"><div class="dcard-quote">"</div><p class="dcard-text">O acompanhamento na gestação foi incrível. Me senti segura e bem nutrida durante os 9 meses. Recomendo para qualquer gestante!</p><div class="dcard-name">Priscila M., 33 anos</div><div class="dcard-info">Paciente durante a gestação</div></div>
+      <div class="dcard"><div class="dcard-quote">"</div><p class="dcard-text">Depois dos 45 anos, com a menopausa chegando, meu corpo mudou completamente. A Dra. Isabela me ajudou a entender e adaptar minha alimentação.</p><div class="dcard-name">Sandra O., 47 anos</div><div class="dcard-info">Paciente há 1 ano</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Dúvidas</div><h2 class="sec-h">Perguntas <em>frequentes</em></h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>A nutrição sincronizada com o ciclo funciona?</span><i class="ri-add-line"></i></div><div class="faq-a">Sim. Pesquisas mostram que adaptar a alimentação às fases do ciclo menstrual pode reduzir sintomas de TPM, melhorar energia, humor e facilitar o emagrecimento em mulheres com resistência hormonal.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Atende mulheres com SOP e endometriose?</span><i class="ri-add-line"></i></div><div class="faq-a">Sim, tenho formação específica nestas condições. O protocolo nutricional para SOP e endometriose é focado em redução da inflamação, equilíbrio hormonal e melhora da qualidade de vida.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Posso ser atendida durante a gestação?</span><i class="ri-add-line"></i></div><div class="faq-a">Sim! Tenho formação em nutrição materno-infantil. O acompanhamento durante a gestação é seguro, personalizado e focado na saúde da mãe e do bebê.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Como funciona o atendimento online?</span><i class="ri-add-line"></i></div><div class="faq-a">As consultas são por videochamada com a mesma qualidade do presencial. Você recebe o plano alimentar digital e tem suporte por WhatsApp entre as sessões.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="bg-white">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Contato</div><h2 class="sec-h">Vamos cuidar da <em>sua saúde?</em></h2></div>
+    <div class="contato-grid">
+      <div>
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.8;margin-bottom:28px;">Atendo presencialmente em Recife e online para todo o Brasil. Primeira consulta com avaliação completa e plano personalizado.</p>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-whatsapp-line"></i></div><div><span class="ci-label">WhatsApp</span><span class="ci-text">(81) 9 9627-3630</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-mail-line"></i></div><div><span class="ci-label">E-mail</span><span class="ci-text">isabela@isabelafontes.com.br</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-map-pin-line"></i></div><div><span class="ci-label">Consultório</span><span class="ci-text">Rua Padre Carapuceiro, 300 · Boa Viagem · Recife – PE</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-time-line"></i></div><div><span class="ci-label">Horários</span><span class="ci-text">Seg–Sex: 8h–19h · Sáb: 8h–13h</span></div></div>
+      </div>
+      <div class="form-box">
+        <div class="fg"><label>Nome Completo</label><input type="text" id="cNome" placeholder="Seu nome"></div>
+        <div class="fg"><label>WhatsApp</label><input type="tel" id="cTel" placeholder="(81) 9 9999-9999"></div>
+        <div class="fg"><label>Principal demanda</label>
+          <select id="cDem"><option value="">Selecione...</option><option>SOP / Endometriose</option><option>Emagrecimento Hormonal</option><option>Gestação / Amamentação</option><option>Menopausa</option><option>TPM / Ciclo Menstrual</option><option>Reeducação Alimentar</option><option>Outro</option></select>
+        </div>
+        <div class="fg"><label>Modalidade</label>
+          <select id="cMod"><option value="">Selecione...</option><option>Presencial – Recife</option><option>Online</option></select>
+        </div>
+        <div class="fg"><label>Mensagem (opcional)</label><textarea id="cMsg" placeholder="Conte um pouco sobre sua situação..."></textarea></div>
+        <button class="btn-wpp" onclick="enviarWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;color:#fff;">Isabela <span style="color:var(--rose-light)">Fontes</span></a>
+      <p>Nutrição feminina com cuidado, ciência e respeito ao seu ciclo e à sua história.</p>
+    </div>
+    <div class="foot-col"><h5>Navegação</h5><ul><li><a href="#sobre">Sobre</a></li><li><a href="#ciclo">Ciclo Menstrual</a></li><li><a href="#especialidades">Especialidades</a></li><li><a href="#depoimentos">Depoimentos</a></li></ul></div>
+    <div class="foot-col"><h5>Contato</h5><ul><li><a href="https://wa.me/5581996273630">(81) 9 9627-3630</a></li><li><a href="mailto:isabela@isabelafontes.com.br">isabela@isabelafontes.com.br</a></li><li><a href="#">Recife – PE</a></li><li><a href="#">CRN 1/34567</a></li></ul></div>
+  </div>
+  <div class="foot-bot">
+    <p>&copy; 2026 Dra. Isabela Fontes · CRN 1/34567 · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</p>
+    <div class="soc-row">
+      <a href="#" class="soc-a" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+      <a href="https://wa.me/5581996273630" class="soc-a" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var ham=document.getElementById('ham');
+  var mob=document.getElementById('mob');
+  var mobClose=document.getElementById('mob-close');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);});
+  function openM(){mob.classList.add('open');document.body.style.overflow='hidden';ham.setAttribute('aria-expanded','true');}
+  function closeM(){mob.classList.remove('open');document.body.style.overflow='';ham.setAttribute('aria-expanded','false');}
+  ham.addEventListener('click',openM);
+  mobClose.addEventListener('click',closeM);
+  window.cM=closeM;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.tFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+  window.enviarWpp=function(){
+    var nome=document.getElementById('cNome').value.trim();
+    var tel=document.getElementById('cTel').value.trim();
+    var dem=document.getElementById('cDem').value;
+    var mod=document.getElementById('cMod').value;
+    var msg=document.getElementById('cMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var txt='*🌸 Agendamento — Dra. Isabela Fontes | Nutrição Feminina*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(dem?'%0A*Demanda principal:* '+encodeURIComponent(dem):'')
+      +(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')
+      +(msg?'%0A%0A*Mensagem:* '+encodeURIComponent(msg):'')
+      +'%0A%0A_Gostaria de agendar minha consulta. Aguardo contato!_';
+    window.open('https://wa.me/5581996273630?text='+txt,'_blank');
+  };
+})();
+</script>
+</body>
+</html>

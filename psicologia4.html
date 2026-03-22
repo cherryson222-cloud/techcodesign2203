@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Beatriz Nunes | Psicóloga — Equilíbrio & Bem-estar Integrado · Recife PE</title>
+<meta name="description" content="Psicóloga integrativa com mindfulness, psicologia positiva e terapia somática. Equilíbrio genuíno entre corpo, mente e emoções. Recife e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --terra:#c06a3a;
+  --terra-light:#fdf0e8;
+  --terra-mid:#d48560;
+  --olive:#6b7c4e;
+  --cream:#fdf9f4;
+  --dark:#2c2416;
+  --gray:#7a6e64;
+  --border:#ede4d8;
+  --white:#fff;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;line-height:1.7;}
+
+.btn-voltar{position:fixed;top:20px;left:20px;z-index:9999;background:var(--terra);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;transition:background .3s;}
+.btn-voltar:hover{background:#a85a30;}
+
+nav{position:fixed;top:0;width:100%;background:rgba(253,249,244,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:1000;padding:1.2rem 0;transition:box-shadow .3s;}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center;}
+.nav-logo{font-family:'Lora',serif;font-size:1.3rem;color:var(--terra);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--gray);font-size:.85rem;text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--terra);}
+.nav-cta{background:var(--terra)!important;color:#fff!important;padding:.5rem 1.3rem;border-radius:50px;}
+.nav-ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.nav-ham span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px;transition:.3s;}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--cream);z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-family:'Lora',serif;font-size:1.8rem;color:var(--dark);text-decoration:none;transition:color .3s;}
+.mob-menu a:hover{color:var(--terra);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark);}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(160deg,var(--terra-light) 0%,var(--cream) 60%);display:flex;align-items:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;bottom:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(107,124,78,.15),transparent 65%);border-radius:50%;pointer-events:none;}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1;width:100%;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(192,106,58,.12);color:var(--terra);border-radius:50px;padding:.35rem 1rem;font-size:.75rem;font-weight:600;margin-bottom:1.5rem;}
+.hero h1{font-family:'Lora',serif;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.2;margin-bottom:1.5rem;}
+.hero h1 em{color:var(--terra);font-style:italic;}
+.hero p{color:var(--gray);font-size:.95rem;line-height:1.9;margin-bottom:2.5rem;max-width:460px;}
+.btn-terra{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:var(--terra);color:#fff;border-radius:50px;font-weight:600;text-decoration:none;font-size:.9rem;transition:all .3s;}
+.btn-terra:hover{background:#a85a30;transform:translateY(-2px);}
+.btn-outline-terra{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:transparent;color:var(--terra);border:1.5px solid var(--terra);border-radius:50px;font-weight:600;text-decoration:none;font-size:.9rem;transition:all .3s;}
+.btn-outline-terra:hover{background:var(--terra);color:#fff;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.hero-pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;}
+.pilar{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.2rem;text-align:center;transition:all .3s;}
+.pilar:hover{border-color:var(--terra);}
+.pilar-icon{font-size:1.5rem;margin-bottom:.5rem;}
+.pilar-name{font-size:.8rem;font-weight:600;}
+.hero-img img{width:100%;border-radius:30px 8px 30px 8px;box-shadow:0 24px 60px rgba(192,106,58,.2);display:block;}
+
+/* SEÇÕES */
+section{padding:5.5rem 2rem;}
+.sec-inner{max-width:1100px;margin:0 auto;}
+.sec-tag{display:block;font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--terra);margin-bottom:.6rem;}
+.sec-title{font-family:'Lora',serif;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem;line-height:1.2;}
+.sec-title em{color:var(--terra);font-style:italic;}
+.sec-desc{color:var(--gray);font-size:.9rem;max-width:560px;line-height:1.8;}
+.text-center{text-align:center;}
+.text-center .sec-desc{margin:0 auto 3rem;}
+.bg-white{background:var(--white);}
+
+/* SOBRE */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-img-wrap{border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(192,106,58,.15);}
+.about-img-wrap img{width:100%;height:500px;object-fit:cover;display:block;}
+.creds-list{list-style:none;margin:1.5rem 0;display:flex;flex-direction:column;gap:.7rem;}
+.creds-list li{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:var(--gray);}
+.creds-list i{color:var(--terra);}
+
+/* ABORDAGEM */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem;}
+.card{background:var(--terra-light);border-radius:20px;padding:2rem;transition:all .3s;border:1.5px solid transparent;}
+.card:hover{border-color:var(--terra);transform:translateY(-4px);}
+.card-icon{width:50px;height:50px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--terra);font-size:1.3rem;margin-bottom:1.2rem;box-shadow:0 4px 12px rgba(192,106,58,.15);}
+.card h3{font-size:.92rem;font-weight:700;margin-bottom:.5rem;}
+.card p{font-size:.82rem;color:var(--gray);line-height:1.6;}
+
+/* RECURSOS */
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3rem;}
+.res-card{background:var(--terra-light);border-radius:16px;padding:1.8rem;text-align:center;border:1px solid var(--border);transition:all .3s;}
+.res-card:hover{border-color:var(--terra);}
+.res-icon{font-size:2rem;margin-bottom:1rem;}
+.res-title{font-size:.88rem;font-weight:700;margin-bottom:.4rem;}
+.res-desc{font-size:.78rem;color:var(--gray);}
+.res-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;color:var(--terra);font-size:.8rem;font-weight:600;text-decoration:none;transition:opacity .3s;}
+.res-link:hover{opacity:.75;}
+
+/* DEPOIMENTOS */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+.t-card{background:var(--terra-light);border:1px solid var(--border);border-radius:16px;padding:2rem;}
+.stars{color:var(--terra);font-size:.82rem;margin-bottom:.8rem;}
+.t-text{font-size:.88rem;color:var(--dark);font-style:italic;line-height:1.7;margin-bottom:1.2rem;}
+.t-name{font-size:.84rem;font-weight:700;}
+.t-role{font-size:.75rem;color:var(--gray);}
+
+/* FAQ */
+.faq-list{max-width:800px;margin:3rem auto 0;display:flex;flex-direction:column;gap:1rem;}
+.faq-item{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.faq-q{padding:1.2rem 1.5rem;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;font-size:.92rem;transition:background .3s;user-select:none;}
+.faq-q:hover{background:var(--terra-light);}
+.faq-q i{color:var(--terra);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-item.open .faq-a{max-height:220px;}
+.faq-a p{padding:0 1.5rem 1.2rem;font-size:.88rem;color:var(--gray);line-height:1.75;}
+
+/* CONTATO */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start;margin-top:3rem;}
+.ci-item{display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem;}
+.ci-icon{width:40px;height:40px;background:var(--terra-light);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--terra);flex-shrink:0;}
+.ci-label{font-weight:700;font-size:.82rem;display:block;}
+.ci-text{font-size:.85rem;color:var(--gray);}
+.cf{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:2.5rem;}
+.cf h3{font-family:'Lora',serif;font-size:1.6rem;margin-bottom:1.5rem;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem;color:var(--dark);}
+.fg input,.fg select,.fg textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:.88rem;background:var(--cream);color:var(--dark);transition:border-color .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--terra);}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn-form-wpp{width:100%;padding:.9rem;background:#25d366;color:#fff;border:none;border-radius:50px;font-weight:600;font-size:.9rem;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:background .3s;}
+.btn-form-wpp:hover{background:#1da851;}
+
+footer{background:var(--dark);color:rgba(255,255,255,.45);padding:3rem 2rem 1.5rem;text-align:center;}
+.f-logo{font-family:'Lora',serif;font-size:1.6rem;color:var(--terra);display:block;margin-bottom:.5rem;}
+.f-note{font-size:.75rem;margin-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);padding-top:1rem;}
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+
+@media(max-width:968px){
+  .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .nav-ham{display:flex;}
+  .hero-img{display:none;}
+  .hero{padding:7rem 2rem 4rem;}
+}
+@media(max-width:600px){
+  .hero-pilares{grid-template-columns:1fr 1fr;}
+  .f-row{grid-template-columns:1fr;}
+  .hero{padding:6rem 1.5rem 3rem;}
+  section{padding:4rem 1.5rem;}
+  .cards-grid{grid-template-columns:1fr;}
+  .resources-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<a href="javascript:history.back()" class="btn-voltar" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+<nav aria-label="Navegação principal">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Dra. Beatriz Nunes</a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#abordagem">Abordagem</a></li>
+      <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato" class="nav-cta">Agendar</a></li>
+    </ul>
+    <button class="nav-ham" id="ham" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mob" role="dialog" aria-label="Menu mobile">
+  <button class="mob-close" id="mob-close" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#sobre" onclick="cM()">Sobre</a>
+  <a href="#abordagem" onclick="cM()">Abordagem</a>
+  <a href="#recursos" onclick="cM()">Recursos</a>
+  <a href="#depoimentos" onclick="cM()">Depoimentos</a>
+  <a href="#contato" onclick="cM()">Agendar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><i class="ri-leaf-line"></i> Psicóloga Integrativa · CRP 02/11223</div>
+      <h1>Saúde mental <em>integrada</em> ao seu jeito de viver.</h1>
+      <p>Abordagem integrativa com mindfulness, psicologia positiva e terapia somática. Para quem busca equilíbrio genuíno entre corpo, mente e emoções.</p>
+      <div class="hero-btns">
+        <a href="#contato" class="btn-terra">Agendar Primeira Sessão</a>
+        <a href="#abordagem" class="btn-outline-terra">Ver abordagem</a>
+      </div>
+      <div class="hero-pilares">
+        <div class="pilar"><div class="pilar-icon">🧠</div><div class="pilar-name">Mente</div></div>
+        <div class="pilar"><div class="pilar-icon">🌿</div><div class="pilar-name">Corpo</div></div>
+        <div class="pilar"><div class="pilar-icon">❤️</div><div class="pilar-name">Emoções</div></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&h=900&fit=crop&auto=format" alt="Bem-estar integrado — Dra. Beatriz Nunes" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="bg-white">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=700&h=800&fit=crop&auto=format" alt="Dra. Beatriz Nunes" loading="lazy">
+      </div>
+      <div>
+        <span class="sec-tag">Sobre mim</span>
+        <h2 class="sec-title">Olá, sou a <em>Dra. Beatriz!</em></h2>
+        <p style="color:var(--gray);font-size:.92rem;line-height:1.9;margin-bottom:1rem;">Sou psicóloga clínica com formação integrativa, unindo TCC, mindfulness, psicologia positiva e terapia somática. Há 9 anos acompanho pessoas que buscam equilíbrio genuíno — não apenas a ausência de sintomas, mas uma vida com mais sentido, leveza e presença.</p>
+        <p style="color:var(--gray);font-size:.92rem;line-height:1.9;">Meu trabalho parte do princípio de que corpo, mente e emoções são inseparáveis. O processo terapêutico respeita seu ritmo, sua história e seu jeito único de existir.</p>
+        <ul class="creds-list">
+          <li><i class="ri-graduation-cap-line"></i> Psicologia – UNICAP (2015)</li>
+          <li><i class="ri-award-line"></i> Especialização em TCC Integrativa</li>
+          <li><i class="ri-leaf-line"></i> Formação em Mindfulness e Terapia Somática</li>
+          <li><i class="ri-id-card-line"></i> CRP 02/11223 – Ativo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABORDAGEM -->
+<section id="abordagem">
+  <div class="sec-inner">
+    <div class="text-center">
+      <span class="sec-tag">Abordagem</span>
+      <h2 class="sec-title">Integração como <em>caminho</em></h2>
+      <p class="sec-desc">Combino diversas abordagens para criar um processo terapêutico único para você.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon"><i class="ri-brain-line"></i></div><h3>TCC Integrativa</h3><p>Reestruturação cognitiva unida a técnicas de regulação emocional e corporal para mudanças duradouras.</p></div>
+      <div class="card"><div class="card-icon"><i class="ri-leaf-line"></i></div><h3>Mindfulness</h3><p>Práticas de atenção plena para presença, redução do estresse e maior clareza mental no dia a dia.</p></div>
+      <div class="card"><div class="card-icon"><i class="ri-sun-line"></i></div><h3>Psicologia Positiva</h3><p>Foco em forças, significado, gratidão e construção ativa de uma vida mais plena e satisfatória.</p></div>
+      <div class="card"><div class="card-icon"><i class="ri-heart-pulse-line"></i></div><h3>Terapia Somática</h3><p>Conexão corpo-mente para liberação de traumas e tensões armazenadas fisicamente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS GRATUITOS -->
+<section id="recursos" class="bg-white">
+  <div class="sec-inner">
+    <div class="text-center">
+      <span class="sec-tag">Recursos Gratuitos</span>
+      <h2 class="sec-title">Para você <em>começar hoje</em></h2>
+      <p class="sec-desc">Materiais práticos para o seu bem-estar, disponíveis gratuitamente.</p>
+    </div>
+    <div class="resources-grid">
+      <div class="res-card"><div class="res-icon">🧘</div><div class="res-title">Guia de Mindfulness</div><p class="res-desc">Práticas de 5 minutos para o dia a dia</p><a href="#" class="res-link"><i class="ri-download-line"></i> Baixar grátis</a></div>
+      <div class="res-card"><div class="res-icon">📓</div><div class="res-title">Diário de Emoções</div><p class="res-desc">Planilha para rastrear e entender seus sentimentos</p><a href="#" class="res-link"><i class="ri-download-line"></i> Baixar grátis</a></div>
+      <div class="res-card"><div class="res-icon">🎧</div><div class="res-title">Meditação Guiada</div><p class="res-desc">Áudio de 10min para ansiedade e relaxamento</p><a href="#" class="res-link"><i class="ri-play-line"></i> Ouvir grátis</a></div>
+      <div class="res-card"><div class="res-icon">📖</div><div class="res-title">Blog Semanal</div><p class="res-desc">Artigos sobre saúde mental e bem-estar</p><a href="#" class="res-link"><i class="ri-arrow-right-line"></i> Ler artigos</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="sec-inner">
+    <div class="text-center">
+      <span class="sec-tag">Depoimentos</span>
+      <h2 class="sec-title">Histórias de <em>transformação</em></h2>
+    </div>
+    <div class="test-grid">
+      <div class="t-card"><div class="stars">★★★★★</div><p class="t-text">"A abordagem integrativa da Dra. Beatriz foi exatamente o que eu precisava. Aprendi a ouvir meu corpo e minhas emoções."</p><div class="t-name">Sofia Matos, 33 anos</div><div class="t-role">Professora universitária</div></div>
+      <div class="t-card"><div class="stars">★★★★★</div><p class="t-text">"As práticas de mindfulness que aprendi nas sessões transformaram minha relação com o estresse. Recomendo muito!"</p><div class="t-name">Pedro Arantes, 39 anos</div><div class="t-role">Médico</div></div>
+      <div class="t-card"><div class="stars">★★★★★</div><p class="t-text">"Me sinto inteira de novo. O processo foi cuidadoso, respeitoso e completamente adaptado à minha realidade."</p><div class="t-name">Camila Esteves, 27 anos</div><div class="t-role">Designer</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-white">
+  <div class="sec-inner">
+    <div class="text-center">
+      <span class="sec-tag">Dúvidas</span>
+      <h2 class="sec-title">Perguntas <em>frequentes</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">O que é terapia integrativa? <i class="ri-add-line"></i></div><div class="faq-a"><p>A terapia integrativa combina diferentes abordagens terapêuticas de forma coerente e personalizada, em vez de seguir rigidamente uma única linha. Isso permite um cuidado mais completo, que considera a dimensão cognitiva, emocional e corporal da pessoa.</p></div></div>
+      <div class="faq-item"><div class="faq-q">O que é terapia somática? <i class="ri-add-line"></i></div><div class="faq-a"><p>A terapia somática trabalha com a conexão entre corpo e mente. Muitas experiências emocionais são armazenadas corporalmente, e técnicas somáticas ajudam a reconhecer e liberar essas tensões de forma segura e gradual.</p></div></div>
+      <div class="faq-item"><div class="faq-q">Você atende online? <i class="ri-add-line"></i></div><div class="faq-a"><p>Sim, atendo online para todo o Brasil. As sessões são realizadas por videoconferência com segurança e sigilo garantidos. As práticas de mindfulness e somáticas funcionam perfeitamente no formato online.</p></div></div>
+      <div class="faq-item"><div class="faq-q">Os recursos gratuitos substituem a terapia? <i class="ri-add-line"></i></div><div class="faq-a"><p>Os materiais gratuitos são complementares e introdutórios — ótimos para iniciar uma prática de autocuidado. A terapia individual oferece um espaço estruturado, acompanhamento personalizado e aprofundamento que os materiais não substituem.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="bg-white">
+  <div class="sec-inner">
+    <div class="contact-grid">
+      <div>
+        <span class="sec-tag">Contato</span>
+        <h2 class="sec-title">Vamos <em>começar?</em></h2>
+        <p style="color:var(--gray);font-size:.9rem;line-height:1.8;margin-bottom:2rem;">Atendo presencialmente em Recife e online para todo o Brasil. Sua primeira sessão inclui uma conversa introdutória sem compromisso.</p>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-phone-line"></i></div><div><span class="ci-label">WhatsApp</span><span class="ci-text">(81) 9 9627-3630</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-mail-line"></i></div><div><span class="ci-label">E-mail</span><span class="ci-text">beatriz@beatriznunespsico.com.br</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-map-pin-line"></i></div><div><span class="ci-label">Consultório</span><span class="ci-text">Rua das Ninfas, 100 · Boa Vista · Recife – PE</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-time-line"></i></div><div><span class="ci-label">Horários</span><span class="ci-text">Seg–Sex: 8h–19h · Sáb: 8h–13h</span></div></div>
+      </div>
+      <div class="cf">
+        <h3>Agende sua sessão</h3>
+        <div class="fg"><label for="nome">Nome Completo</label><input type="text" id="nome" placeholder="Seu nome"></div>
+        <div class="f-row">
+          <div class="fg"><label for="tel">WhatsApp</label><input type="tel" id="tel" placeholder="(81) 9 9999-9999"></div>
+          <div class="fg"><label for="email">E-mail</label><input type="email" id="email" placeholder="seu@email.com"></div>
+        </div>
+        <div class="fg"><label for="mod">Modalidade</label>
+          <select id="mod"><option value="">Selecione...</option><option>Presencial – Recife</option><option>Online</option></select>
+        </div>
+        <div class="fg"><label for="dem">Principal demanda</label>
+          <select id="dem"><option value="">Selecione...</option><option>Ansiedade</option><option>Estresse / Burnout</option><option>Autoconhecimento</option><option>Mindfulness</option><option>Relacionamentos</option><option>Outro</option></select>
+        </div>
+        <div class="fg"><label for="msg">Mensagem (opcional)</label><textarea id="msg" rows="3" placeholder="O que te motivou a buscar terapia?"></textarea></div>
+        <button class="btn-form-wpp" onclick="enviarWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-logo">Dra. Beatriz Nunes</span>
+  <p>Psicóloga Clínica · CRP 02/11223 · Equilíbrio & Bem-estar Integrado · Recife – PE</p>
+  <div class="f-note">&copy; 2026 Dra. Beatriz Nunes · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</div>
+</footer>
+
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="wa-float" aria-label="Fale pelo WhatsApp"><i class="ri-whatsapp-line"></i></a>
+
+<script>
+(function(){
+  var ham=document.getElementById('ham');
+  var mob=document.getElementById('mob');
+  var mobClose=document.getElementById('mob-close');
+  function openM(){mob.classList.add('open');document.body.style.overflow='hidden';ham.setAttribute('aria-expanded','true');}
+  function closeM(){mob.classList.remove('open');document.body.style.overflow='';ham.setAttribute('aria-expanded','false');}
+  ham.addEventListener('click',openM);
+  mobClose.addEventListener('click',closeM);
+  window.cM=closeM;
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href');
+      if(!h||h==='#')return;
+      var el=document.querySelector(h);
+      if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
+      if(!isOpen)item.classList.add('open');
+    });
+  });
+
+  window.enviarWpp=function(){
+    var nome=document.getElementById('nome').value.trim();
+    var tel=document.getElementById('tel').value.trim();
+    var email=document.getElementById('email').value.trim();
+    var mod=document.getElementById('mod').value;
+    var dem=document.getElementById('dem').value;
+    var msg=document.getElementById('msg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var texto='*🌿 Agendamento — Dra. Beatriz Nunes*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(email?'%0A*E-mail:* '+encodeURIComponent(email):'')
+      +(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')
+      +(dem?'%0A*Demanda:* '+encodeURIComponent(dem):'')
+      +(msg?'%0A%0A*Mensagem:* '+encodeURIComponent(msg):'')
+      +'%0A%0A_Gostaria de agendar minha primeira sessão. Aguardo contato!_';
+    window.open('https://wa.me/5581996273630?text='+texto,'_blank');
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gym Power | Academia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080b;--s1:#0f0f14;--s2:#171720;--card:#1d1d28;
+  --red:#e02d2d;--red2:#f55050;--red3:rgba(224,45,45,.12);
+  --white:#f0eee8;--g1:#9896aa;--g2:#4a4860;--line:rgba(240,238,232,.07);
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
+.grad{background:linear-gradient(135deg,var(--red),var(--red2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,11,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--line);padding:.9rem 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;}
+.nav-logo{font-family:'Urbanist',sans-serif;font-size:1.2rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;}
+.nav-logo span{background:linear-gradient(135deg,var(--red),var(--red2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:.83rem;font-weight:600;color:rgba(240,238,232,.5);text-transform:uppercase;letter-spacing:.5px;transition:color .3s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;padding:.52rem 1.3rem;font-size:.8rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;transition:var(--tr);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,45,45,.3);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--white);border-radius:1px;transition:var(--tr);}
+.mob{display:none;position:fixed;inset:0;background:rgba(8,8,11,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transform:translateY(-100%);transition:transform .5s;}
+.mob.open{transform:translateY(0);}
+.mob a{font-family:'Urbanist',sans-serif;font-size:1.6rem;font-weight:900;color:var(--white);text-transform:uppercase;}
+.mob a:hover{color:var(--red);}
+
+/* HERO */
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&h=900&fit=crop') center/cover no-repeat;filter:brightness(.35) saturate(.8);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,11,1) 0%,rgba(8,8,11,.6) 50%,transparent 100%);}
+.hero-content{position:relative;z-index:2;padding:8rem 0 4rem;width:100%;}
+.hero-eye{display:inline-flex;align-items:center;gap:.6rem;background:var(--red3);border:1px solid rgba(224,45,45,.3);padding:.35rem 1rem;font-size:.7rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--red2);margin-bottom:1.5rem;}
+.hero-title{font-family:'Urbanist',sans-serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:900;letter-spacing:-4px;line-height:.96;margin-bottom:1.4rem;text-transform:uppercase;}
+.hero-sub{font-size:1rem;color:rgba(240,238,232,.65);line-height:1.85;max-width:520px;margin-bottom:2.5rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-red{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;padding:.9rem 2rem;font-size:.88rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;transition:var(--tr);}
+.btn-red:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(224,45,45,.35);}
+.btn-ghost-r{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--white);border:1.5px solid rgba(240,238,232,.2);padding:.88rem 1.8rem;font-size:.88rem;font-weight:700;text-transform:uppercase;letter-spacing:.3px;transition:var(--tr);}
+.btn-ghost-r:hover{border-color:var(--red);color:var(--red);}
+.hero-stats{display:flex;gap:3rem;flex-wrap:wrap;}
+.hs-n{font-family:'Urbanist',sans-serif;font-size:2.2rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--red),var(--red2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hs-l{font-size:.68rem;color:rgba(240,238,232,.4);text-transform:uppercase;letter-spacing:1.5px;margin-top:.2rem;}
+
+/* RED BAR */
+.red-bar{background:linear-gradient(135deg,var(--red),var(--red2));padding:1rem 0;}
+.rb-inner{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;}
+.rb-item{display:flex;align-items:center;gap:.6rem;font-family:'Urbanist',sans-serif;font-size:.78rem;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#fff;}
+.rb-item i{font-size:1rem;}
+
+/* SECTION */
+.section{padding:clamp(4rem,7vw,6rem) 0;}
+.sec-eye{font-size:.65rem;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--red2);display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;}
+.sec-eye::before{content:'';width:20px;height:2px;background:var(--red);}
+.sec-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08;text-transform:uppercase;}
+.sec-sub{font-size:.95rem;color:var(--g1);line-height:1.85;max-width:560px;margin-top:.8rem;}
+.center{text-align:center;}
+.center .sec-eye{justify-content:center;}
+.center .sec-sub{margin-left:auto;margin-right:auto;}
+
+/* PLANOS */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.plan-card{background:var(--card);border:1px solid var(--line);padding:2rem;position:relative;transition:var(--tr);}
+.plan-card.featured{border-color:var(--red);border-width:2px;}
+.plan-card:hover{transform:translateY(-4px);}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-size:.62rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;padding:.28rem .85rem;white-space:nowrap;}
+.plan-name{font-family:'Urbanist',sans-serif;font-size:.82rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--g2);margin-bottom:.6rem;}
+.plan-price{font-family:'Urbanist',sans-serif;font-size:2.4rem;font-weight:900;color:var(--white);line-height:1;}
+.plan-price sup{font-size:1.1rem;vertical-align:super;}
+.plan-price sub{font-size:.88rem;font-weight:500;color:var(--g2);}
+.plan-desc{font-size:.78rem;color:var(--g2);margin:.5rem 0 1.5rem;}
+.plan-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.8rem;}
+.plan-list li{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--g1);}
+.plan-list li i{font-size:.9rem;color:var(--red);flex-shrink:0;}
+.plan-list li.off{color:var(--g2);}
+.plan-list li.off i{color:var(--g2);opacity:.35;}
+.plan-btn{width:100%;padding:.85rem;font-family:'Urbanist',sans-serif;font-size:.82rem;font-weight:900;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border:none;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.plan-btn.primary{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;}
+.plan-btn.primary:hover{box-shadow:0 8px 20px rgba(224,45,45,.3);}
+.plan-btn.out{background:transparent;color:var(--white);border:1.5px solid var(--line);}
+.plan-btn.out:hover{border-color:var(--red);color:var(--red);}
+
+/* GALERIA */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:3rem;}
+.gallery-item{border-radius:0;overflow:hidden;height:220px;}
+.gallery-item.tall{grid-row:span 2;height:100%;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(.85);transition:filter .4s,transform .5s;}
+.gallery-item:hover img{filter:brightness(.9) saturate(1.1);transform:scale(1.04);}
+
+/* HORÁRIOS */
+.hours-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.6rem;margin-top:3rem;}
+.hour-card{background:var(--s2);border:1px solid var(--line);padding:1.2rem .8rem;text-align:center;transition:var(--tr);}
+.hour-card:hover,.hour-card.today{border-color:var(--red);background:var(--red3);}
+.hc-day{font-family:'Urbanist',sans-serif;font-size:.72rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--g2);margin-bottom:.6rem;}
+.hour-card.today .hc-day{color:var(--red2);}
+.hc-time{font-size:.78rem;color:var(--g1);line-height:1.6;}
+
+/* AVALIAÇÃO */
+.aval-section{background:var(--s1);}
+.aval-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.aval-img{height:480px;overflow:hidden;}
+.aval-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.6) saturate(.8);}
+.aval-form{background:var(--card);border:1px solid var(--line);padding:2rem;position:relative;}
+.aval-form::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--red2));}
+.af-title{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:900;margin-bottom:1.4rem;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:.5rem;}
+.af-title i{color:var(--red);}
+.cf-field{margin-bottom:.85rem;position:relative;}
+.cf-field i.fi{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--g2);font-size:.88rem;pointer-events:none;}
+.cf-input{width:100%;padding:.8rem .9rem .8rem 2.5rem;background:rgba(240,238,232,.04);border:1.5px solid var(--line);color:var(--white);font-family:'Figtree',sans-serif;font-size:.85rem;transition:border-color .3s;}
+.cf-input:focus{outline:none;border-color:var(--red);}
+.cf-input::placeholder{color:var(--g2);}
+.cf-ta{resize:none;height:80px;padding-top:.8rem;}
+.cf-btn{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border:none;font-family:'Urbanist',sans-serif;font-size:.85rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.cf-btn:hover{box-shadow:0 10px 28px rgba(224,45,45,.3);}
+
+/* DEPOIMENTOS */
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:3rem;}
+.dep-card{background:var(--s1);padding:2rem;transition:background .3s;}
+.dep-card:hover{background:var(--s2);}
+.dep-stars{display:flex;gap:.2rem;margin-bottom:1rem;}
+.dep-stars i{font-size:.8rem;color:var(--red2);}
+.dep-text{font-size:.84rem;color:var(--g1);line-height:1.8;font-style:italic;margin-bottom:1.2rem;}
+.dep-sep{width:20px;height:2px;background:var(--red);margin-bottom:.8rem;}
+.dep-name{font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;}
+.dep-role{font-size:.72rem;color:var(--g2);}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);margin-top:3rem;max-width:780px;margin-left:auto;margin-right:auto;}
+.faq-item{border-bottom:1px solid var(--line);cursor:pointer;}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.5rem;user-select:none;transition:background .3s;}
+.faq-item.open .faq-q,.faq-item:hover .faq-q{background:var(--s1);}
+.faq-q-txt{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:800;text-transform:uppercase;letter-spacing:.3px;}
+.faq-tog{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--red);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.5rem;}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.5rem 1.2rem;}
+.faq-a p{font-size:.84rem;color:var(--g1);line-height:1.85;}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--line);padding:3.5rem 0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.fb-name{font-family:'Urbanist',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem;}
+.fb-about{font-size:.78rem;color:var(--g2);line-height:1.7;max-width:200px;}
+.footer-col h4{font-family:'Urbanist',sans-serif;font-size:.7rem;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:rgba(240,238,232,.25);margin-bottom:.9rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.footer-col ul li a{font-size:.8rem;color:var(--g2);transition:color .3s;}
+.footer-col ul li a:hover{color:var(--white);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--line);}
+.footer-bottom p{font-size:.74rem;color:var(--g2);}
+.soc-row{display:flex;gap:.5rem;}
+.soc{width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--g2);font-size:.9rem;transition:var(--tr);}
+.soc:hover{background:var(--red);color:#fff;border-color:var(--red);}
+
+@media(max-width:1024px){.plans-grid{grid-template-columns:1fr 1fr;}.gallery-grid{grid-template-columns:1fr 1fr;}.gallery-item.tall{grid-row:span 1;height:220px;}.hours-grid{grid-template-columns:repeat(4,1fr);}.aval-grid{grid-template-columns:1fr;}.aval-img{display:none;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.ham{display:flex;}.mob{display:flex;}.plans-grid{grid-template-columns:1fr;}.gallery-grid{grid-template-columns:1fr;}.dep-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}.hours-grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:600px){.hero-btns{flex-direction:column;}.hero-btns a{justify-content:center;}.hero-stats{gap:1.5rem;}.hours-grid{grid-template-columns:repeat(3,1fr);}.rb-inner{gap:1.5rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo"><span>Gym</span> Power</div>
+      <ul class="nav-links">
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#estrutura">Estrutura</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#avaliacao">Avaliação</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="https://wa.me/5581999999999" class="nav-cta" target="_blank">Matricular agora</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mob" id="mob">
+  <a href="#planos" class="ml">Planos</a>
+  <a href="#estrutura" class="ml">Estrutura</a>
+  <a href="#horarios" class="ml">Horários</a>
+  <a href="#avaliacao" class="ml">Avaliação</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eye"><i class="ri-fire-line"></i> Academia · Recife – PE</div>
+      <h1 class="hero-title">Seu corpo.<br>Sua <span class="grad">força.</span><br>Seu tempo.</h1>
+      <p class="hero-sub">Equipamentos de ponta, instrutores certificados e ambiente que inspira. Aqui você alcança resultados reais — sem desculpas.</p>
+      <div class="hero-btns">
+        <a href="#avaliacao" class="btn-red"><i class="ri-body-scan-line"></i> Avaliação gratuita</a>
+        <a href="#planos" class="btn-ghost-r">Ver planos <i class="ri-arrow-right-line"></i></a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-n">1.200+</div><div class="hs-l">Alunos ativos</div></div>
+        <div><div class="hs-n">15+</div><div class="hs-l">Modalidades</div></div>
+        <div><div class="hs-n">10a</div><div class="hs-l">No mercado</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RED BAR -->
+<div class="red-bar">
+  <div class="container">
+    <div class="rb-inner">
+      <div class="rb-item"><i class="ri-time-line"></i> Aberto 7 dias por semana</div>
+      <div class="rb-item"><i class="ri-award-line"></i> Instrutores certificados</div>
+      <div class="rb-item"><i class="ri-shield-check-line"></i> Avaliação gratuita</div>
+      <div class="rb-item"><i class="ri-wifi-line"></i> Wi-Fi gratuito</div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANOS -->
+<section class="section" id="planos">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Invista em você</div>
+      <h2 class="sec-title">Escolha seu <span class="grad">plano</span></h2>
+      <p class="sec-sub">Planos flexíveis para todos os perfis. Cancele quando quiser — sem fidelidade obrigatória.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Básico</div>
+        <div class="plan-price"><sup>R$</sup>89<sub>/mês</sub></div>
+        <div class="plan-desc">Para quem está começando</div>
+        <ul class="plan-list">
+          <li><i class="ri-check-line"></i> Musculação ilimitada</li>
+          <li><i class="ri-check-line"></i> Cardio e aeróbico</li>
+          <li><i class="ri-check-line"></i> Avaliação física inicial</li>
+          <li><i class="ri-check-line"></i> Wi-Fi e vestiário</li>
+          <li class="off"><i class="ri-close-line"></i> Aulas coletivas</li>
+          <li class="off"><i class="ri-close-line"></i> Personal trainer incluso</li>
+        </ul>
+        <button class="plan-btn out" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Contratar</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Mais popular</div>
+        <div class="plan-name">Completo</div>
+        <div class="plan-price"><sup>R$</sup>149<sub>/mês</sub></div>
+        <div class="plan-desc">Para resultados mais rápidos</div>
+        <ul class="plan-list">
+          <li><i class="ri-check-line"></i> Tudo do Básico</li>
+          <li><i class="ri-check-line"></i> Aulas coletivas ilimitadas</li>
+          <li><i class="ri-check-line"></i> Avaliação mensal</li>
+          <li><i class="ri-check-line"></i> Acesso ao app exclusivo</li>
+          <li><i class="ri-check-line"></i> Acompanhamento nutricional</li>
+          <li class="off"><i class="ri-close-line"></i> Personal trainer incluso</li>
+        </ul>
+        <button class="plan-btn primary" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-fire-line"></i> Quero este plano</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price"><sup>R$</sup>249<sub>/mês</sub></div>
+        <div class="plan-desc">Máximo de resultados</div>
+        <ul class="plan-list">
+          <li><i class="ri-check-line"></i> Tudo do Completo</li>
+          <li><i class="ri-check-line"></i> 4 sessões com personal/mês</li>
+          <li><i class="ri-check-line"></i> Dieta personalizada</li>
+          <li><i class="ri-check-line"></i> Sauna e spa</li>
+          <li><i class="ri-check-line"></i> Prioridade no agendamento</li>
+          <li><i class="ri-check-line"></i> Acesso VIP 24h</li>
+        </ul>
+        <button class="plan-btn out" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Contratar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRUTURA / GALERIA -->
+<section class="section" id="estrutura" style="background:var(--s1);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Nossa estrutura</div>
+      <h2 class="sec-title">Espaço <span class="grad">de alta performance</span></h2>
+      <p class="sec-sub">Mais de 1.000m² equipados com as melhores marcas do mercado. Conheça nossos espaços.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=900&fit=crop" alt="Sala principal" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=440&fit=crop" alt="Sala de musculação" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&h=440&fit=crop" alt="Sala de aulas" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&h=440&fit=crop" alt="Área cardio" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=440&fit=crop" alt="Cross training" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIOS -->
+<section class="section" id="horarios">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Grade de horários</div>
+      <h2 class="sec-title">Aulas <span class="grad">toda semana</span></h2>
+      <p class="sec-sub">Musculação livre das 6h às 22h. Aulas coletivas conforme grade abaixo.</p>
+    </div>
+    <div class="hours-grid">
+      <div class="hour-card today">
+        <div class="hc-day">Seg</div>
+        <div class="hc-time">07h Spinning<br>09h Pilates<br>19h Funcional<br>20h Zumba</div>
+      </div>
+      <div class="hour-card">
+        <div class="hc-day">Ter</div>
+        <div class="hc-time">07h Yoga<br>10h CrossFit<br>18h Boxe<br>20h Spinning</div>
+      </div>
+      <div class="hour-card">
+        <div class="hc-day">Qua</div>
+        <div class="hc-time">07h Funcional<br>09h Pilates<br>19h Spinning<br>20h Yoga</div>
+      </div>
+      <div class="hour-card">
+        <div class="hc-day">Qui</div>
+        <div class="hc-time">07h CrossFit<br>10h Zumba<br>18h Funcional<br>20h Boxe</div>
+      </div>
+      <div class="hour-card">
+        <div class="hc-day">Sex</div>
+        <div class="hc-time">07h Spinning<br>09h Yoga<br>19h CrossFit<br>20h Zumba</div>
+      </div>
+      <div class="hour-card">
+        <div class="hc-day">Sáb</div>
+        <div class="hc-time">08h Funcional<br>09h Pilates<br>10h CrossFit<br>11h Boxe</div>
+      </div>
+      <div class="hour-card">
+        <div class="hc-day">Dom</div>
+        <div class="hc-time">09h Yoga<br>10h Spinning<br>—<br>—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÃO GRATUITA -->
+<section class="section aval-section" id="avaliacao">
+  <div class="container">
+    <div class="aval-grid">
+      <div class="aval-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&h=960&fit=crop" alt="Avaliação física"></div>
+      <div>
+        <div class="sec-eye">Comece já</div>
+        <h2 class="sec-title" style="margin-bottom:1.8rem;">Avaliação <span class="grad">física gratuita</span></h2>
+        <div class="aval-form">
+          <div class="af-title"><i class="ri-body-scan-line"></i> Agende sua avaliação</div>
+          <div class="cf-field"><i class="fi ri-user-3-line"></i><input type="text" class="cf-input" placeholder="Seu nome completo"></div>
+          <div class="cf-field"><i class="fi ri-whatsapp-line"></i><input type="tel" class="cf-input" placeholder="WhatsApp com DDD"></div>
+          <div class="cf-field"><i class="fi ri-calendar-line"></i><input type="text" class="cf-input" placeholder="Dia preferido (ex: Segunda às 9h)"></div>
+          <div class="cf-field"><i class="fi ri-focus-3-line"></i>
+            <select class="cf-input" style="padding-left:2.5rem;appearance:none;background:rgba(240,238,232,.04);">
+              <option value="" style="background:#1d1d28;">Seu objetivo principal</option>
+              <option style="background:#1d1d28;">Emagrecimento</option>
+              <option style="background:#1d1d28;">Ganho de massa muscular</option>
+              <option style="background:#1d1d28;">Condicionamento físico</option>
+              <option style="background:#1d1d28;">Saúde e qualidade de vida</option>
+              <option style="background:#1d1d28;">Reabilitação</option>
+            </select>
+          </div>
+          <button class="cf-btn" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Agendar avaliação gratuita</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Resultados reais</div>
+      <h2 class="sec-title">Quem <span class="grad">transformou</span> aqui</h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Perdi 18kg em 6 meses com o acompanhamento do personal e a dieta da nutricionista da academia. Lugar que entrega resultado de verdade!"</p><div class="dep-sep"></div><div class="dep-name">Lucas Ferreira</div><div class="dep-role">Aluno há 8 meses</div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"A estrutura é incrível e os instrutores são muito dedicados. Nunca me senti tão bem na vida. As aulas de spinning são as melhores que já fiz!"</p><div class="dep-sep"></div><div class="dep-name">Ana Paula Dias</div><div class="dep-role">Aluna há 1 ano</div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Ganhei 8kg de massa em 4 meses seguindo o programa de treino personalizado. O ambiente aqui é muito motivador — todo mundo se ajuda."</p><div class="dep-sep"></div><div class="dep-name">Rafael Costa</div><div class="dep-role">Aluno há 5 meses</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--s1);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Dúvidas</div>
+      <h2 class="sec-title">Perguntas <span class="grad">frequentes</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Tem fidelidade mínima nos planos?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Não. Todos os planos são mensais e podem ser cancelados a qualquer momento, sem multa. Acreditamos que você vai querer continuar pelos resultados — não por obrigação contratual.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">A avaliação física é mesmo gratuita?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim, 100% gratuita e sem compromisso. Inclui bioimpedância, testes de força e flexibilidade, e uma conversa com nosso instrutor para montar o plano de treino ideal para o seu objetivo.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Quais são os horários de funcionamento?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>A musculação funciona de segunda a sábado das 6h às 22h e domingos das 8h às 18h. Alunos do plano Premium têm acesso estendido até as 24h nos dias úteis.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Tem estacionamento?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim. Temos 40 vagas de estacionamento gratuito para alunos durante o horário de treino. Para alunos do plano Premium, há vagas reservadas cobertas.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="fb-name"><span style="background:linear-gradient(135deg,var(--red),var(--red2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Gym</span> Power</div><p class="fb-about">Sua jornada de transformação começa aqui. Resultados reais desde 2014.</p><div class="soc-row" style="margin-top:1rem;"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-youtube-fill"></i></a><a href="https://wa.me/5581999999999" target="_blank" class="soc"><i class="ri-whatsapp-fill"></i></a></div></div>
+      <div class="footer-col"><h4>Modalidades</h4><ul><li><a href="#">Musculação</a></li><li><a href="#">CrossFit</a></li><li><a href="#">Spinning</a></li><li><a href="#">Yoga & Pilates</a></li><li><a href="#">Boxe</a></li></ul></div>
+      <div class="footer-col"><h4>Academia</h4><ul><li><a href="#">Planos</a></li><li><a href="#">Estrutura</a></li><li><a href="#">Horários</a></li><li><a href="#">Avaliação gratuita</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="#">(81) 9 9555-6677</a></li><li><a href="#">R. das Graças, 200 · Recife</a></li><li><a href="#">Seg–Sáb · 6h–22h</a></li><li><a href="#">Dom · 8h–18h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Gym Power. Todos os direitos reservados.</p><div class="soc-row"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-youtube-fill"></i></a></div></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+  if(ham&&mob){ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');document.body.style.overflow='';});});}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.toggleFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+})();
+</script>
+</body>
+</html>

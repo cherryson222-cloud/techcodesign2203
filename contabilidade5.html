@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Silva & Associados | Contabilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0f;--surface:#14141a;--card:#1a1a24;
+  --gold:#c9a84c;--gold2:#e8c97a;--white:#f4f3ef;
+  --g1:#b0adb8;--g2:#5a5868;--line:rgba(244,243,239,.07);
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+.grad{background:linear-gradient(135deg,var(--gold),var(--gold2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(12,12,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:1rem 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.nav-logo{font-family:'Urbanist',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:.5px;}
+.nav-logo span{background:linear-gradient(135deg,var(--gold),var(--gold2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--g1);transition:color .3s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0c0c0f;padding:.55rem 1.3rem;border-radius:50px;font-size:.82rem;font-weight:800;transition:var(--tr);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,168,76,.3);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--white);border-radius:1px;transition:var(--tr);}
+.mob{display:none;position:fixed;inset:0;background:rgba(12,12,15,.97);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateY(-100%);transition:transform .5s cubic-bezier(.77,0,.175,1);}
+.mob.open{transform:translateY(0);}
+.mob a{font-family:'Urbanist',sans-serif;font-size:1.6rem;font-weight:800;color:var(--white);}
+.mob a:hover{color:var(--gold);}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 80% 50%,rgba(201,168,76,.08),transparent 70%);}
+.hero-grid{display:grid;grid-template-columns:1fr 480px;gap:4rem;align-items:center;}
+.hero-eye{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:50px;padding:.35rem 1rem;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;}
+.hero-title{font-family:'Urbanist',sans-serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:900;letter-spacing:-2px;line-height:1.04;margin-bottom:1.2rem;}
+.hero-sub{font-size:1rem;color:var(--g1);line-height:1.8;max-width:480px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-gold{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0c0c0f;padding:.9rem 1.8rem;border-radius:50px;font-size:.88rem;font-weight:800;transition:var(--tr);}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(201,168,76,.3);}
+.btn-out{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--white);border:1.5px solid rgba(244,243,239,.18);padding:.88rem 1.7rem;border-radius:50px;font-size:.88rem;font-weight:600;transition:var(--tr);}
+.btn-out:hover{border-color:var(--gold);color:var(--gold);}
+
+/* HERO CARD */
+.hero-card{background:var(--surface);border:1px solid rgba(201,168,76,.15);border-radius:24px;padding:2rem;position:relative;overflow:hidden;}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.hc-label{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g2);margin-bottom:1.2rem;}
+.hc-item{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;background:rgba(244,243,239,.03);border:1px solid var(--line);border-radius:14px;margin-bottom:.6rem;transition:var(--tr);}
+.hc-item:hover{border-color:rgba(201,168,76,.2);background:rgba(201,168,76,.04);}
+.hc-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:rgba(201,168,76,.12);color:var(--gold);}
+.hc-name{font-size:.85rem;font-weight:600;color:var(--white);}
+.hc-desc{font-size:.72rem;color:var(--g1);margin-top:.1rem;}
+.hc-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin-top:1.2rem;}
+.hc-stat{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.12);border-radius:12px;padding:.9rem;text-align:center;}
+.hc-stat-n{font-family:'Urbanist',sans-serif;font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hc-stat-l{font-size:.65rem;color:var(--g2);margin-top:.15rem;}
+
+/* SECTION */
+.section{padding:clamp(4rem,7vw,6rem) 0;}
+.sec-eye{font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;}
+.sec-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-bottom:.8rem;}
+.sec-sub{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;}
+.center{text-align:center;}
+.center .sec-sub{margin:0 auto;}
+
+/* SERVIÇOS */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.svc-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.8rem;transition:var(--tr);position:relative;overflow:hidden;}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.06),transparent);opacity:0;transition:opacity .4s;}
+.svc-card:hover{border-color:rgba(201,168,76,.25);transform:translateY(-5px);}
+.svc-card:hover::before{opacity:1;}
+.svc-ic{width:52px;height:52px;border-radius:14px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--gold);margin-bottom:1.2rem;}
+.svc-name{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:800;margin-bottom:.5rem;}
+.svc-desc{font-size:.83rem;color:var(--g1);line-height:1.7;}
+.svc-list{list-style:none;margin-top:.9rem;display:flex;flex-direction:column;gap:.4rem;}
+.svc-list li{font-size:.78rem;color:var(--g2);display:flex;align-items:center;gap:.5rem;}
+.svc-list li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+
+/* DIFERENCIAIS */
+.diff-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:4rem;}
+.diff-img{border-radius:24px;overflow:hidden;height:420px;}
+.diff-img img{width:100%;height:100%;object-fit:cover;}
+.diff-list{display:flex;flex-direction:column;gap:1.2rem;}
+.diff-item{display:flex;align-items:flex-start;gap:1rem;}
+.diff-ic{width:44px;height:44px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.diff-ic.gold{background:rgba(201,168,76,.12);color:var(--gold);}
+.diff-title{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:800;margin-bottom:.3rem;}
+.diff-desc{font-size:.82rem;color:var(--g1);line-height:1.6;}
+
+/* DEPOIMENTOS */
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.dep-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.8rem;transition:border-color .3s;}
+.dep-card:hover{border-color:rgba(201,168,76,.2);}
+.dep-stars{display:flex;gap:.2rem;margin-bottom:1rem;}
+.dep-stars i{font-size:.85rem;color:var(--gold);}
+.dep-text{font-size:.85rem;color:var(--g1);line-height:1.75;margin-bottom:1.2rem;font-style:italic;}
+.dep-author{display:flex;align-items:center;gap:.8rem;}
+.dep-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:'Urbanist',sans-serif;font-size:.85rem;font-weight:900;color:#0c0c0f;flex-shrink:0;}
+.dep-name{font-size:.85rem;font-weight:700;color:var(--white);}
+.dep-role{font-size:.72rem;color:var(--g2);}
+
+/* EQUIPE */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;}
+.team-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:var(--tr);}
+.team-card:hover{border-color:rgba(201,168,76,.2);transform:translateY(-4px);}
+.team-img{height:180px;overflow:hidden;}
+.team-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3);}
+.team-body{padding:1.2rem;}
+.team-name{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:800;margin-bottom:.2rem;}
+.team-role{font-size:.75rem;color:var(--gold);}
+.team-crc{font-size:.72rem;color:var(--g2);margin-top:.2rem;}
+
+/* CONTATO */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:3rem;}
+.contact-info{display:flex;flex-direction:column;gap:1.2rem;}
+.ci-item{display:flex;align-items:flex-start;gap:1rem;}
+.ci-ic{width:44px;height:44px;border-radius:12px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.18);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--gold);flex-shrink:0;}
+.ci-label{font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:.2rem;}
+.ci-val{font-size:.88rem;color:var(--white);}
+.contact-form{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:2rem;position:relative;}
+.contact-form::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:24px 24px 0 0;}
+.cf-title{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:800;margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem;}
+.cf-title i{color:var(--gold);}
+.cf-field{margin-bottom:.9rem;position:relative;}
+.cf-field i{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--g2);font-size:.9rem;pointer-events:none;}
+.cf-input{width:100%;padding:.8rem .9rem .8rem 2.5rem;background:rgba(244,243,239,.04);border:1.5px solid var(--line);border-radius:12px;color:var(--white);font-family:'Figtree',sans-serif;font-size:.85rem;transition:border-color .3s;}
+.cf-input:focus{outline:none;border-color:var(--gold);}
+.cf-input::placeholder{color:rgba(244,243,239,.2);}
+.cf-ta{resize:none;height:90px;padding-top:.8rem;}
+.cf-btn{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0c0c0f;border:none;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);margin-top:.4rem;}
+.cf-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,168,76,.3);}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.8rem;margin-top:3rem;max-width:780px;margin-left:auto;margin-right:auto;}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .3s;}
+.faq-item.open{border-color:rgba(201,168,76,.3);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.4rem;user-select:none;}
+.faq-q-txt{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:700;}
+.faq-tog{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.4rem;}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.4rem 1.1rem;}
+.faq-a p{font-size:.84rem;color:var(--g1);line-height:1.8;}
+
+/* CTA BANNER */
+.cta-banner{background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(232,201,122,.06));border:1px solid rgba(201,168,76,.2);border-radius:28px;padding:clamp(2.5rem,5vw,4rem);text-align:center;position:relative;overflow:hidden;}
+.cta-banner::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(201,168,76,.12),transparent 70%);border-radius:50%;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:3rem 0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.footer-about{font-size:.83rem;color:var(--g1);line-height:1.7;margin-top:.6rem;max-width:240px;}
+.footer-col h4{font-family:'Urbanist',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-col ul li a{font-size:.82rem;color:var(--g1);transition:color .3s;}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-bottom{padding-top:1.5rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.footer-bottom p{font-size:.78rem;color:var(--g2);}
+.footer-socials{display:flex;gap:.6rem;}
+.soc{width:36px;height:36px;border-radius:50%;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.18);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.95rem;transition:var(--tr);}
+.soc:hover{background:var(--gold);color:#0c0c0f;}
+
+/* MAP PLACEHOLDER */
+.map-box{background:var(--card);border:1px solid var(--line);border-radius:16px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;margin-top:1.5rem;}
+.map-box i{font-size:2rem;color:var(--gold);opacity:.5;}
+.map-box p{font-size:.82rem;color:var(--g2);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.hero-grid{grid-template-columns:1fr;}.hero-card{display:none;}.svc-grid{grid-template-columns:repeat(2,1fr);}.team-grid{grid-template-columns:repeat(2,1fr);}.diff-wrap{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.ham{display:flex;}.mob{display:flex;}.dep-grid{grid-template-columns:1fr;}.contact-wrap{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr;}.team-grid{grid-template-columns:1fr 1fr;}.hero-btns{flex-direction:column;}.hero-btns a{justify-content:center;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo">Silva <span>&</span> Associados</div>
+      <ul class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="https://wa.me/5581999999999" class="nav-cta" target="_blank"><i class="ri-whatsapp-line"></i> Falar conosco</a>
+      <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mob" id="mob">
+  <a href="#servicos" class="ml">Serviços</a>
+  <a href="#diferenciais" class="ml">Diferenciais</a>
+  <a href="#equipe" class="ml">Equipe</a>
+  <a href="#contato" class="ml">Contato</a>
+  <a href="#faq" class="ml">FAQ</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eye"><i class="ri-building-line"></i> Escritório contábil · Recife – PE</div>
+        <h1 class="hero-title">Contabilidade que<br><span class="grad">simplifica</span> o<br>seu negócio.</h1>
+        <p class="hero-sub">Mais de 20 anos cuidando da saúde financeira de empresas em Recife. Soluções contábeis completas com atendimento personalizado e tecnologia de ponta.</p>
+        <div class="hero-btns">
+          <a href="#contato" class="btn-gold"><i class="ri-file-list-3-line"></i> Solicitar proposta</a>
+          <a href="#servicos" class="btn-out"><i class="ri-arrow-down-line"></i> Ver serviços</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-label">Nossos serviços</div>
+        <div class="hc-item"><div class="hc-ic"><i class="ri-file-chart-line"></i></div><div><div class="hc-name">Contabilidade Empresarial</div><div class="hc-desc">Escrituração e demonstrações contábeis</div></div></div>
+        <div class="hc-item"><div class="hc-ic"><i class="ri-government-line"></i></div><div><div class="hc-name">Gestão Tributária</div><div class="hc-desc">Planejamento e compliance fiscal</div></div></div>
+        <div class="hc-item"><div class="hc-ic"><i class="ri-team-line"></i></div><div><div class="hc-name">Departamento Pessoal</div><div class="hc-desc">Folha, admissão e rescisão</div></div></div>
+        <div class="hc-item"><div class="hc-ic"><i class="ri-store-line"></i></div><div><div class="hc-name">Abertura de Empresa</div><div class="hc-desc">MEI, ME, LTDA e demais regimes</div></div></div>
+        <div class="hc-stats">
+          <div class="hc-stat"><div class="hc-stat-n">20+</div><div class="hc-stat-l">Anos</div></div>
+          <div class="hc-stat"><div class="hc-stat-n">350+</div><div class="hc-stat-l">Clientes</div></div>
+          <div class="hc-stat"><div class="hc-stat-n">100%</div><div class="hc-stat-l">Digital</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">O que oferecemos</div>
+      <h2 class="sec-title">Soluções contábeis <span class="grad">completas</span></h2>
+      <p class="sec-sub">Do MEI à grande empresa, oferecemos suporte completo em todas as frentes da gestão financeira e contábil do seu negócio.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card"><div class="svc-ic"><i class="ri-file-chart-2-line"></i></div><div class="svc-name">Contabilidade Geral</div><div class="svc-desc">Escrituração contábil, balanços e demonstrações financeiras dentro das normas vigentes.</div><ul class="svc-list"><li>Livro diário e razão</li><li>Balancetes mensais</li><li>DRE e Balanço Patrimonial</li><li>Relatórios gerenciais</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-coins-line"></i></div><div class="svc-name">Gestão Tributária</div><div class="svc-desc">Planejamento fiscal para reduzir legalmente a carga tributária da sua empresa.</div><ul class="svc-list"><li>Simples Nacional</li><li>Lucro Presumido e Real</li><li>IRPJ, CSLL, PIS, COFINS</li><li>Planejamento fiscal preventivo</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-team-line"></i></div><div class="svc-name">Departamento Pessoal</div><div class="svc-desc">Gestão completa de folha de pagamento, admissões, demissões e obrigações trabalhistas.</div><ul class="svc-list"><li>Folha de pagamento</li><li>eSocial e SEFIP</li><li>Admissão e rescisão</li><li>Férias e 13º salário</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-store-2-line"></i></div><div class="svc-name">Abertura de Empresa</div><div class="svc-desc">Agilizamos todo o processo de abertura, regularização e legalização do seu negócio.</div><ul class="svc-list"><li>Registro na Junta Comercial</li><li>CNPJ e inscrições estaduais</li><li>Alvarás e licenças</li><li>MEI e microempresa</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-bar-chart-box-line"></i></div><div class="svc-name">Consultoria Financeira</div><div class="svc-desc">Análise e orientação para tomada de decisões estratégicas com base em dados reais.</div><ul class="svc-list"><li>Fluxo de caixa</li><li>Análise de rentabilidade</li><li>BDI e precificação</li><li>Projeções financeiras</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-robot-line"></i></div><div class="svc-name">Contabilidade Digital</div><div class="svc-desc">Atendimento 100% online com sistema integrado, documentos na nuvem e suporte em tempo real.</div><ul class="svc-list"><li>Portal do cliente</li><li>NF-e e NFS-e</li><li>Documentos na nuvem</li><li>Suporte via WhatsApp</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="section" id="diferenciais">
+  <div class="container">
+    <div class="sec-eye">Por que nos escolher</div>
+    <h2 class="sec-title">Experiência que faz a <span class="grad">diferença</span></h2>
+    <div class="diff-wrap">
+      <div class="diff-img"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&h=840&fit=crop" alt="Escritório contábil"></div>
+      <div class="diff-list">
+        <div class="diff-item"><div class="diff-ic gold"><i class="ri-award-line"></i></div><div><div class="diff-title">20+ anos de experiência</div><div class="diff-desc">Mais de duas décadas atendendo empresas de todos os portes e segmentos em Recife e região metropolitana.</div></div></div>
+        <div class="diff-item"><div class="diff-ic gold"><i class="ri-shield-check-line"></i></div><div><div class="diff-title">Compliance garantido</div><div class="diff-desc">Mantemos sua empresa 100% regularizada perante a Receita Federal, Estadual e Municipal — sem surpresas.</div></div></div>
+        <div class="diff-item"><div class="diff-ic gold"><i class="ri-customer-service-2-line"></i></div><div><div class="diff-title">Atendimento personalizado</div><div class="diff-desc">Cada cliente tem um contador dedicado. Você sempre fala com quem conhece a fundo a sua empresa.</div></div></div>
+        <div class="diff-item"><div class="diff-ic gold"><i class="ri-cpu-line"></i></div><div><div class="diff-title">Tecnologia integrada</div><div class="diff-desc">Sistema contábil em nuvem com acesso remoto 24h. Seus documentos sempre disponíveis, onde você estiver.</div></div></div>
+        <div class="diff-item"><div class="diff-ic gold"><i class="ri-money-cny-circle-line"></i></div><div><div class="diff-title">Economia tributária legal</div><div class="diff-desc">Nosso planejamento fiscal identifica oportunidades reais de redução de impostos dentro da legislação.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Depoimentos</div>
+      <h2 class="sec-title">O que nossos <span class="grad">clientes dizem</span></h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Desde que transferi minha empresa para a Silva & Associados, nunca mais tive dor de cabeça com o Fisco. Equipe extremamente competente e atenciosa."</p><div class="dep-author"><div class="dep-av">MR</div><div><div class="dep-name">Marcos Rodrigues</div><div class="dep-role">Sócio · Distribuidora MR</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Abri meu negócio com o suporte deles e em menos de uma semana já tinha CNPJ, alvará e tudo regularizado. Recomendo sem hesitar!"</p><div class="dep-author"><div class="dep-av">CF</div><div><div class="dep-name">Camila Freitas</div><div class="dep-role">Proprietária · Clínica Estética CF</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"O planejamento tributário deles reduziu nossa carga de impostos em 28% no primeiro ano. Isso financiou nossa expansão para uma segunda unidade."</p><div class="dep-author"><div class="dep-av">JA</div><div><div class="dep-name">João Albuquerque</div><div class="dep-role">CEO · Grupo JA Alimentos</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section class="section" id="equipe">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Nossa equipe</div>
+      <h2 class="sec-title">Especialistas ao seu <span class="grad">lado</span></h2>
+      <p class="sec-sub">Contadores, tributaristas e especialistas em departamento pessoal prontos para cuidar da saúde financeira da sua empresa.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face" alt="Carlos Silva"></div><div class="team-body"><div class="team-name">Carlos Silva</div><div class="team-role">Sócio-Fundador</div><div class="team-crc">CRC/PE 12345</div></div></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face" alt="Ana Medeiros"></div><div class="team-body"><div class="team-name">Ana Medeiros</div><div class="team-role">Tributarista</div><div class="team-crc">CRC/PE 67890</div></div></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&h=300&fit=crop&crop=face" alt="Ricardo Lopes"></div><div class="team-body"><div class="team-name">Ricardo Lopes</div><div class="team-role">Depto. Pessoal</div><div class="team-crc">CRC/PE 11223</div></div></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop&crop=face" alt="Fernanda Costa"></div><div class="team-body"><div class="team-name">Fernanda Costa</div><div class="team-role">Contadora Sênior</div><div class="team-crc">CRC/PE 44556</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Dúvidas frequentes</div>
+      <h2 class="sec-title">Perguntas <span class="grad">frequentes</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Qual o prazo para abertura de empresa?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Em média, o processo leva de 3 a 10 dias úteis dependendo do tipo societário, município e atividade. Para MEI, o processo é feito online em minutos. Para outros formatos, cuidamos de todo o processo junto às entidades competentes.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Vocês atendem empresas de outros estados?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim! Com nosso sistema 100% digital, atendemos empresas em todo o território nacional. O cliente envia documentos digitalmente e recebe todo o suporte via WhatsApp, videochamada e portal exclusivo.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Como funciona a troca de contabilidade?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>É simples e sem burocracia. Nossa equipe cuida de toda a transição, solicita o distrato com o escritório anterior e realiza o levantamento de todas as obrigações pendentes. Você não precisa se preocupar com nada.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Qual regime tributário é melhor para minha empresa?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Depende do faturamento, atividade e margem de lucro. Fazemos um estudo gratuito para identificar se Simples Nacional, Lucro Presumido ou Lucro Real é mais vantajoso para o seu caso específico.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Vocês emitem nota fiscal pelo cliente?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim, auxiliamos na configuração dos sistemas de emissão de NF-e e NFS-e, e monitoramos as obrigações acessórias relacionadas. Em alguns planos, a emissão pode ser feita diretamente pela nossa equipe.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section" id="contato">
+  <div class="container">
+    <div class="sec-eye">Fale conosco</div>
+    <h2 class="sec-title">Solicite uma <span class="grad">proposta gratuita</span></h2>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <p style="font-size:.92rem;color:var(--g1);line-height:1.8;margin-bottom:.5rem;">Entre em contato e descubra como podemos simplificar a contabilidade do seu negócio. Resposta em até 24h.</p>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-map-pin-line"></i></div><div><div class="ci-label">Endereço</div><div class="ci-val">Av. Boa Viagem, 1500, Sala 301 · Recife – PE</div></div></div>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-phone-line"></i></div><div><div class="ci-label">Telefone</div><div class="ci-val">(81) 3333-4444 · (81) 9 9999-8888</div></div></div>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-mail-line"></i></div><div><div class="ci-label">E-mail</div><div class="ci-val">contato@silvaassociados.com.br</div></div></div>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-time-line"></i></div><div><div class="ci-label">Horário</div><div class="ci-val">Segunda a Sexta · 8h às 18h</div></div></div>
+        <div class="map-box"><i class="ri-map-pin-2-line"></i><p>Av. Boa Viagem, 1500 · Boa Viagem, Recife – PE</p></div>
+      </div>
+      <div class="contact-form">
+        <div class="cf-title"><i class="ri-file-list-3-line"></i> Proposta gratuita</div>
+        <div class="cf-field"><i class="ri-user-3-line"></i><input type="text" class="cf-input" placeholder="Nome completo"></div>
+        <div class="cf-field"><i class="ri-building-line"></i><input type="text" class="cf-input" placeholder="Nome da empresa (opcional)"></div>
+        <div class="cf-field"><i class="ri-whatsapp-line"></i><input type="tel" class="cf-input" placeholder="WhatsApp com DDD"></div>
+        <div class="cf-field"><i class="ri-mail-line"></i><input type="email" class="cf-input" placeholder="E-mail"></div>
+        <div class="cf-field" style="position:relative;"><i class="ri-chat-3-line" style="position:absolute;left:.9rem;top:.9rem;color:var(--g2);font-size:.9rem;"></i><textarea class="cf-input cf-ta" style="padding-left:2.5rem;" placeholder="Como podemos ajudar? (opcional)"></textarea></div>
+        <button class="cf-btn" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <div class="sec-eye" style="justify-content:center;display:flex;">Comece agora</div>
+      <h2 class="sec-title" style="margin:.6rem 0 .8rem;">Sua empresa merece uma contabilidade <span class="grad">de excelência</span></h2>
+      <p style="font-size:.95rem;color:var(--g1);max-width:520px;margin:0 auto 2rem;line-height:1.8;">Entre em contato hoje e receba uma análise gratuita da situação fiscal da sua empresa. Sem compromisso.</p>
+      <a href="https://wa.me/5581999999999" target="_blank" class="btn-gold" style="display:inline-flex;"><i class="ri-whatsapp-line"></i> Falar com um especialista</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="font-family:'Urbanist',sans-serif;font-size:1.05rem;font-weight:900;">Silva <span style="background:linear-gradient(135deg,var(--gold),var(--gold2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">&</span> Associados</div>
+        <p class="footer-about">Cuidando da saúde financeira e fiscal de empresas em Recife há mais de 20 anos.</p>
+        <div class="footer-socials" style="margin-top:1rem;">
+          <a href="#" class="soc"><i class="ri-instagram-fill"></i></a>
+          <a href="#" class="soc"><i class="ri-linkedin-fill"></i></a>
+          <a href="https://wa.me/5581999999999" class="soc" target="_blank"><i class="ri-whatsapp-fill"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Serviços</h4><ul><li><a href="#servicos">Contabilidade Geral</a></li><li><a href="#servicos">Gestão Tributária</a></li><li><a href="#servicos">Depto. Pessoal</a></li><li><a href="#servicos">Abertura de Empresa</a></li><li><a href="#servicos">Consultoria Financeira</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="tel:+558133334444">(81) 3333-4444</a></li><li><a href="https://wa.me/5581999999999" target="_blank">(81) 9 9999-8888</a></li><li><a href="mailto:contato@silvaassociados.com.br">contato@silvaassociados.com.br</a></li><li><a href="#">Av. Boa Viagem, 1500, Sala 301</a></li><li><a href="#">Seg–Sex · 8h às 18h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Silva & Associados. Todos os direitos reservados. CRC/PE 12345.</p><div class="footer-socials"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a></div></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+  if(ham&&mob){
+    ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+    mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');document.body.style.overflow='';});});
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.toggleFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Pro | Personal Trainer · Recife PE</title>
+<meta name="description" content="Personal trainer especializado em emagrecimento e hipertrofia. Treinos personalizados presenciais e online. Recife PE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{--ora:#e06420;--ora-l:#ff7a35;--ora-pale:#fff3ec;--cream:#fdf8f3;--dark:#1a0e06;--gray:#7a5a40;--border:#f0d8c0;--white:#fff;--shadow:0 8px 40px rgba(26,14,6,.1);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+.btn-voltar{position:fixed;top:20px;left:20px;z-index:9999;background:var(--ora);color:#fff;padding:10px 18px;border-radius:50px;text-decoration:none;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(224,100,32,.35);transition:.3s;}
+.btn-voltar:hover{background:#c05010;}
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;transition:.4s;}
+nav.scrolled{background:rgba(253,248,243,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(26,14,6,.08);}
+.nav-logo{font-size:1.2rem;font-weight:800;color:var(--dark);text-decoration:none;}
+.nav-logo span{color:var(--ora);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:.86rem;font-weight:500;color:var(--gray);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--ora);}
+.nav-btn{background:var(--ora);color:#fff;padding:10px 24px;border-radius:50px;font-size:.85rem;font-weight:700;text-decoration:none;transition:.3s;}
+.nav-btn:hover{background:#c05010;}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.ham span{width:22px;height:2px;background:var(--dark);border-radius:2px;display:block;transition:.3s;}
+.mob{display:none;position:fixed;inset:0;background:var(--cream);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mob.open{display:flex;}
+.mob a{font-size:1.8rem;font-weight:800;color:var(--dark);text-decoration:none;transition:color .3s;}
+.mob a:hover{color:var(--ora);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark);}
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 6% 80px;gap:60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:var(--ora-pale);filter:blur(60px);opacity:.8;pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--ora-pale);border:1px solid var(--border);padding:7px 16px;border-radius:50px;font-size:.78rem;font-weight:700;color:var(--ora);letter-spacing:.06em;margin-bottom:24px;}
+.hero-title{font-size:clamp(2.6rem,5vw,4rem);font-weight:800;line-height:1.05;color:var(--dark);margin-bottom:20px;}
+.hero-title em{color:var(--ora);font-style:normal;}
+.hero-sub{font-size:.97rem;font-weight:300;color:var(--gray);line-height:1.9;max-width:440px;margin-bottom:32px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+.btn-ora{background:var(--ora);color:#fff;padding:14px 30px;border-radius:50px;font-size:.9rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-ora:hover{background:#c05010;transform:translateY(-2px);}
+.btn-out{background:transparent;color:var(--ora);border:2px solid var(--ora);padding:14px 30px;border-radius:50px;font-size:.9rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-out:hover{background:var(--ora);color:#fff;}
+.hero-stats{display:flex;gap:28px;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap;}
+.hs-num{font-size:2rem;font-weight:800;color:var(--ora);line-height:1;}
+.hs-lbl{font-size:.72rem;color:var(--gray);margin-top:.2rem;}
+.hero-img{position:relative;}
+.hero-img-wrap{border-radius:20px 6px 20px 6px;overflow:hidden;box-shadow:var(--shadow);}
+.hero-img-wrap img{width:100%;height:560px;object-fit:cover;display:block;}
+.hero-float{position:absolute;bottom:28px;left:-20px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 30px rgba(26,14,6,.12);display:flex;align-items:center;gap:12px;}
+.hero-float i{font-size:1.3rem;color:var(--ora);}
+.hero-float strong{display:block;font-size:.9rem;color:var(--dark);}
+.hero-float span{font-size:.75rem;color:var(--gray);}
+/* SEÇÕES */
+section{padding:100px 6%;}
+.sec-inner{max-width:1100px;margin:0 auto;}
+.sec-tag{font-size:.72rem;font-weight:700;color:var(--ora);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;}
+.sec-h{font-size:clamp(2rem,3.5vw,2.8rem);font-weight:800;line-height:1.15;color:var(--dark);margin-bottom:16px;}
+.sec-h em{color:var(--ora);font-style:normal;}
+.sec-sub{font-size:.95rem;color:var(--gray);line-height:1.8;font-weight:300;}
+.center{text-align:center;}.center .sec-sub{max-width:560px;margin:0 auto 56px;}
+.bg-white{background:var(--white);}
+/* METODOLOGIA */
+.met-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;}
+.step{text-align:center;padding:28px 20px;background:var(--white);border-radius:16px;box-shadow:0 4px 20px rgba(26,14,6,.06);transition:.3s;}
+.step:hover{transform:translateY(-6px);}
+.step-num{font-size:2.4rem;font-weight:800;color:var(--ora);opacity:.2;line-height:1;margin-bottom:12px;}
+.step-icon{width:52px;height:52px;border-radius:50%;background:var(--ora-pale);display:flex;align-items:center;justify-content:center;color:var(--ora);font-size:1.2rem;margin:0 auto 14px;}
+.step h4{font-size:.92rem;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.step p{font-size:.83rem;color:var(--gray);line-height:1.65;}
+/* ANTES/DEPOIS */
+.ad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;}
+.ad-card{border-radius:14px;overflow:hidden;position:relative;box-shadow:0 6px 24px rgba(26,14,6,.1);}
+.ad-card img{width:100%;height:280px;object-fit:cover;display:block;}
+.ad-card-label{position:absolute;bottom:14px;left:14px;background:var(--ora);color:#fff;font-size:.72rem;font-weight:800;padding:5px 12px;border-radius:20px;letter-spacing:.06em;}
+.ad-result{padding:16px;background:#fff;}
+.ad-result strong{font-size:.9rem;font-weight:700;color:var(--dark);}
+.ad-result span{font-size:.78rem;color:var(--gray);display:block;margin-top:2px;}
+/* PLANOS */
+.planos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;}
+.plano{border:2px solid var(--border);border-radius:16px;padding:32px 24px;transition:.3s;}
+.plano.destaque{border-color:var(--ora);background:var(--ora);}
+.plano-nome{font-size:.78rem;font-weight:700;color:var(--ora);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.plano.destaque .plano-nome{color:rgba(255,255,255,.7);}
+.plano-preco{font-size:2.4rem;font-weight:800;color:var(--dark);margin-bottom:4px;}
+.plano.destaque .plano-preco{color:#fff;}
+.plano-per{font-size:.8rem;color:var(--gray);margin-bottom:20px;}
+.plano.destaque .plano-per{color:rgba(255,255,255,.6);}
+.plano-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:24px;}
+.plano-feats li{display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--gray);}
+.plano.destaque .plano-feats li{color:rgba(255,255,255,.88);}
+.plano-feats i{color:var(--ora);flex-shrink:0;}
+.plano.destaque .plano-feats i{color:#fff;}
+.btn-plano{display:block;text-align:center;padding:12px;border-radius:50px;font-size:.88rem;font-weight:700;text-decoration:none;transition:.3s;background:var(--ora-pale);color:var(--ora);}
+.btn-plano:hover{background:var(--ora);color:#fff;}
+.plano.destaque .btn-plano{background:#fff;color:var(--ora);}
+/* DEPOIMENTOS */
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;}
+.dcard{background:var(--ora-pale);border-radius:14px;padding:28px;}
+.dcard-stars{color:var(--ora);font-size:.82rem;margin-bottom:12px;}
+.dcard-text{font-size:.9rem;color:var(--gray);line-height:1.8;font-style:italic;margin-bottom:16px;}
+.dcard-name{font-size:.88rem;font-weight:700;color:var(--dark);}
+.dcard-info{font-size:.75rem;color:var(--gray);}
+/* CONTATO */
+.contato-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start;margin-top:56px;}
+.ci-item{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.ci-icon{width:40px;height:40px;background:var(--ora-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ora);flex-shrink:0;}
+.ci-label{font-size:.72rem;font-weight:700;color:var(--dark);display:block;letter-spacing:.06em;text-transform:uppercase;}
+.ci-text{font-size:.88rem;color:var(--gray);}
+.form-box{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:36px;box-shadow:var(--shadow);}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.fg label{font-size:.72rem;font-weight:700;color:var(--dark);letter-spacing:.06em;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.92rem;color:var(--dark);background:var(--cream);transition:border .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--ora);}
+.fg textarea{resize:vertical;min-height:80px;}
+.btn-wpp{width:100%;background:#25d366;color:#fff;padding:14px;border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.3s;margin-top:6px;}
+.btn-wpp:hover{background:#1da851;}
+footer{background:var(--dark);padding:56px 6% 24px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px;}
+.foot-brand p{font-size:.88rem;color:rgba(255,255,255,.35);line-height:1.8;margin-top:12px;max-width:240px;}
+.foot-col h5{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.25);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col ul a{font-size:.88rem;color:rgba(255,255,255,.4);text-decoration:none;transition:color .3s;}
+.foot-col ul a:hover{color:var(--ora);}
+.foot-bot{border-top:1px solid rgba(255,255,255,.06);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.foot-bot p{font-size:.78rem;color:rgba(255,255,255,.2);}
+.soc-row{display:flex;gap:10px;}
+.soc-a{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);text-decoration:none;transition:.3s;}
+.soc-a:hover{background:var(--ora);border-color:var(--ora);color:#fff;}
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+@media(max-width:1024px){.hero{grid-template-columns:1fr;}.hero-img{display:none;}.met-steps{grid-template-columns:1fr 1fr;}.ad-grid{grid-template-columns:1fr 1fr;}.depoi-grid{grid-template-columns:1fr 1fr;}.contato-grid{grid-template-columns:1fr;}.foot-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-btn{display:none;}.ham{display:flex;}.met-steps{grid-template-columns:1fr 1fr;}.ad-grid{grid-template-columns:1fr;}.depoi-grid{grid-template-columns:1fr;}.planos-grid{grid-template-columns:1fr;}.foot-grid{grid-template-columns:1fr;}.foot-bot{flex-direction:column;text-align:center;}}
+</style>
+</head>
+<body>
+<a href="javascript:history.back()" class="btn-voltar" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+<nav id="nav">
+  <a href="#" class="nav-logo">Personal<span>Pro</span></a>
+  <ul class="nav-links"><li><a href="#metodologia">Metodologia</a></li><li><a href="#resultados">Resultados</a></li><li><a href="#planos">Planos</a></li><li><a href="#depoimentos">Depoimentos</a></li><li><a href="#contato">Contato</a></li></ul>
+  <a href="#contato" class="nav-btn">Agendar Sessão</a>
+  <button class="ham" id="ham" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob" role="dialog" aria-label="Menu mobile">
+  <button class="mob-close" id="mob-close" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#metodologia" onclick="cM()">Metodologia</a><a href="#resultados" onclick="cM()">Resultados</a><a href="#planos" onclick="cM()">Planos</a><a href="#depoimentos" onclick="cM()">Depoimentos</a><a href="#contato" onclick="cM()">Contato</a>
+</div>
+<section class="hero" aria-label="Apresentação">
+  <div>
+    <div class="hero-tag"><i class="ri-medal-line"></i> Personal Trainer · CREF 12345-G/PE · Recife</div>
+    <h1 class="hero-title">Transformação real<br>com <em>treino inteligente.</em></h1>
+    <p class="hero-sub">Personal trainer com método exclusivo para emagrecimento e hipertrofia. Treinos presenciais em Recife e online para todo o Brasil.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-ora"><i class="ri-calendar-line"></i> Agendar Sessão Experimental</a>
+      <a href="#metodologia" class="btn-out"><i class="ri-arrow-down-line"></i> Como funciona</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-num">500+</div><div class="hs-lbl">Alunos transformados</div></div>
+      <div><div class="hs-num">7+</div><div class="hs-lbl">Anos de experiência</div></div>
+      <div><div class="hs-num">97%</div><div class="hs-lbl">Taxa de satisfação</div></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-wrap"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&h=900&fit=crop&auto=format" alt="Personal Trainer" loading="eager"></div>
+    <div class="hero-float"><i class="ri-award-line"></i><div><strong>CREF 12345-G/PE</strong><span>Registro ativo</span></div></div>
+  </div>
+</section>
+<section id="metodologia" class="bg-white">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Método</div><h2 class="sec-h">Como funciona o <em>PersonalPro</em></h2><p class="sec-sub">Um método estruturado em 4 etapas para resultados rápidos e duradouros.</p></div>
+    <div class="met-steps">
+      <div class="step"><div class="step-num">01</div><div class="step-icon"><i class="ri-search-line"></i></div><h4>Avaliação</h4><p>Anamnese completa, teste de composição corporal e definição do seu objetivo real.</p></div>
+      <div class="step"><div class="step-num">02</div><div class="step-icon"><i class="ri-file-list-3-line"></i></div><h4>Protocolo</h4><p>Treino 100% personalizado montado para o seu corpo, rotina e condicionamento atual.</p></div>
+      <div class="step"><div class="step-num">03</div><div class="step-icon"><i class="ri-run-line"></i></div><h4>Execução</h4><p>Treinos supervisionados com técnica correta, progressão de carga e motivação constante.</p></div>
+      <div class="step"><div class="step-num">04</div><div class="step-icon"><i class="ri-line-chart-line"></i></div><h4>Evolução</h4><p>Reavaliações mensais, ajustes do protocolo e celebração de cada conquista.</p></div>
+    </div>
+  </div>
+</section>
+<section id="resultados">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Resultados</div><h2 class="sec-h">Antes e <em>depois</em></h2><p class="sec-sub">Resultados reais de alunos reais. Cada história é única.</p></div>
+    <div class="ad-grid">
+      <div class="ad-card"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&h=400&fit=crop&auto=format" alt="Resultado 1" loading="lazy"><div class="ad-card-label">5 meses</div><div class="ad-result"><strong>−16kg de gordura</strong><span>Fernanda, 34 anos · Emagrecimento</span></div></div>
+      <div class="ad-card"><img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?w=500&h=400&fit=crop&auto=format" alt="Resultado 2" loading="lazy"><div class="ad-card-label">4 meses</div><div class="ad-result"><strong>+9kg de massa</strong><span>Rafael, 27 anos · Hipertrofia</span></div></div>
+      <div class="ad-card"><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=500&h=400&fit=crop&auto=format" alt="Resultado 3" loading="lazy"><div class="ad-card-label">3 meses</div><div class="ad-result"><strong>−10kg · +disposição</strong><span>Ana, 45 anos · Qualidade de vida</span></div></div>
+    </div>
+  </div>
+</section>
+<section id="planos" class="bg-white">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Planos</div><h2 class="sec-h">Invista em <em>você</em></h2><p class="sec-sub">Sessões presenciais em Recife ou online para todo o Brasil.</p></div>
+    <div class="planos-grid">
+      <div class="plano"><div class="plano-nome">Starter</div><div class="plano-preco">R$380</div><div class="plano-per">8 sessões/mês</div><ul class="plano-feats"><li><i class="ri-check-line"></i> 2 treinos/semana</li><li><i class="ri-check-line"></i> Avaliação física</li><li><i class="ri-check-line"></i> Protocolo personalizado</li><li><i class="ri-check-line"></i> Suporte por WhatsApp</li></ul><a href="#contato" class="btn-plano">Começar</a></div>
+      <div class="plano destaque"><div class="plano-nome">Intensivo</div><div class="plano-preco">R$560</div><div class="plano-per">12 sessões/mês</div><ul class="plano-feats"><li><i class="ri-check-line"></i> 3 treinos/semana</li><li><i class="ri-check-line"></i> Reavaliação mensal</li><li><i class="ri-check-line"></i> Orientação nutricional</li><li><i class="ri-check-line"></i> Suporte diário</li><li><i class="ri-check-line"></i> App de acompanhamento</li></ul><a href="#contato" class="btn-plano">Começar</a></div>
+      <div class="plano"><div class="plano-nome">Online</div><div class="plano-preco">R$180</div><div class="plano-per">por mês</div><ul class="plano-feats"><li><i class="ri-check-line"></i> Planilha de treinos</li><li><i class="ri-check-line"></i> Videoaulas dos exercícios</li><li><i class="ri-check-line"></i> Suporte por WhatsApp</li><li><i class="ri-check-line"></i> Reavaliação mensal</li></ul><a href="#contato" class="btn-plano">Começar</a></div>
+    </div>
+  </div>
+</section>
+<section id="depoimentos">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Depoimentos</div><h2 class="sec-h">Alunos que <em>transformaram</em> suas vidas</h2></div>
+    <div class="depoi-grid">
+      <div class="dcard"><div class="dcard-stars">★★★★★</div><p class="dcard-text">"Melhor investimento que já fiz. O método é diferente de tudo que já vi. Em 4 meses bati minhas metas de hipertrofia."</p><div class="dcard-name">Lucas T., 29 anos</div><div class="dcard-info">Plano Intensivo</div></div>
+      <div class="dcard"><div class="dcard-stars">★★★★★</div><p class="dcard-text">"Fiz online e funcionou! Recebi atenção como se fosse presencial. Os vídeos das técnicas são excelentes."</p><div class="dcard-name">Carla F., 38 anos</div><div class="dcard-info">Plano Online</div></div>
+      <div class="dcard"><div class="dcard-stars">★★★★★</div><p class="dcard-text">"Depois de duas gestações precisava retomar meu condicionamento. O personal adaptou tudo para minha realidade."</p><div class="dcard-name">Patrícia O., 35 anos</div><div class="dcard-info">Plano Starter</div></div>
+    </div>
+  </div>
+</section>
+<section id="contato" class="bg-white">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Contato</div><h2 class="sec-h">Agende sua <em>sessão experimental</em></h2></div>
+    <div class="contato-grid">
+      <div>
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.8;margin-bottom:24px;">Primeira sessão com avaliação e treino experimental gratuito para novos alunos.</p>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-whatsapp-line"></i></div><div><span class="ci-label">WhatsApp</span><span class="ci-text">(81) 9 9627-3630</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-map-pin-line"></i></div><div><span class="ci-label">Localização</span><span class="ci-text">Boa Viagem · Recife – PE</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-global-line"></i></div><div><span class="ci-label">Online</span><span class="ci-text">Para todo o Brasil</span></div></div>
+      </div>
+      <div class="form-box">
+        <div class="fg"><label>Nome</label><input type="text" id="cNome" placeholder="Seu nome completo"></div>
+        <div class="fg"><label>WhatsApp</label><input type="tel" id="cTel" placeholder="(81) 9 9999-9999"></div>
+        <div class="fg"><label>Objetivo</label><select id="cObj"><option value="">Selecione...</option><option>Emagrecimento</option><option>Hipertrofia</option><option>Condicionamento</option><option>Reabilitação</option><option>Qualidade de vida</option></select></div>
+        <div class="fg"><label>Modalidade</label><select id="cMod"><option value="">Selecione...</option><option>Presencial – Recife</option><option>Online</option></select></div>
+        <button class="btn-wpp" onclick="enviarWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand"><a href="#" style="font-size:1.2rem;font-weight:800;color:#fff;text-decoration:none;">Personal<span style="color:var(--ora);">Pro</span></a><p>Personal trainer especializado em transformação corporal com método exclusivo.</p></div>
+    <div class="foot-col"><h5>Navegação</h5><ul><li><a href="#metodologia">Metodologia</a></li><li><a href="#resultados">Resultados</a></li><li><a href="#planos">Planos</a></li><li><a href="#depoimentos">Depoimentos</a></li></ul></div>
+    <div class="foot-col"><h5>Contato</h5><ul><li><a href="https://wa.me/5581996273630">(81) 9 9627-3630</a></li><li><a href="#">Boa Viagem · Recife – PE</a></li><li><a href="#">CREF 12345-G/PE</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>&copy; 2026 PersonalPro · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</p><div class="soc-row"><a href="#" class="soc-a" aria-label="Instagram"><i class="ri-instagram-line"></i></a><a href="https://wa.me/5581996273630" class="soc-a" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a></div></div>
+</footer>
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+<script>
+(function(){
+  var nav=document.getElementById('nav'),ham=document.getElementById('ham'),mob=document.getElementById('mob'),mc=document.getElementById('mob-close');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);});
+  function openM(){mob.classList.add('open');document.body.style.overflow='hidden';ham.setAttribute('aria-expanded','true');}
+  function closeM(){mob.classList.remove('open');document.body.style.overflow='';ham.setAttribute('aria-expanded','false');}
+  ham.addEventListener('click',openM);mc.addEventListener('click',closeM);window.cM=closeM;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.enviarWpp=function(){
+    var nome=document.getElementById('cNome').value.trim(),tel=document.getElementById('cTel').value.trim(),obj=document.getElementById('cObj').value,mod=document.getElementById('cMod').value;
+    if(!nome){alert('Informe seu nome.');return;}if(!tel){alert('Informe seu WhatsApp.');return;}
+    window.open('https://wa.me/5581996273630?text=*💪 Sessão Experimental — PersonalPro*%0A%0A*Nome:* '+encodeURIComponent(nome)+'%0A*WhatsApp:* '+encodeURIComponent(tel)+(obj?'%0A*Objetivo:* '+encodeURIComponent(obj):'')+(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')+'%0A%0A_Gostaria de agendar minha sessão experimental!_','_blank');
+  };
+})();
+</script>
+</body>
+</html>

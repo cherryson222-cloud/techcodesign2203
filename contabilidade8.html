@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bureau Contábil | Contabilidade Completa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f3ef;--white:#ffffff;--dark:#111118;--s1:#1a1a24;
+  --teal:#0d9e8a;--teal2:#12b89e;--teal3:rgba(13,158,138,.1);
+  --g1:#5a5870;--g2:#9896a8;--line:#e2e0ec;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px;}
+
+.grad{background:linear-gradient(135deg,var(--teal),var(--teal2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(244,243,239,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:.9rem 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.nav-logo{display:flex;align-items:center;gap:.6rem;}
+.nl-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;}
+.nl-text{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:900;color:var(--dark);}
+.nl-text span{background:linear-gradient(135deg,var(--teal),var(--teal2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:.84rem;font-weight:500;color:var(--g1);transition:color .3s;}
+.nav-links a:hover{color:var(--teal);}
+.nav-cta{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:.52rem 1.2rem;border-radius:50px;font-size:.82rem;font-weight:700;transition:var(--tr);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,158,138,.25);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:1px;}
+.mob{display:none;position:fixed;inset:0;background:rgba(244,243,239,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateY(-100%);transition:transform .5s;}
+.mob.open{transform:translateY(0);}
+.mob a{font-family:'Urbanist',sans-serif;font-size:1.5rem;font-weight:800;color:var(--dark);}
+.mob a:hover{color:var(--teal);}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem;background:var(--white);position:relative;overflow:hidden;}
+.hero-shape{position:absolute;right:-200px;top:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(13,158,138,.06) 0%,transparent 70%);border-radius:50%;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal3);border:1px solid rgba(13,158,138,.2);border-radius:50px;padding:.35rem 1rem;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem;}
+.hero-title{font-family:'Urbanist',sans-serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;letter-spacing:-2px;line-height:1.04;margin-bottom:1.2rem;color:var(--dark);}
+.hero-sub{font-size:.98rem;color:var(--g1);line-height:1.85;max-width:460px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-teal{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:.9rem 1.8rem;border-radius:50px;font-size:.88rem;font-weight:700;transition:var(--tr);}
+.btn-teal:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(13,158,138,.25);}
+.btn-out{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--dark);border:1.5px solid var(--line);padding:.88rem 1.7rem;border-radius:50px;font-size:.88rem;font-weight:600;transition:var(--tr);}
+.btn-out:hover{border-color:var(--teal);color:var(--teal);}
+.hero-trust{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.ht-avatars{display:flex;}
+.ht-av{width:32px;height:32px;border-radius:50%;border:2px solid #fff;overflow:hidden;margin-left:-8px;}
+.ht-av:first-child{margin-left:0;}
+.ht-av img{width:100%;height:100%;object-fit:cover;}
+.ht-text{font-size:.78rem;color:var(--g1);}
+.ht-text strong{color:var(--dark);}
+
+/* HERO RIGHT */
+.hero-right-box{background:var(--bg);border-radius:24px;padding:1.8rem;border:1px solid var(--line);}
+.hrb-title{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:800;color:var(--dark);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem;}
+.hrb-title i{color:var(--teal);}
+.diag-item{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;background:var(--white);border-radius:12px;margin-bottom:.6rem;border:1px solid var(--line);transition:var(--tr);}
+.diag-item:hover{border-color:rgba(13,158,138,.3);}
+.di-ic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.di-ic.t{background:rgba(13,158,138,.1);color:var(--teal);}
+.di-ic.r{background:rgba(231,76,60,.08);color:#e74c3c;}
+.di-ic.o{background:rgba(243,156,18,.08);color:#f39c12;}
+.di-name{font-size:.82rem;font-weight:600;color:var(--dark);}
+.di-sub{font-size:.7rem;color:var(--g2);}
+.di-badge{font-size:.62rem;font-weight:700;padding:.18rem .5rem;border-radius:50px;margin-left:auto;white-space:nowrap;}
+.di-badge.ok{background:rgba(13,158,138,.1);color:var(--teal);}
+.di-badge.err{background:rgba(231,76,60,.08);color:#e74c3c;}
+.di-badge.warn{background:rgba(243,156,18,.08);color:#f39c12;}
+.hrb-cta{width:100%;margin-top:1rem;padding:.8rem;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:none;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.82rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.hrb-cta:hover{box-shadow:0 8px 20px rgba(13,158,138,.25);}
+
+/* SECTION */
+.section{padding:clamp(4rem,7vw,6rem) 0;}
+.sec-eye{font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:.7rem;}
+.sec-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;color:var(--dark);}
+.sec-sub{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-top:.7rem;}
+.center{text-align:center;}
+.center .sec-sub{margin:0 auto;}
+
+/* SERVIÇOS COMPLETOS */
+.svc-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;}
+.svc-tab{padding:.5rem 1.1rem;border-radius:50px;font-size:.8rem;font-weight:600;cursor:pointer;border:1.5px solid var(--line);color:var(--g1);background:transparent;transition:var(--tr);}
+.svc-tab.active,.svc-tab:hover{background:var(--teal3);border-color:rgba(13,158,138,.3);color:var(--teal);}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.svc-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1.8rem;transition:var(--tr);}
+.svc-card:hover{border-color:rgba(13,158,138,.3);transform:translateY(-4px);box-shadow:0 12px 32px rgba(13,158,138,.08);}
+.svc-ic{width:50px;height:50px;border-radius:14px;background:var(--teal3);border:1px solid rgba(13,158,138,.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--teal);margin-bottom:1.1rem;}
+.svc-name{font-family:'Urbanist',sans-serif;font-size:.98rem;font-weight:800;margin-bottom:.45rem;color:var(--dark);}
+.svc-desc{font-size:.82rem;color:var(--g1);line-height:1.7;}
+.svc-list{list-style:none;margin-top:.8rem;display:flex;flex-direction:column;gap:.4rem;}
+.svc-list li{font-size:.77rem;color:var(--g2);display:flex;align-items:center;gap:.5rem;}
+.svc-list li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+.svc-badge{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.2rem .6rem;border-radius:50px;background:var(--teal3);border:1px solid rgba(13,158,138,.2);color:var(--teal);}
+
+/* STATS */
+.stats-section{background:linear-gradient(135deg,var(--teal),var(--teal2));padding:clamp(3rem,5vw,4.5rem) 0;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+.stat-n{font-family:'Urbanist',sans-serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:900;color:#fff;line-height:1;}
+.stat-l{font-size:.8rem;color:rgba(255,255,255,.7);margin-top:.4rem;}
+
+/* PLANOS */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.plan-card{background:var(--white);border:2px solid var(--line);border-radius:24px;padding:2rem;position:relative;transition:var(--tr);}
+.plan-card.featured{border-color:var(--teal);box-shadow:0 12px 40px rgba(13,158,138,.12);}
+.plan-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-size:.65rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:.3rem .9rem;border-radius:50px;white-space:nowrap;}
+.plan-name{font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--g2);margin-bottom:.6rem;}
+.plan-price{font-family:'Urbanist',sans-serif;font-size:2.2rem;font-weight:900;color:var(--dark);line-height:1;margin-bottom:.3rem;}
+.plan-price span{font-size:.85rem;font-weight:500;color:var(--g2);}
+.plan-sub{font-size:.78rem;color:var(--g2);margin-bottom:1.5rem;}
+.plan-list{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.8rem;}
+.plan-list li{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--g1);}
+.plan-list li i{font-size:.9rem;color:var(--teal);flex-shrink:0;}
+.plan-list li.off{color:var(--g2);}
+.plan-list li.off i{color:var(--g2);opacity:.4;}
+.plan-btn{width:100%;padding:.85rem;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.85rem;font-weight:800;cursor:pointer;border:none;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.plan-btn.primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;}
+.plan-btn.primary:hover{box-shadow:0 8px 20px rgba(13,158,138,.25);}
+.plan-btn.out{background:transparent;color:var(--dark);border:1.5px solid var(--line);}
+.plan-btn.out:hover{border-color:var(--teal);color:var(--teal);}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.blog-card{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:var(--tr);}
+.blog-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.07);}
+.blog-img{height:176px;overflow:hidden;}
+.blog-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.blog-card:hover .blog-img img{transform:scale(1.06);}
+.blog-body{padding:1.3rem;}
+.blog-cat{font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal);background:var(--teal3);padding:.2rem .6rem;border-radius:50px;display:inline-block;margin-bottom:.7rem;}
+.blog-title{font-family:'Urbanist',sans-serif;font-size:.92rem;font-weight:800;line-height:1.35;margin-bottom:.45rem;color:var(--dark);}
+.blog-desc{font-size:.77rem;color:var(--g1);line-height:1.6;}
+.blog-meta{font-size:.7rem;color:var(--g2);margin-top:.8rem;display:flex;align-items:center;gap:.4rem;}
+
+/* FAQ */
+.faq-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:3rem;}
+.faq-list{display:flex;flex-direction:column;gap:.7rem;}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .3s;}
+.faq-item.open{border-color:rgba(13,158,138,.3);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;user-select:none;}
+.faq-q-txt{font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:700;color:var(--dark);}
+.faq-tog{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(13,158,138,.25);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.3rem;}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.3rem 1.1rem;}
+.faq-a p{font-size:.83rem;color:var(--g1);line-height:1.8;}
+.faq-aside{background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:24px;padding:2.5rem;color:#fff;position:relative;overflow:hidden;}
+.faq-aside::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:rgba(255,255,255,.06);border-radius:50%;}
+.fa-title{font-family:'Urbanist',sans-serif;font-size:1.3rem;font-weight:900;letter-spacing:-1px;margin-bottom:.6rem;}
+.fa-sub{font-size:.85rem;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:1.5rem;}
+.fa-btn{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--teal);padding:.85rem 1.6rem;border-radius:50px;font-size:.85rem;font-weight:800;transition:var(--tr);}
+.fa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.15);}
+.fa-info{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.15);}
+.fa-info-item{display:flex;align-items:center;gap:.7rem;font-size:.82rem;color:rgba(255,255,255,.8);}
+.fa-info-item i{font-size:1rem;color:rgba(255,255,255,.7);}
+
+/* CONTATO */
+.contact-section{background:var(--s1);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start;}
+.contact-left-d{padding:clamp(2rem,4vw,3rem) 0;}
+.contact-left-d .sec-title{color:#f0eee8;}
+.contact-left-d .sec-sub{color:#9896a8;}
+.ci-list{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem;}
+.ci-item{display:flex;align-items:flex-start;gap:1rem;}
+.ci-ic{width:42px;height:42px;border-radius:12px;background:rgba(13,158,138,.12);border:1px solid rgba(13,158,138,.2);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:var(--teal);flex-shrink:0;}
+.ci-label{font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#4a4858;margin-bottom:.2rem;}
+.ci-val{font-size:.85rem;color:#f0eee8;}
+.contact-form-d{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:2rem;position:relative;}
+.contact-form-d::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:24px 24px 0 0;}
+.cfd-title{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:800;color:#f0eee8;margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem;}
+.cfd-title i{color:var(--teal);}
+.cf-field{margin-bottom:.85rem;position:relative;}
+.cf-field i.fi{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:#4a4858;font-size:.88rem;pointer-events:none;}
+.cf-input-d{width:100%;padding:.8rem .9rem .8rem 2.5rem;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.08);color:#f0eee8;font-family:'Figtree',sans-serif;font-size:.85rem;border-radius:12px;transition:border-color .3s;}
+.cf-input-d:focus{outline:none;border-color:var(--teal);}
+.cf-input-d::placeholder{color:#4a4858;}
+.cf-ta-d{resize:none;height:90px;padding-top:.8rem;}
+.cf-btn-d{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:none;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);margin-top:.4rem;}
+.cf-btn-d:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(13,158,138,.3);}
+
+/* NEWSLETTER */
+.newsletter{background:var(--teal3);border:1px solid rgba(13,158,138,.2);border-radius:24px;padding:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-top:3rem;}
+.nl-left h3{font-family:'Urbanist',sans-serif;font-size:1.2rem;font-weight:900;color:var(--dark);margin-bottom:.3rem;}
+.nl-left p{font-size:.85rem;color:var(--g1);}
+.nl-form{display:flex;gap:.6rem;flex-wrap:wrap;}
+.nl-input{padding:.78rem 1rem;background:var(--white);border:1.5px solid var(--line);border-radius:50px;font-family:'Figtree',sans-serif;font-size:.85rem;color:var(--dark);min-width:240px;transition:border-color .3s;}
+.nl-input:focus{outline:none;border-color:var(--teal);}
+.nl-input::placeholder{color:var(--g2);}
+.nl-btn{padding:.78rem 1.4rem;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border:none;border-radius:50px;font-family:'Urbanist',sans-serif;font-size:.82rem;font-weight:800;cursor:pointer;transition:var(--tr);}
+.nl-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(13,158,138,.2);}
+
+/* FOOTER */
+footer{background:var(--dark);padding:3.5rem 0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.footer-logo{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem;}
+.footer-about{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:220px;}
+.footer-col h4{font-family:'Urbanist',sans-serif;font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-col ul li a{font-size:.8rem;color:rgba(255,255,255,.45);transition:color .3s;}
+.footer-col ul li a:hover{color:#fff;}
+.footer-bottom{padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:.75rem;color:rgba(255,255,255,.3);}
+.soc-row{display:flex;gap:.5rem;}
+.soc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.9rem;transition:var(--tr);}
+.soc:hover{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+@media(max-width:1024px){.hero-grid{grid-template-columns:1fr;}.hero-right-box{display:none;}.svc-grid{grid-template-columns:1fr 1fr;}.stats-grid{grid-template-columns:1fr 1fr;}.plans-grid{grid-template-columns:1fr;}.blog-grid{grid-template-columns:1fr 1fr;}.faq-wrap{grid-template-columns:1fr;}.contact-wrap{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.ham{display:flex;}.mob{display:flex;}.svc-grid{grid-template-columns:1fr;}.blog-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.hero-btns{flex-direction:column;}.hero-btns a{justify-content:center;}.stats-grid{grid-template-columns:1fr 1fr;}.newsletter{flex-direction:column;}.nl-form{width:100%;}.nl-input{min-width:0;flex:1;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo"><div class="nl-icon"><i class="ri-building-2-line"></i></div><div class="nl-text"><span>Bureau</span> Contábil</div></div>
+      <ul class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="https://wa.me/5581999999999" class="nav-cta" target="_blank"><i class="ri-whatsapp-line"></i> Falar conosco</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mob" id="mob">
+  <a href="#servicos" class="ml">Serviços</a>
+  <a href="#planos" class="ml">Planos</a>
+  <a href="#blog" class="ml">Blog</a>
+  <a href="#faq" class="ml">FAQ</a>
+  <a href="#contato" class="ml">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-shape"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag"><i class="ri-verified-badge-line"></i> Contabilidade completa · Recife – PE</div>
+        <h1 class="hero-title">Tudo que sua empresa<br>precisa em <span class="grad">um só lugar.</span></h1>
+        <p class="hero-sub">Contabilidade, fiscal, pessoal, consultoria e diagnóstico gratuito — tudo integrado em uma plataforma digital moderna com atendimento personalizado.</p>
+        <div class="hero-btns">
+          <a href="#contato" class="btn-teal"><i class="ri-stethoscope-line"></i> Diagnóstico gratuito</a>
+          <a href="#planos" class="btn-out">Ver planos <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="hero-trust">
+          <div class="ht-avatars">
+            <div class="ht-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=face" alt=""></div>
+            <div class="ht-av"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=face" alt=""></div>
+            <div class="ht-av"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=64&h=64&fit=crop&crop=face" alt=""></div>
+          </div>
+          <span class="ht-text"><strong>+400 empresas</strong> já confiam no Bureau Contábil</span>
+        </div>
+      </div>
+      <div class="hero-right-box">
+        <div class="hrb-title"><i class="ri-stethoscope-line"></i> Diagnóstico fiscal gratuito</div>
+        <div class="diag-item"><div class="di-ic t"><i class="ri-checkbox-circle-line"></i></div><div><div class="di-name">Regime tributário</div><div class="di-sub">Simples Nacional · Vigente</div></div><span class="di-badge ok">Adequado</span></div>
+        <div class="diag-item"><div class="di-ic r"><i class="ri-error-warning-line"></i></div><div><div class="di-name">Obrigações acessórias</div><div class="di-sub">DIRF · Vence em 28 dias</div></div><span class="di-badge err">Atenção</span></div>
+        <div class="diag-item"><div class="di-ic o"><i class="ri-time-line"></i></div><div><div class="di-name">Folha de pagamento</div><div class="di-sub">eSocial · Revisão pendente</div></div><span class="di-badge warn">Revisar</span></div>
+        <div class="diag-item"><div class="di-ic t"><i class="ri-shield-check-line"></i></div><div><div class="di-name">Certidões negativas</div><div class="di-sub">Federal, Estadual e Municipal</div></div><span class="di-badge ok">Válidas</span></div>
+        <button class="hrb-cta" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-send-plane-line"></i> Receber diagnóstico completo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">O que oferecemos</div>
+      <h2 class="sec-title">Serviços <span class="grad">integrados</span></h2>
+      <p class="sec-sub">Uma plataforma completa de serviços contábeis para empresas que buscam eficiência, compliance e crescimento sustentável.</p>
+    </div>
+    <div class="svc-grid" style="margin-top:3rem;">
+      <div class="svc-card"><div class="svc-ic"><i class="ri-file-chart-2-line"></i></div><div class="svc-name">Contabilidade Empresarial</div><div class="svc-desc">Escrituração completa dentro das normas IFRS/CPC com relatórios gerenciais mensais.</div><ul class="svc-list"><li>Balanço e DRE</li><li>Livros contábeis</li><li>Notas explicativas</li><li>SPED Contábil</li></ul><span class="svc-badge">Incluso em todos os planos</span></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-coins-line"></i></div><div class="svc-name">Fiscal e Tributário</div><div class="svc-desc">Apuração de impostos, emissão de guias e entrega de todas as obrigações acessórias.</div><ul class="svc-list"><li>ICMS, ISS, IPI</li><li>PIS, COFINS, IRPJ</li><li>SPED Fiscal</li><li>ECF e DCTF</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-team-line"></i></div><div class="svc-name">Departamento Pessoal</div><div class="svc-desc">Gestão completa de RH com eSocial, folha de pagamento e todas as obrigações trabalhistas.</div><ul class="svc-list"><li>Folha de pagamento</li><li>eSocial e EFD-Reinf</li><li>FGTS e INSS</li><li>Admissão e rescisão</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-store-2-line"></i></div><div class="svc-name">Abertura e Legalização</div><div class="svc-desc">Abertura, alteração e encerramento de empresas com agilidade e segurança.</div><ul class="svc-list"><li>Junta Comercial</li><li>CNPJ e inscrições</li><li>Alvarás e licenças</li><li>Alterações societárias</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-bar-chart-box-line"></i></div><div class="svc-name">Consultoria Financeira</div><div class="svc-desc">Análise estratégica para apoiar decisões de crescimento, investimento e expansão.</div><ul class="svc-list"><li>Fluxo de caixa</li><li>Planejamento tributário</li><li>Análise de viabilidade</li><li>Projeções financeiras</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-cloud-line"></i></div><div class="svc-name">Plataforma Digital</div><div class="svc-desc">Portal exclusivo com todos os documentos, relatórios e alertas de vencimento em tempo real.</div><ul class="svc-list"><li>Dashboard financeiro</li><li>Documentos na nuvem</li><li>Alertas de vencimentos</li><li>Suporte via WhatsApp</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div><div class="stat-n">400+</div><div class="stat-l">Empresas ativas</div></div>
+      <div><div class="stat-n">18a</div><div class="stat-l">No mercado</div></div>
+      <div><div class="stat-n">R$3M+</div><div class="stat-l">Economia tributária gerada</div></div>
+      <div><div class="stat-n">99%</div><div class="stat-l">Clientes sem multas</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANOS -->
+<section class="section" id="planos">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Investimento</div>
+      <h2 class="sec-title">Planos para cada <span class="grad">tamanho de empresa</span></h2>
+      <p class="sec-sub">Transparência total — sem surpresas na fatura. Escolha o plano ideal e comece hoje mesmo.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Essencial</div>
+        <div class="plan-price">Sob consulta<span> /mês</span></div>
+        <div class="plan-sub">Para MEI e microempresas</div>
+        <ul class="plan-list">
+          <li><i class="ri-check-line"></i> Contabilidade básica</li>
+          <li><i class="ri-check-line"></i> Apuração de impostos</li>
+          <li><i class="ri-check-line"></i> 1 sócio no eSocial</li>
+          <li><i class="ri-check-line"></i> Portal digital</li>
+          <li class="off"><i class="ri-close-line"></i> Depto. pessoal</li>
+          <li class="off"><i class="ri-close-line"></i> Consultoria financeira</li>
+        </ul>
+        <button class="plan-btn out" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Solicitar proposta</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Mais escolhido</div>
+        <div class="plan-name">Profissional</div>
+        <div class="plan-price">Sob consulta<span> /mês</span></div>
+        <div class="plan-sub">Para pequenas e médias empresas</div>
+        <ul class="plan-list">
+          <li><i class="ri-check-line"></i> Contabilidade completa</li>
+          <li><i class="ri-check-line"></i> Fiscal e tributário</li>
+          <li><i class="ri-check-line"></i> Depto. pessoal — até 10 func.</li>
+          <li><i class="ri-check-line"></i> Planejamento tributário anual</li>
+          <li><i class="ri-check-line"></i> Portal digital premium</li>
+          <li><i class="ri-check-line"></i> Suporte prioritário</li>
+        </ul>
+        <button class="plan-btn primary" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Solicitar proposta</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Empresarial</div>
+        <div class="plan-price">Sob consulta<span> /mês</span></div>
+        <div class="plan-sub">Para médias e grandes empresas</div>
+        <ul class="plan-list">
+          <li><i class="ri-check-line"></i> Tudo do Profissional</li>
+          <li><i class="ri-check-line"></i> Depto. pessoal ilimitado</li>
+          <li><i class="ri-check-line"></i> Consultoria financeira mensal</li>
+          <li><i class="ri-check-line"></i> Contador dedicado exclusivo</li>
+          <li><i class="ri-check-line"></i> Relatórios executivos</li>
+          <li><i class="ri-check-line"></i> Atendimento presencial</li>
+        </ul>
+        <button class="plan-btn out" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Solicitar proposta</button>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.8rem;color:var(--g2);margin-top:1.2rem;"><i class="ri-information-line" style="color:var(--teal);"></i> Valores personalizados conforme faturamento e complexidade. Diagnóstico gratuito sem compromisso.</p>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section" id="blog" style="background:var(--white);">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div><div class="sec-eye">Conteúdo gratuito</div><h2 class="sec-title">Blog <span class="grad">& Artigos</span></h2></div>
+      <a href="#" class="btn-out" style="padding:.6rem 1.2rem;font-size:.8rem;">Ver todos <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=600&h=352&fit=crop" alt="Blog 1" loading="lazy"></div><div class="blog-body"><span class="blog-cat">Tributário</span><div class="blog-title">Como fazer a migração de regime tributário sem riscos em 2026</div><div class="blog-desc">Um passo a passo completo para mudar de Simples para Presumido ou Real com segurança e planejamento.</div><div class="blog-meta"><i class="ri-time-line"></i> 8 min · 12 Mar 2026</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=352&fit=crop" alt="Blog 2" loading="lazy"></div><div class="blog-body"><span class="blog-cat">Gestão</span><div class="blog-title">Fluxo de caixa: o que todo empresário precisa controlar todo mês</div><div class="blog-desc">Os indicadores essenciais e como interpretá-los para tomar melhores decisões financeiras no dia a dia.</div><div class="blog-meta"><i class="ri-time-line"></i> 6 min · 5 Mar 2026</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=352&fit=crop" alt="Blog 3" loading="lazy"></div><div class="blog-body"><span class="blog-cat">eSocial</span><div class="blog-title">eSocial 2026: tudo que sua empresa precisa fazer até março</div><div class="blog-desc">Checklist completo com todas as obrigações e prazos do eSocial para não cair em multas desnecessárias.</div><div class="blog-meta"><i class="ri-time-line"></i> 5 min · 28 Fev 2026</div></div></div>
+    </div>
+    <!-- Newsletter -->
+    <div class="newsletter">
+      <div class="nl-left"><h3>Receba conteúdo gratuito no e-mail</h3><p>Artigos, alertas de prazos e dicas fiscais — toda semana, sem spam.</p></div>
+      <div class="nl-form"><input type="email" class="nl-input" placeholder="Seu melhor e-mail"><button class="nl-btn">Assinar grátis</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Dúvidas</div>
+      <h2 class="sec-title">Perguntas <span class="grad">frequentes</span></h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-list">
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">O diagnóstico gratuito é mesmo sem compromisso?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim, 100% sem compromisso. Fazemos uma análise da situação fiscal atual da sua empresa e apresentamos os pontos de atenção e oportunidades. Você decide se quer prosseguir conosco ou não — sem pressão.</p></div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Como funciona a plataforma digital?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Você recebe acesso a um portal exclusivo com dashboard financeiro, todos os documentos contábeis, guias de impostos, alertas de vencimento e histórico completo. Disponível 24h no computador ou celular.</p></div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Quanto tempo leva para fazer a migração?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Entre 5 e 15 dias úteis, dependendo do tamanho da empresa e da situação com o escritório anterior. Nossa equipe cuida de todo o processo de transição, incluindo a solicitação de distrato e recuperação de documentos históricos.</p></div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Vocês atendem empresas recém-abertas?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim! Inclusive ajudamos no processo de abertura e já estruturamos toda a parte contábil e fiscal desde o início, evitando erros que podem custar caro no futuro.</p></div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">E se eu tiver dívidas com a Receita Federal?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Nossa equipe analisa a situação, identifica as melhores opções de regularização (PERT, parcelamentos, programas de transação) e elabora um plano de regularização personalizado para sua empresa.</p></div></div>
+      </div>
+      <div class="faq-aside">
+        <div class="fa-title">Ainda tem dúvidas?</div>
+        <p class="fa-sub">Nossa equipe responde rápido — geralmente em menos de 2 horas durante o horário comercial.</p>
+        <a href="https://wa.me/5581999999999" target="_blank" class="fa-btn"><i class="ri-whatsapp-line"></i> Falar agora no WhatsApp</a>
+        <div class="fa-info">
+          <div class="fa-info-item"><i class="ri-time-line"></i> Seg a Sex · 8h às 18h</div>
+          <div class="fa-info-item"><i class="ri-map-pin-line"></i> Recife – PE · Atendimento presencial</div>
+          <div class="fa-info-item"><i class="ri-mail-line"></i> contato@bureaucontabil.com.br</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section contact-section" id="contato" style="background:var(--s1);">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-left-d">
+        <div class="sec-eye">Fale conosco</div>
+        <h2 class="sec-title" style="color:#f0eee8;">Solicite seu<br><span class="grad">diagnóstico gratuito</span></h2>
+        <p class="sec-sub" style="color:#9896a8;margin-top:.7rem;">Descubra como economizar em impostos e colocar a contabilidade da sua empresa em dia — sem compromisso.</p>
+        <div class="ci-list">
+          <div class="ci-item"><div class="ci-ic"><i class="ri-map-pin-line"></i></div><div><div class="ci-label">Endereço</div><div class="ci-val">R. da Aurora, 800, Sala 502 · Recife – PE</div></div></div>
+          <div class="ci-item"><div class="ci-ic"><i class="ri-whatsapp-line"></i></div><div><div class="ci-label">WhatsApp</div><div class="ci-val">(81) 9 9777-5544</div></div></div>
+          <div class="ci-item"><div class="ci-ic"><i class="ri-mail-line"></i></div><div><div class="ci-label">E-mail</div><div class="ci-val">contato@bureaucontabil.com.br</div></div></div>
+          <div class="ci-item"><div class="ci-ic"><i class="ri-time-line"></i></div><div><div class="ci-label">Horário</div><div class="ci-val">Segunda a Sexta · 8h às 18h</div></div></div>
+        </div>
+      </div>
+      <div class="contact-form-d">
+        <div class="cfd-title"><i class="ri-stethoscope-line"></i> Diagnóstico gratuito</div>
+        <div class="cf-field"><i class="fi ri-user-3-line"></i><input type="text" class="cf-input-d" placeholder="Seu nome completo"></div>
+        <div class="cf-field"><i class="fi ri-building-line"></i><input type="text" class="cf-input-d" placeholder="Nome da empresa"></div>
+        <div class="cf-field"><i class="fi ri-whatsapp-line"></i><input type="tel" class="cf-input-d" placeholder="WhatsApp com DDD"></div>
+        <div class="cf-field"><i class="fi ri-mail-line"></i><input type="email" class="cf-input-d" placeholder="E-mail"></div>
+        <div class="cf-field"><i class="fi ri-coins-line"></i>
+          <select class="cf-input-d" style="padding-left:2.5rem;appearance:none;background:rgba(255,255,255,.05);">
+            <option value="" style="background:#1a1a24;">Regime tributário atual</option>
+            <option style="background:#1a1a24;">MEI</option>
+            <option style="background:#1a1a24;">Simples Nacional</option>
+            <option style="background:#1a1a24;">Lucro Presumido</option>
+            <option style="background:#1a1a24;">Lucro Real</option>
+            <option style="background:#1a1a24;">Não sei informar</option>
+          </select>
+        </div>
+        <div class="cf-field" style="position:relative;"><i class="fi ri-chat-3-line" style="position:absolute;left:.9rem;top:.9rem;color:#4a4858;"></i><textarea class="cf-input-d cf-ta-d" style="padding-left:2.5rem;" placeholder="Como podemos ajudar? (opcional)"></textarea></div>
+        <button class="cf-btn-d" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-send-plane-line"></i> Solicitar diagnóstico gratuito</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><div style="width:32px;height:32px;background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;"><i class="ri-building-2-line"></i></div><span style="font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:900;color:#fff;">Bureau Contábil</span></div>
+        <p class="footer-about">Contabilidade completa, fiscal, pessoal e consultoria — tudo integrado em uma plataforma digital moderna.</p>
+        <div class="soc-row" style="margin-top:1.2rem;"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a><a href="https://wa.me/5581999999999" target="_blank" class="soc"><i class="ri-whatsapp-fill"></i></a></div>
+      </div>
+      <div class="footer-col"><h4>Serviços</h4><ul><li><a href="#">Contabilidade</a></li><li><a href="#">Fiscal e Tributário</a></li><li><a href="#">Depto. Pessoal</a></li><li><a href="#">Consultoria</a></li><li><a href="#">Abertura de Empresa</a></li></ul></div>
+      <div class="footer-col"><h4>Empresa</h4><ul><li><a href="#">Sobre nós</a></li><li><a href="#">Planos</a></li><li><a href="#">Blog</a></li><li><a href="#">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="#">(81) 9 9777-5544</a></li><li><a href="#">contato@bureaucontabil.com.br</a></li><li><a href="#">R. da Aurora, 800, Sala 502</a></li><li><a href="#">Seg–Sex · 8h–18h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Bureau Contábil. CRC/PE 99887. Todos os direitos reservados.</p><div class="soc-row"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a></div></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+  if(ham&&mob){ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');document.body.style.overflow='';});});}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.toggleFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+})();
+</script>
+</body>
+</html>

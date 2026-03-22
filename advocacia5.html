@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lex Premium | Advocacia de Alto Padrão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;800;900&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--white:#ffffff;--dark:#0a0a0f;--s1:#121218;
+  --green:#0b6b4a;--green2:#0d8a5e;--green3:rgba(11,107,74,.1);
+  --g1:#5a5870;--g2:#9896a8;--line:#e6e4f0;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:3px;}
+.grad{background:linear-gradient(135deg,var(--green),var(--green2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,249,246,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:.9rem 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.nav-logo{display:flex;align-items:center;gap:.7rem;}
+.nl-badge{width:32px;height:32px;background:linear-gradient(135deg,var(--green),var(--green2));display:flex;align-items:center;justify-content:center;font-family:'Urbanist',sans-serif;font-size:.75rem;font-weight:900;color:#fff;letter-spacing:.5px;}
+.nl-text{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:900;color:var(--dark);}
+.nl-text span{background:linear-gradient(135deg,var(--green),var(--green2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:.84rem;font-weight:500;color:var(--g1);transition:color .3s;}
+.nav-links a:hover{color:var(--green);}
+.nav-cta{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:.52rem 1.3rem;border-radius:4px;font-size:.8rem;font-weight:700;letter-spacing:.3px;transition:var(--tr);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,107,74,.2);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:1px;}
+.mob{display:none;position:fixed;inset:0;background:rgba(250,249,246,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateY(-100%);transition:transform .5s;}
+.mob.open{transform:translateY(0);}
+.mob a{font-family:'Urbanist',sans-serif;font-size:1.5rem;font-weight:800;color:var(--dark);}
+.mob a:hover{color:var(--green);}
+
+/* HERO FULL */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:var(--white);}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem clamp(2rem,5vw,4rem) 4rem clamp(1rem,4vw,2rem);max-width:680px;margin-left:auto;}
+.hero-kicker{display:flex;align-items:center;gap:.7rem;margin-bottom:2rem;}
+.hk-dot{width:8px;height:8px;border-radius:50%;background:var(--green);}
+.hk-txt{font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green);}
+.hero-title{font-family:'Urbanist',sans-serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:900;letter-spacing:-2.5px;line-height:1.02;margin-bottom:1.4rem;color:var(--dark);}
+.hero-sub{font-size:1rem;color:var(--g1);line-height:1.9;max-width:440px;margin-bottom:2.2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem;}
+.btn-green{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:.9rem 2rem;font-size:.88rem;font-weight:700;transition:var(--tr);}
+.btn-green:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,107,74,.2);}
+.btn-ghost-g{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--dark);border:1.5px solid var(--line);padding:.88rem 1.7rem;font-size:.88rem;font-weight:600;transition:var(--tr);}
+.btn-ghost-g:hover{border-color:var(--green);color:var(--green);}
+.hero-pillars{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.pillar{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;background:var(--bg);border:1px solid var(--line);}
+.pillar-ic{font-size:.9rem;color:var(--green);}
+.pillar-txt{font-size:.8rem;font-weight:600;color:var(--dark);}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--white) 0%,transparent 20%);}
+.hero-badge{position:absolute;bottom:2.5rem;left:2rem;z-index:2;background:rgba(10,10,15,.9);border:1px solid rgba(11,107,74,.25);padding:1.2rem 1.6rem;backdrop-filter:blur(12px);}
+.hb-n{font-family:'Urbanist',sans-serif;font-size:2.2rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--green),var(--green2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hb-l{font-size:.7rem;color:rgba(255,255,255,.5);margin-top:.25rem;}
+
+/* SECTION */
+.section{padding:clamp(4rem,7vw,6rem) 0;}
+.sec-eye{font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:.7rem;}
+.sec-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;color:var(--dark);}
+.sec-sub{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-top:.8rem;}
+.center{text-align:center;}
+.center .sec-sub{margin-left:auto;margin-right:auto;}
+
+/* AREAS MINIMALISTAS */
+.areas-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);margin-top:3rem;}
+.area-row{display:flex;align-items:center;gap:1.5rem;padding:1.6rem 2rem;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;}
+.area-row:last-child{border-bottom:none;}
+.area-row:hover{background:var(--green3);}
+.ar-num{font-family:'Urbanist',sans-serif;font-size:.75rem;font-weight:800;letter-spacing:2px;color:var(--g2);width:32px;flex-shrink:0;}
+.ar-name{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:800;flex:1;color:var(--dark);}
+.ar-tags{display:flex;gap:.4rem;flex-wrap:wrap;}
+.ar-tag{font-size:.6rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:.18rem .55rem;background:var(--green3);border:1px solid rgba(11,107,74,.15);color:var(--green);}
+.ar-ic{color:var(--g2);font-size:.95rem;transition:var(--tr);}
+.area-row:hover .ar-ic{color:var(--green);transform:translateX(4px);}
+
+/* CASES */
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.case-card{background:var(--white);border:1px solid var(--line);padding:2rem;transition:var(--tr);position:relative;overflow:hidden;}
+.case-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--green),var(--green2));transform:scaleY(0);transition:transform .4s;}
+.case-card:hover{border-color:rgba(11,107,74,.2);}
+.case-card:hover::before{transform:scaleY(1);}
+.cc-seg{font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:.8rem;}
+.cc-title{font-family:'Urbanist',sans-serif;font-size:.98rem;font-weight:800;margin-bottom:.5rem;color:var(--dark);}
+.cc-desc{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:1rem;}
+.cc-result{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;color:var(--green);}
+.cc-result i{font-size:.9rem;}
+
+/* EQUIPE */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;}
+.team-card{background:var(--white);border:1px solid var(--line);overflow:hidden;transition:var(--tr);}
+.team-card:hover{border-color:rgba(11,107,74,.25);transform:translateY(-4px);}
+.team-img{height:200px;overflow:hidden;}
+.team-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3);transition:filter .4s,transform .5s;}
+.team-card:hover .team-img img{filter:grayscale(0);transform:scale(1.04);}
+.team-body{padding:1.2rem;}
+.team-name{font-family:'Urbanist',sans-serif;font-size:.93rem;font-weight:800;color:var(--dark);}
+.team-role{font-size:.72rem;color:var(--green);margin-top:.15rem;}
+.team-oab{font-size:.68rem;color:var(--g2);margin-top:.12rem;}
+
+/* PARCEIROS */
+.parceiros-section{background:var(--dark);padding:2.5rem 0;}
+.p-label{text-align:center;font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:1.5rem;}
+.p-row{display:flex;align-items:center;justify-content:center;gap:3.5rem;flex-wrap:wrap;}
+.p-logo{font-family:'Urbanist',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);transition:color .3s;}
+.p-logo:hover{color:rgba(255,255,255,.7);}
+
+/* DEPOIMENTOS */
+.dep-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:3rem;}
+.dep-card{background:var(--white);border:1px solid var(--line);padding:2rem;transition:border-color .3s;}
+.dep-card:hover{border-color:rgba(11,107,74,.2);}
+.dep-stars{display:flex;gap:.2rem;margin-bottom:1rem;}
+.dep-stars i{font-size:.8rem;color:#f59e0b;}
+.dep-text{font-size:.85rem;color:var(--g1);line-height:1.8;font-style:italic;margin-bottom:1.3rem;}
+.dep-bottom{display:flex;align-items:center;justify-content:space-between;}
+.dep-author{display:flex;align-items:center;gap:.8rem;}
+.dep-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green2));display:flex;align-items:center;justify-content:center;font-family:'Urbanist',sans-serif;font-size:.8rem;font-weight:900;color:#fff;flex-shrink:0;}
+.dep-name{font-size:.84rem;font-weight:700;color:var(--dark);}
+.dep-role{font-size:.7rem;color:var(--g2);}
+.dep-badge{font-size:.62rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:.2rem .6rem;background:var(--green3);border:1px solid rgba(11,107,74,.15);color:var(--green);}
+
+/* CTA + CONTATO */
+.cta-contact{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.cta-side{background:linear-gradient(135deg,var(--green),var(--green2));padding:clamp(2.5rem,5vw,4rem);display:flex;flex-direction:column;justify-content:center;}
+.cta-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;color:#fff;margin-bottom:.8rem;}
+.cta-sub{font-size:.92rem;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:2rem;}
+.cta-btn{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--green);padding:.9rem 2rem;font-size:.88rem;font-weight:800;transition:var(--tr);align-self:flex-start;}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.15);}
+.cta-stats{display:flex;gap:2rem;margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.15);}
+.cs-item{display:flex;flex-direction:column;}
+.cs-n{font-family:'Urbanist',sans-serif;font-size:1.6rem;font-weight:900;color:#fff;}
+.cs-l{font-size:.7rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;margin-top:.1rem;}
+.form-side{background:var(--bg);padding:clamp(2.5rem,5vw,4rem);}
+.fs-title{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:800;color:var(--dark);margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem;}
+.fs-title i{color:var(--green);}
+.cf-field{margin-bottom:.8rem;position:relative;}
+.cf-field i.fi{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--g2);font-size:.88rem;pointer-events:none;}
+.cf-input{width:100%;padding:.8rem .9rem .8rem 2.5rem;background:var(--white);border:1.5px solid var(--line);color:var(--dark);font-family:'Figtree',sans-serif;font-size:.85rem;border-radius:0;transition:border-color .3s;}
+.cf-input:focus{outline:none;border-color:var(--green);}
+.cf-input::placeholder{color:var(--g2);}
+.cf-ta{resize:none;height:85px;padding-top:.8rem;}
+.cf-btn{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border:none;font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.cf-btn:hover{box-shadow:0 10px 28px rgba(11,107,74,.2);}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);margin-top:3rem;max-width:760px;margin-left:auto;margin-right:auto;}
+.faq-item{border-bottom:1px solid var(--line);cursor:pointer;}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.5rem;user-select:none;transition:background .3s;}
+.faq-item:hover .faq-q,.faq-item.open .faq-q{background:var(--green3);}
+.faq-q-txt{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:700;color:var(--dark);}
+.faq-tog{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--green);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.5rem;}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.5rem 1.2rem;}
+.faq-a p{font-size:.83rem;color:var(--g1);line-height:1.85;}
+
+/* FOOTER */
+footer{background:var(--dark);padding:3.5rem 0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.fb-name{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:900;color:#eeecea;margin-bottom:.5rem;}
+.fb-about{font-size:.78rem;color:#4a4858;line-height:1.7;max-width:220px;}
+.footer-col h4{font-family:'Urbanist',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:.9rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.footer-col ul li a{font-size:.8rem;color:#4a4858;transition:color .3s;}
+.footer-col ul li a:hover{color:#eeecea;}
+.footer-bottom{padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:.74rem;color:#4a4858;}
+.soc-row{display:flex;gap:.5rem;}
+.soc{width:34px;height:34px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#4a4858;font-size:.9rem;transition:var(--tr);}
+.soc:hover{background:var(--green);color:#fff;border-color:var(--green);}
+
+@media(max-width:1100px){.hero{grid-template-columns:1fr;}.hero-right{display:none;}.hero-left{max-width:100%;margin-left:0;padding-top:7rem;}.team-grid{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.ham{display:flex;}.mob{display:flex;}.cases-grid{grid-template-columns:1fr;}.dep-grid{grid-template-columns:1fr;}.cta-contact{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.hero-btns{flex-direction:column;}.hero-btns a{justify-content:center;}.hero-pillars{grid-template-columns:1fr;}.team-grid{grid-template-columns:1fr 1fr;}.cta-stats{gap:1.2rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo"><div class="nl-badge">LEX</div><div class="nl-text"><span>Lex</span> Premium</div></div>
+      <ul class="nav-links">
+        <li><a href="#areas">Áreas</a></li>
+        <li><a href="#cases">Cases</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="https://wa.me/5581999999999" class="nav-cta" target="_blank">Consulta gratuita</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mob" id="mob">
+  <a href="#areas" class="ml">Áreas</a>
+  <a href="#cases" class="ml">Cases</a>
+  <a href="#equipe" class="ml">Equipe</a>
+  <a href="#contato" class="ml">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-kicker"><span class="hk-dot"></span><span class="hk-txt">Advocacia Premium · Recife – PE</span></div>
+    <h1 class="hero-title">Excelência jurídica<br>que você pode<br><span class="grad">medir.</span></h1>
+    <p class="hero-sub">Resultados comprovados, estratégia precisa e atendimento de alto padrão. Mais de 15 anos transformando complexidade jurídica em soluções claras.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-green"><i class="ri-calendar-check-line"></i> Consulta gratuita</a>
+      <a href="#cases" class="btn-ghost-g">Ver cases <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="hero-pillars">
+      <div class="pillar"><span class="pillar-ic"><i class="ri-shield-check-line"></i></span><span class="pillar-txt">Compliance total</span></div>
+      <div class="pillar"><span class="pillar-ic"><i class="ri-bar-chart-line"></i></span><span class="pillar-txt">92% taxa de êxito</span></div>
+      <div class="pillar"><span class="pillar-ic"><i class="ri-timer-flash-line"></i></span><span class="pillar-txt">Respostas em 2h</span></div>
+      <div class="pillar"><span class="pillar-ic"><i class="ri-global-line"></i></span><span class="pillar-txt">Atuação nacional</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=800&h=900&fit=crop" alt="Escritório Lex Premium">
+    <div class="hero-badge"><div class="hb-n">15+</div><div class="hb-l">Anos de excelência jurídica</div></div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="section" id="areas" style="background:var(--white);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+      <div>
+        <div class="sec-eye">Especialidades</div>
+        <h2 class="sec-title">Áreas de <span class="grad">atuação</span></h2>
+        <p class="sec-sub">Cada área conta com especialistas dedicados e experiência comprovada em casos de alta complexidade.</p>
+      </div>
+      <div style="padding-top:3.5rem;">
+        <p style="font-size:.88rem;color:var(--g1);line-height:1.8;">Nossa atuação estratégica e preventiva minimiza riscos antes que se tornem problemas — e quando são necessários, nossos advogados estão preparados para os litígios mais desafiadores.</p>
+      </div>
+    </div>
+    <div class="areas-list">
+      <div class="area-row"><span class="ar-num">01</span><span class="ar-name">Direito Empresarial & M&A</span><div class="ar-tags"><span class="ar-tag">Societário</span><span class="ar-tag">Contratos</span><span class="ar-tag">M&A</span></div><i class="ri-arrow-right-line ar-ic"></i></div>
+      <div class="area-row"><span class="ar-num">02</span><span class="ar-name">Direito Tributário & CARF</span><div class="ar-tags"><span class="ar-tag">Contencioso</span><span class="ar-tag">Créditos</span><span class="ar-tag">CARF</span></div><i class="ri-arrow-right-line ar-ic"></i></div>
+      <div class="area-row"><span class="ar-num">03</span><span class="ar-name">Direito Trabalhista Preventivo</span><div class="ar-tags"><span class="ar-tag">Patronal</span><span class="ar-tag">Compliance</span><span class="ar-tag">TST</span></div><i class="ri-arrow-right-line ar-ic"></i></div>
+      <div class="area-row"><span class="ar-num">04</span><span class="ar-name">Direito Imobiliário</span><div class="ar-tags"><span class="ar-tag">Incorporação</span><span class="ar-tag">Locação</span><span class="ar-tag">Regularização</span></div><i class="ri-arrow-right-line ar-ic"></i></div>
+      <div class="area-row"><span class="ar-num">05</span><span class="ar-name">Direito Civil & Sucessões</span><div class="ar-tags"><span class="ar-tag">Herança</span><span class="ar-tag">Família</span><span class="ar-tag">Testamentos</span></div><i class="ri-arrow-right-line ar-ic"></i></div>
+      <div class="area-row"><span class="ar-num">06</span><span class="ar-name">Direito Digital & LGPD</span><div class="ar-tags"><span class="ar-tag">LGPD</span><span class="ar-tag">Propriedade Intelectual</span><span class="ar-tag">Cyber</span></div><i class="ri-arrow-right-line ar-ic"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="section" id="cases">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Resultados</div>
+      <h2 class="sec-title">Cases de <span class="grad">sucesso</span></h2>
+      <p class="sec-sub">Resultados reais que comprovam nossa capacidade técnica e compromisso com os interesses dos nossos clientes.</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card"><div class="cc-seg">Direito Tributário</div><div class="cc-title">Exclusão do ICMS da base do PIS/COFINS</div><div class="cc-desc">Indústria de médio porte em Pernambuco. Ação judicial com sucesso na exclusão do ICMS da base de cálculo, gerando recuperação de créditos dos últimos 5 anos.</div><div class="cc-result"><i class="ri-arrow-up-circle-fill"></i> R$ 1,8M em créditos recuperados</div></div>
+      <div class="case-card"><div class="cc-seg">M&A</div><div class="cc-title">Due diligence em aquisição de rede varejista</div><div class="cc-desc">Empresa paulista adquirindo rede nordestina com 12 lojas. Nossa due diligence identificou passivos ocultos e renegociamos o preço com desconto de R$ 3,2M.</div><div class="cc-result"><i class="ri-shield-check-fill"></i> R$ 3,2M em riscos mapeados</div></div>
+      <div class="case-card"><div class="cc-seg">Trabalhista</div><div class="cc-title">Programa preventivo para construtora</div><div class="cc-desc">Implementamos programa de compliance trabalhista para construtora com 200 funcionários, reduzindo reclamações em 78% em 12 meses.</div><div class="cc-result"><i class="ri-arrow-down-circle-fill"></i> 78% menos reclamações</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section class="section" id="equipe" style="background:var(--white);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Nossa equipe</div>
+      <h2 class="sec-title">Especialistas <span class="grad">dedicados</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=400&fit=crop&crop=face" alt="" loading="lazy"></div><div class="team-body"><div class="team-name">Dr. Gustavo Lex</div><div class="team-role">Sócio-Fundador · Empresarial</div><div class="team-oab">OAB/PE 11.222</div></div></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=400&fit=crop&crop=face" alt="" loading="lazy"></div><div class="team-body"><div class="team-name">Dra. Patrícia Melo</div><div class="team-role">Sócia · Tributária</div><div class="team-oab">OAB/PE 33.444</div></div></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&h=400&fit=crop&crop=face" alt="" loading="lazy"></div><div class="team-body"><div class="team-name">Dr. Bruno Prado</div><div class="team-role">Sócio · Trabalhista</div><div class="team-oab">OAB/PE 55.666</div></div></div>
+      <div class="team-card"><div class="team-img"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=400&fit=crop&crop=face" alt="" loading="lazy"></div><div class="team-body"><div class="team-name">Dra. Juliana Costa</div><div class="team-role">Associada · Civil & Família</div><div class="team-oab">OAB/PE 77.888</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCEIROS -->
+<div class="parceiros-section">
+  <div class="container">
+    <div class="p-label">Correspondentes e parceiros em todo o Brasil</div>
+    <div class="p-row">
+      <span class="p-logo">São Paulo · SP</span>
+      <span class="p-logo">Rio de Janeiro · RJ</span>
+      <span class="p-logo">Brasília · DF</span>
+      <span class="p-logo">Fortaleza · CE</span>
+      <span class="p-logo">Salvador · BA</span>
+    </div>
+  </div>
+</div>
+
+<!-- DEPOIMENTOS -->
+<section class="section">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Depoimentos</div>
+      <h2 class="sec-title">Clientes que <span class="grad">confiam</span></h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"O Dr. Gustavo conduziu nossa operação de M&A com uma precisão técnica e estratégica que não encontramos em nenhum outro escritório. Resultado excepcional."</p><div class="dep-bottom"><div class="dep-author"><div class="dep-av">RB</div><div><div class="dep-name">Roberto Bastos</div><div class="dep-role">CEO · Grupo Bastos</div></div></div><span class="dep-badge">M&A</span></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Dra. Patrícia recuperou R$ 1,8 milhão em créditos que eu não sabia que tinha direito. Processo 100% administrativo, sem desgaste judicial. Impecável."</p><div class="dep-bottom"><div class="dep-author"><div class="dep-av">MV</div><div><div class="dep-name">Maria Vasconcelos</div><div class="dep-role">Diretora · Indústria MV</div></div></div><span class="dep-badge">Tributário</span></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"O programa trabalhista do Dr. Bruno reduziu nossas reclamações de forma impressionante. Além de resolver, eles ensinam como não ter o problema novamente."</p><div class="dep-bottom"><div class="dep-author"><div class="dep-av">LC</div><div><div class="dep-name">Leonardo Cunha</div><div class="dep-role">RH · Construtora LC</div></div></div><span class="dep-badge">Trabalhista</span></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Confiei meu inventário à Dra. Juliana e foi a melhor decisão. Processo complexo com 6 herdeiros resolvido de forma harmoniosa e eficiente em tempo recorde."</p><div class="dep-bottom"><div class="dep-author"><div class="dep-av">AS</div><div><div class="dep-name">Ana Sousa</div><div class="dep-role">Empresária</div></div></div><span class="dep-badge">Sucessões</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="center"><div class="sec-eye">Dúvidas</div><h2 class="sec-title">Perguntas <span class="grad">frequentes</span></h2></div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">O que diferencia o Lex Premium de outros escritórios?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Nossa diferença está na combinação de especialização profunda, atendimento ágil (respostas em até 2 horas) e foco em resultados mensuráveis. Não trabalhamos com volume — cada cliente recebe atenção dedicada de um especialista sênior.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Como é calculado o honorário?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Dependendo do tipo de serviço: por hora, valor fixo, êxito ou combinação. Para contencioso, trabalhamos com honorário de êxito — você só paga o percentual acordado se ganharmos. Tudo documentado antes de iniciar.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Atendem clientes de outros estados?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim. Temos correspondentes em todos os estados e atuamos em qualquer jurisdição do país. Para clientes fora de Pernambuco, o atendimento é 100% digital com a mesma qualidade.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Qual o porte mínimo de empresa para ser atendido?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Não temos restrição de porte. Atendemos desde profissionais autônomos e microempresas até grandes grupos empresariais. O que importa é a complexidade do caso e o alinhamento com nossa especialidade.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + CONTATO -->
+<div class="cta-contact" id="contato">
+  <div class="cta-side">
+    <h2 class="cta-title">Sua melhor defesa jurídica começa aqui.</h2>
+    <p class="cta-sub">Consulta gratuita, sem compromisso. Fale com um especialista e descubra as melhores opções para o seu caso.</p>
+    <a href="https://wa.me/5581999999999" target="_blank" class="cta-btn"><i class="ri-whatsapp-line"></i> Agendar pelo WhatsApp</a>
+    <div class="cta-stats">
+      <div class="cs-item"><span class="cs-n">15+</span><span class="cs-l">Anos</span></div>
+      <div class="cs-item"><span class="cs-n">92%</span><span class="cs-l">Êxito</span></div>
+      <div class="cs-item"><span class="cs-n">700+</span><span class="cs-l">Casos</span></div>
+    </div>
+  </div>
+  <div class="form-side">
+    <div class="fs-title"><i class="ri-file-list-3-line"></i> Solicitar consulta</div>
+    <div class="cf-field"><i class="fi ri-user-3-line"></i><input type="text" class="cf-input" placeholder="Seu nome completo"></div>
+    <div class="cf-field"><i class="fi ri-building-line"></i><input type="text" class="cf-input" placeholder="Empresa (se aplicável)"></div>
+    <div class="cf-field"><i class="fi ri-whatsapp-line"></i><input type="tel" class="cf-input" placeholder="WhatsApp"></div>
+    <div class="cf-field"><i class="fi ri-mail-line"></i><input type="email" class="cf-input" placeholder="E-mail"></div>
+    <div class="cf-field"><i class="fi ri-scales-line"></i>
+      <select class="cf-input" style="padding-left:2.5rem;appearance:none;">
+        <option value="">Área jurídica</option>
+        <option>Empresarial & M&A</option><option>Tributário</option>
+        <option>Trabalhista</option><option>Imobiliário</option>
+        <option>Civil & Família</option><option>LGPD / Digital</option><option>Outro</option>
+      </select>
+    </div>
+    <div class="cf-field" style="position:relative;"><i class="fi ri-chat-3-line" style="position:absolute;left:.9rem;top:.9rem;color:var(--g2);"></i><textarea class="cf-input cf-ta" style="padding-left:2.5rem;" placeholder="Descreva brevemente seu caso (opcional)"></textarea></div>
+    <button class="cf-btn" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-send-plane-line"></i> Enviar solicitação</button>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="fb-name"><span style="background:linear-gradient(135deg,var(--green),var(--green2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Lex</span> Premium Advocacia</div><p class="fb-about">Excelência jurídica mensurável para pessoas e empresas que não aceitam menos.</p><div class="soc-row" style="margin-top:1rem;"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a><a href="https://wa.me/5581999999999" target="_blank" class="soc"><i class="ri-whatsapp-fill"></i></a></div></div>
+      <div class="footer-col"><h4>Áreas</h4><ul><li><a href="#">Empresarial & M&A</a></li><li><a href="#">Tributário</a></li><li><a href="#">Trabalhista</a></li><li><a href="#">Imobiliário</a></li><li><a href="#">Civil & Família</a></li></ul></div>
+      <div class="footer-col"><h4>Escritório</h4><ul><li><a href="#">Quem somos</a></li><li><a href="#">Equipe</a></li><li><a href="#">Cases</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="#">(81) 9 9333-4455</a></li><li><a href="#">contato@lexpremium.com.br</a></li><li><a href="#">Recife – PE</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Lex Premium. OAB/PE 11.222. Todos os direitos reservados.</p><div class="soc-row"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a></div></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+  if(ham&&mob){ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');document.body.style.overflow='';});});}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.toggleFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+})();
+</script>
+</body>
+</html>

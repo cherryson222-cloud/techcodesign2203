@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos de Site para Nutricionistas | TechCoDesign</title>
+  <meta name="description" content="Modelos de sites para nutricionistas. Templates frescos e profissionais pela TechCoDesign.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root{--black:#090909;--magenta:#b515bf;--cyan:#33c5e8;--purple:#400f7d;--white:#fff;--gray:#a0a0a0;--glass:rgba(255,255,255,.05);}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6;}
+    .gradient-text{background:linear-gradient(135deg,var(--magenta),var(--cyan));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .animated-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;overflow:hidden;}
+    .gradient-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.2;}
+    .orb-1{width:500px;height:500px;background:var(--magenta);top:-10%;right:-10%;}
+    .orb-2{width:400px;height:400px;background:var(--cyan);bottom:-10%;left:-10%;}
+    header{padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto;}
+    .logo{font-family:'Urbanist',sans-serif;font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,var(--magenta),var(--cyan));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
+    .btn-back{color:var(--white);text-decoration:none;display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.95rem;transition:color .3s;border:1.5px solid rgba(255,255,255,.15);padding:.6rem 1.2rem;border-radius:50px;}
+    .btn-back:hover{color:var(--cyan);border-color:var(--cyan);}
+    .page-hero{text-align:center;padding:4rem 5% 0;max-width:1400px;margin:0 auto;}
+    .page-hero .badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(51,197,232,.1);border:1px solid rgba(51,197,232,.3);border-radius:50px;padding:.4rem 1.2rem;font-size:.8rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:1.5rem;}
+    .page-hero h1{font-family:'Urbanist',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-1.5px;margin-bottom:1rem;}
+    .page-hero p{color:var(--gray);max-width:600px;margin:0 auto 1.5rem;font-size:1.05rem;}
+    .model-count-badge{display:inline-block;background:rgba(181,21,191,.15);border:1px solid rgba(181,21,191,.3);border-radius:50px;padding:.4rem 1.2rem;font-size:.8rem;color:var(--magenta);font-weight:700;}
+    .notice-bar{max-width:1400px;margin:2rem auto 0;padding:0 5%;display:flex;justify-content:center;}
+    .notice-box{background:rgba(51,197,232,.04);border:1px solid rgba(51,197,232,.12);border-radius:100px;padding:0.7rem 1.5rem;display:flex;align-items:center;gap:1rem;text-align:left;}
+    .notice-icon{display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:rgba(51,197,232,.1);color:var(--cyan);border-radius:50%;font-size:1rem;flex-shrink:0;}
+    .notice-box p{color:var(--gray);font-size:.88rem;line-height:1.5;margin:0;}
+    .notice-box strong{color:var(--white);font-weight:700;}
+    main{padding:3rem 5% 6rem;max-width:1400px;margin:0 auto;}
+    .templates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem;}
+    .template-card{background:var(--glass);border:1px solid rgba(181,21,191,.2);border-radius:24px;overflow:hidden;transition:all .4s ease;display:flex;flex-direction:column;position:relative;}
+    .template-card:hover{transform:translateY(-10px);border-color:var(--cyan);box-shadow:0 20px 50px rgba(51,197,232,.15);}
+    .template-cover{height:220px;width:100%;position:relative;overflow:hidden;}
+    .template-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+    .template-card:hover .template-cover img{transform:scale(1.05);}
+    .template-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to bottom,transparent 0%,rgba(9,9,9,.8) 100%);}
+    .template-badge{position:absolute;top:14px;left:14px;background:linear-gradient(135deg,var(--magenta),var(--cyan));color:var(--white);padding:.3rem .9rem;border-radius:50px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;z-index:1;}
+    .template-info{padding:2rem;flex-grow:1;display:flex;flex-direction:column;}
+    .template-tag{display:inline-block;background:rgba(181,21,191,.2);color:var(--cyan);padding:.25rem .75rem;border-radius:50px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.8rem;align-self:flex-start;}
+    .template-title{font-family:'Urbanist',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:.5rem;}
+    .template-desc{color:var(--gray);font-size:.9rem;margin-bottom:1.2rem;flex-grow:1;line-height:1.6;}
+    .template-features{list-style:none;margin-bottom:1.5rem;}
+    .template-features li{font-size:.82rem;color:var(--gray);padding:.3rem 0 .3rem 1.4rem;position:relative;}
+    .template-features li::before{content:'✓';position:absolute;left:0;color:var(--cyan);font-weight:700;}
+    .btn-view{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:1rem;background:linear-gradient(135deg,var(--magenta),var(--cyan));color:var(--white);text-decoration:none;border-radius:12px;font-weight:700;font-family:'Urbanist',sans-serif;transition:all .3s;font-size:.95rem;}
+    .btn-view:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(181,21,191,.3);}
+    .cta-section{text-align:center;margin-top:4rem;padding:3.5rem;background:var(--glass);border:1px solid rgba(181,21,191,.2);border-radius:24px;}
+    .cta-section h3{font-family:'Urbanist',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:.8rem;}
+    .cta-section p{color:var(--gray);margin-bottom:2rem;}
+    .cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+    .btn-cta-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:linear-gradient(135deg,var(--magenta),var(--cyan));color:var(--white);text-decoration:none;border-radius:50px;font-weight:700;transition:all .3s;}
+    .btn-cta-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(181,21,191,.4);}
+    .btn-cta-secondary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:transparent;color:var(--white);text-decoration:none;border-radius:50px;font-weight:700;border:1.5px solid rgba(255,255,255,.2);transition:all .3s;}
+    .btn-cta-secondary:hover{border-color:var(--cyan);color:var(--cyan);}
+    footer{text-align:center;padding:2rem;color:var(--gray);border-top:1px solid rgba(255,255,255,.08);font-size:.88rem;}
+    footer a{color:var(--cyan);text-decoration:none;}
+    @media(max-width:768px){.templates-grid{grid-template-columns:1fr;}header{padding:1.5rem 5%;}}
+  </style>
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo">TECHCODESIGN</a>
+    <a href="index.html#modelos" class="btn-back"><i class="ri-arrow-left-line"></i> Voltar aos Modelos</a>
+  </header>
+
+  <div class="page-hero">
+    <div class="badge"><i class="ri-heart-pulse-line"></i> Nutricionista</div>
+    <h1>Modelos de Site para <span class="gradient-text">Nutricionista</span></h1>
+    <p>Templates frescos, leves e profissionais para nutricionistas. Transmitem saúde, confiança e resultados.</p>
+    <span class="model-count-badge">12 modelos disponíveis</span>
+  </div>
+
+  <div class="notice-bar">
+    <div class="notice-box">
+      <div class="notice-icon"><i class="ri-information-fill"></i></div>
+      <p><strong>Sites demonstrativos.</strong> Todos os dados exibidos (nome, CRN, endereço, telefone) são fictícios e serão substituídos pelas informações reais do seu consultório.</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="templates-grid">
+
+      <!-- MODELO 1 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista1.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Destaque</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 01</span>
+          <h3 class="template-title">Vida Leve</h3>
+          <p class="template-desc">Design em verde-oliva e bege cremoso. Para nutricionistas com foco em reeducação alimentar e bem-estar, com visual orgânico e acolhedor.</p>
+          <ul class="template-features">
+            <li>Seções: Hero, Sobre, Serviços, Especialidades, Blog, Contato</li>
+            <li>Depoimentos com resultados reais</li>
+            <li>Calculadora de IMC integrada</li>
+            <li>Blog com dicas nutricionais</li>
+          </ul>
+          <a href="nutricionista1.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 2 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista2.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 02</span>
+          <h3 class="template-title">Sport Nutrition</h3>
+          <p class="template-desc">Visual energético em verde-limão e preto para nutricionistas esportivos. Focado em atletas, ganho de massa muscular e performance física.</p>
+          <ul class="template-features">
+            <li>Hero com stats de resultados</li>
+            <li>Planos nutricionais por objetivo</li>
+            <li>Parceiros e marcas</li>
+            <li>Integração com agendamento</li>
+          </ul>
+          <a href="nutricionista2.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 3 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista3.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 03</span>
+          <h3 class="template-title">Nutri Funcional</h3>
+          <p class="template-desc">Design clean e científico em azul-petróleo e branco para nutricionistas funcionais. Transmite credibilidade clínica e abordagem baseada em evidências.</p>
+          <ul class="template-features">
+            <li>Seção de exames e protocolos</li>
+            <li>Abordagem funcional em destaque</li>
+            <li>Artigos científicos integrados</li>
+            <li>Consultas online + presencial</li>
+          </ul>
+          <a href="nutricionista3.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 4 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista4.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 04</span>
+          <h3 class="template-title">Nutri Premium</h3>
+          <p class="template-desc">Layout elegante em rose gold e branco para nutricionistas que buscam posicionamento premium. Focado em emagrecimento exclusivo e atendimento VIP.</p>
+          <ul class="template-features">
+            <li>Visual premium e sofisticado</li>
+            <li>Processo de atendimento em steps</li>
+            <li>Galeria de transformações</li>
+            <li>Lista de espera / agendamento VIP</li>
+          </ul>
+          <a href="nutricionista4.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 5 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista5.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 05</span>
+          <h3 class="template-title">Nutri Leveza</h3>
+          <p class="template-desc">Design leve em verde e creme. Focado em reeducação alimentar sem dietas restritivas, com método claro e planos detalhados.</p>
+          <ul class="template-features">
+            <li>Método passo a passo</li>
+            <li>Planos de acompanhamento</li>
+            <li>FAQ expandido</li>
+            <li>Visual clean e moderno</li>
+          </ul>
+          <a href="nutricionista5.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 6 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista6.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 06</span>
+          <h3 class="template-title">Performance Pro</h3>
+          <p class="template-desc">Visual dark mode com laranja vibrante. Ideal para nutrição esportiva, bodybuilding e alta performance.</p>
+          <ul class="template-features">
+            <li>Gráficos de macronutrientes</li>
+            <li>Protocolos específicos</li>
+            <li>Foco em resultados</li>
+            <li>Design agressivo e moderno</li>
+          </ul>
+          <a href="nutricionista6.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 7 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista7.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 07</span>
+          <h3 class="template-title">Saúde Feminina</h3>
+          <p class="template-desc">Design delicado em tons de blush e rose. Especializado em saúde da mulher, gestação, SOP e menopausa.</p>
+          <ul class="template-features">
+            <li>Fases da vida da mulher</li>
+            <li>Nutrição ciclica</li>
+            <li>Visual elegante e feminino</li>
+            <li>Depoimentos em destaque</li>
+          </ul>
+          <a href="nutricionista7.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 8 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista8.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 08</span>
+          <h3 class="template-title">Studio Nutri</h3>
+          <p class="template-desc">Site para clínicas de nutrição com equipe multidisciplinar. Design limpo em oliva e creme, transmitindo seriedade e acolhimento.</p>
+          <ul class="template-features">
+            <li>Apresentação de equipe</li>
+            <li>Múltiplas especialidades</li>
+            <li>Agendamento completo</li>
+            <li>Estrutura de clínica</li>
+          </ul>
+          <a href="nutricionista8.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 9 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista9.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 09</span>
+          <h3 class="template-title">Nutri Leveza V2</h3>
+          <p class="template-desc">Variação do modelo Nutri Leveza com ticker animado e design focado em conversão.</p>
+          <ul class="template-features"><li>Ticker Animado</li><li>Emagrecimento</li><li>Layout Fluido</li></ul>
+          <a href="nutricionista9.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 10 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista10.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 10</span>
+          <h3 class="template-title">Performance V2</h3>
+          <p class="template-desc">Design esportivo dark com laranja neon. Focado em alta performance e resultados visuais.</p>
+          <ul class="template-features"><li>Esportivo Dark</li><li>Alta Energia</li><li>Gráficos</li></ul>
+          <a href="nutricionista10.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 11 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista11.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 11</span>
+          <h3 class="template-title">Saúde da Mulher V2</h3>
+          <p class="template-desc">Design feminino em tons rosados e nude. Especializado em ciclos hormonais e gestação.</p>
+          <ul class="template-features"><li>Feminino</li><li>Ciclos</li><li>Delicado</li></ul>
+          <a href="nutricionista11.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 12 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="nutricionista12.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 12</span>
+          <h3 class="template-title">Clínica Integrativa V2</h3>
+          <p class="template-desc">Layout institucional para clínicas multidisciplinares com equipe e blog.</p>
+          <ul class="template-features"><li>Institucional</li><li>Equipe</li><li>Blog</li></ul>
+          <a href="nutricionista12.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cta-section">
+      <h3>Encontrou o modelo certo? <span class="gradient-text">Adaptamos para você!</span></h3>
+      <p>Personalizamos com seu nome, CRN, especialidades, fotos e informações do seu consultório.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/5581996273630?text=Ol%C3%A1!%20Tenho%20interesse%20em%20um%20modelo%20de%20site%20para%20nutricionista." target="_blank" class="btn-cta-primary">
+          <i class="ri-whatsapp-line"></i> Falar no WhatsApp
+        </a>
+        <a href="index.html#orcamento" class="btn-cta-secondary">
+          <i class="ri-calculator-line"></i> Fazer Orçamento Online
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <a href="index.html">TechCoDesign</a> — Desenvolvimento de Sites &amp; Identidade Visual · (81) 9 9627-3630</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Nutri | Clínica de Nutrição Integrativa</title>
+<meta name="description" content="Clínica de nutrição com equipe especializada. Emagrecimento, saúde funcional, nutrição esportiva e infantil. Atendimento presencial e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --olive:#5c6b3a;
+  --olive2:#7a8f4e;
+  --olive-pale:#f0f3e8;
+  --olive-light:#b8c98a;
+  --terracota:#c47a52;
+  --terra-pale:#faf0ea;
+  --cream:#fdfcf8;
+  --offwhite:#f6f4ef;
+  --dark:#1f1e18;
+  --mid:#6b6a5c;
+  --line:rgba(92,107,58,.15);
+  --shadow:0 8px 40px rgba(31,30,24,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Karla',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;transition:.4s;}
+nav.scrolled{background:rgba(253,252,248,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(31,30,24,.07);}
+.logo{display:flex;flex-direction:column;line-height:1.1;}
+.logo-name{font-family:'Tenor Sans',serif;font-size:1.3rem;color:var(--dark);letter-spacing:.04em;}
+.logo-name span{color:var(--olive);}
+.logo-sub{font-size:.66rem;font-weight:500;color:var(--mid);letter-spacing:.18em;text-transform:uppercase;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:.86rem;font-weight:500;color:var(--mid);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--olive);}
+.nav-btn{background:var(--olive);color:#fff;padding:11px 26px;border-radius:4px;font-size:.84rem;font-weight:600;text-decoration:none;transition:.3s;}
+.nav-btn:hover{background:var(--dark);}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+.ham span{width:22px;height:2px;background:var(--dark);display:block;}
+.mob{display:none;position:fixed;inset:0;background:var(--cream);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:30px;}
+.mob.open{display:flex;}
+.mob a{font-family:'Tenor Sans',serif;font-size:1.8rem;color:var(--dark);text-decoration:none;letter-spacing:.04em;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-left{background:var(--olive);padding:140px 5% 80px 8%;display:flex;flex-direction:column;justify-content:center;position:relative;}
+.hero-left::before{content:'';position:absolute;bottom:0;right:0;width:200px;height:200px;border-radius:50% 0 0 0;background:rgba(255,255,255,.05);}
+.hero-tag{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:.18em;text-transform:uppercase;margin-bottom:32px;}
+.hero-tag span{width:24px;height:1px;background:rgba(255,255,255,.4);}
+.hero-title{font-family:'Tenor Sans',serif;font-size:clamp(2.6rem,4.5vw,3.8rem);line-height:1.1;color:#fff;margin-bottom:24px;letter-spacing:.02em;}
+.hero-title em{font-style:italic;opacity:.7;}
+.hero-sub{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.7);line-height:1.9;max-width:400px;margin-bottom:44px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px;}
+.btn-w{background:#fff;color:var(--olive);padding:15px 34px;border-radius:4px;font-size:.9rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-w:hover{background:var(--olive-pale);color:var(--dark);}
+.btn-out{border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.8);padding:15px 34px;border-radius:4px;font-size:.9rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-out:hover{border-color:#fff;color:#fff;}
+.hero-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.hnum{border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:18px 16px;text-align:center;}
+.hnum strong{display:block;font-family:'Tenor Sans',serif;font-size:1.6rem;color:#fff;letter-spacing:.04em;}
+.hnum span{font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.08em;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;filter:brightness(.85) saturate(1.1);}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--olive) 0%,transparent 30%);}
+.hero-badge{position:absolute;bottom:40px;right:40px;z-index:2;background:rgba(253,252,248,.95);border-radius:10px;padding:16px 20px;}
+.hero-badge span{font-size:.74rem;font-weight:700;color:var(--mid);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px;}
+.hero-badge strong{font-family:'Tenor Sans',serif;font-size:1rem;color:var(--dark);letter-spacing:.04em;}
+
+/* PROPOSTA */
+.proposta{background:var(--offwhite);padding:80px 6%;}
+.prop-row{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;}
+.prop-item{text-align:center;}
+.prop-icon{width:60px;height:60px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--olive);font-size:1.3rem;margin:0 auto 18px;}
+.prop-item h4{font-family:'Tenor Sans',serif;font-size:1rem;color:var(--dark);margin-bottom:8px;letter-spacing:.02em;}
+.prop-item p{font-size:.85rem;font-weight:300;color:var(--mid);line-height:1.7;}
+
+/* SOBRE */
+.sobre{padding:110px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.sobre-img-col{position:relative;}
+.sobre-img-main{border-radius:8px;overflow:hidden;box-shadow:var(--shadow);}
+.sobre-img-main img{width:100%;height:540px;object-fit:cover;display:block;}
+.sobre-img-second{position:absolute;bottom:-24px;right:-24px;width:200px;height:200px;border-radius:8px;overflow:hidden;box-shadow:var(--shadow);border:4px solid var(--cream);}
+.sobre-img-second img{width:100%;height:100%;object-fit:cover;display:block;}
+.stag{font-size:.7rem;font-weight:700;color:var(--olive);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;}
+.sobre h2{font-family:'Tenor Sans',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--dark);margin-bottom:20px;line-height:1.2;letter-spacing:.02em;}
+.sobre p{font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.9;margin-bottom:16px;}
+.sobre-feat{display:flex;flex-direction:column;gap:18px;margin:28px 0;}
+.sfeat{display:flex;align-items:flex-start;gap:14px;}
+.sfeat-ico{width:40px;height:40px;border-radius:8px;background:var(--olive-pale);display:flex;align-items:center;justify-content:center;color:var(--olive);font-size:1rem;flex-shrink:0;}
+.sfeat h5{font-size:.93rem;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.sfeat p{font-size:.86rem;font-weight:300;color:var(--mid);line-height:1.6;}
+
+/* EQUIPE */
+.equipe{background:var(--dark);padding:110px 6%;}
+.sec-c{text-align:center;max-width:560px;margin:0 auto 64px;}
+.sec-c .stag{color:var(--olive-light);}
+.sec-c h2{font-family:'Tenor Sans',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:#fff;line-height:1.2;letter-spacing:.02em;}
+.sec-c p{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.8;margin-top:14px;}
+.equipe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.nutri-card{border:1px solid rgba(255,255,255,.07);border-radius:8px;overflow:hidden;transition:.3s;}
+.nutri-card:hover{border-color:var(--olive-light);transform:translateY(-4px);}
+.nutri-img{width:100%;height:220px;object-fit:cover;display:block;filter:grayscale(20%);}
+.nutri-body{padding:20px 18px;}
+.nutri-name{font-family:'Tenor Sans',serif;font-size:1rem;color:#fff;margin-bottom:4px;letter-spacing:.02em;}
+.nutri-area{font-size:.75rem;color:var(--olive-light);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;}
+.nutri-crn{font-size:.74rem;color:rgba(255,255,255,.3);}
+
+/* SERVICOS */
+.servicos{padding:110px 6%;background:var(--offwhite);}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px;}
+.serv-card{background:var(--cream);border-radius:8px;padding:36px 30px;border:1.5px solid var(--line);transition:.3s;position:relative;overflow:hidden;}
+.serv-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--olive);transform:scaleY(0);transition:.3s;transform-origin:bottom;}
+.serv-card:hover{border-color:var(--olive);box-shadow:var(--shadow);}
+.serv-card:hover::before{transform:scaleY(1);}
+.serv-num{font-family:'Tenor Sans',serif;font-size:2rem;color:var(--olive);opacity:.2;line-height:1;margin-bottom:14px;letter-spacing:.04em;}
+.serv-card h4{font-family:'Tenor Sans',serif;font-size:1.15rem;color:var(--dark);margin-bottom:12px;letter-spacing:.02em;}
+.serv-card p{font-size:.9rem;font-weight:300;color:var(--mid);line-height:1.8;}
+.serv-tag{display:inline-block;background:var(--olive-pale);color:var(--olive);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:3px;margin-top:16px;letter-spacing:.06em;}
+
+/* DEPOIMENTOS */
+.depoi{padding:110px 6%;}
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px;}
+.dcard{border:1px solid var(--line);border-radius:8px;padding:32px 26px;background:#fff;transition:.3s;}
+.dcard:hover{border-color:var(--olive);}
+.dcard-result{display:inline-block;background:var(--olive-pale);color:var(--olive);font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:3px;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase;}
+.dcard-text{font-family:'Tenor Sans',serif;font-size:.97rem;color:var(--dark);line-height:1.7;margin-bottom:22px;letter-spacing:.01em;}
+.dcard-auth{display:flex;align-items:center;gap:12px;}
+.dcard-av{width:42px;height:42px;border-radius:50%;background:var(--olive-pale);display:flex;align-items:center;justify-content:center;color:var(--olive);font-weight:700;}
+.dcard-auth strong{font-size:.9rem;color:var(--dark);}
+.dcard-auth span{font-size:.78rem;color:var(--mid);}
+
+/* AGENDA */
+.agenda{background:var(--olive);padding:110px 6%;}
+.agenda-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+.agenda-info .stag{color:rgba(255,255,255,.5);}
+.agenda-info h2{font-family:'Tenor Sans',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;margin-bottom:20px;line-height:1.2;letter-spacing:.02em;}
+.agenda-info p{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:32px;}
+.aginfo-items{display:flex;flex-direction:column;gap:14px;}
+.aii{display:flex;align-items:center;gap:14px;}
+.aii i{color:rgba(255,255,255,.6);font-size:1.1rem;}
+.aii span{font-size:.9rem;color:rgba(255,255,255,.65);}
+.agenda-form{background:var(--cream);border-radius:8px;padding:40px 36px;}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.fg label{font-size:.7rem;font-weight:700;color:var(--mid);letter-spacing:.14em;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{padding:13px 16px;background:var(--offwhite);border:1.5px solid var(--line);border-radius:4px;font-family:'Karla',sans-serif;font-size:.93rem;color:var(--dark);transition:border .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--olive);}
+.fg textarea{resize:vertical;min-height:80px;}
+.btn-ag{width:100%;background:var(--olive);color:#fff;padding:15px;border-radius:4px;font-family:'Karla',sans-serif;font-size:.95rem;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.3s;}
+.btn-ag:hover{background:var(--dark);}
+
+/* FAQ */
+.faq{background:var(--offwhite);padding:110px 6%;max-width:none;}
+.faq-inner{max-width:740px;margin:0 auto;}
+.faq-inner .stag{margin-bottom:14px;}
+.faq-inner h2{font-family:'Tenor Sans',serif;font-size:clamp(2rem,3vw,2.6rem);color:var(--dark);margin-bottom:48px;letter-spacing:.02em;}
+.faq-list{display:flex;flex-direction:column;gap:0;}
+.fi{border-bottom:1px solid var(--line);}
+.fi:first-child{border-top:1px solid var(--line);}
+.fi-q{padding:22px 0;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;font-size:.95rem;color:var(--dark);}
+.fi-q i{color:var(--olive);transition:transform .3s;flex-shrink:0;}
+.fi.open .fi-q i{transform:rotate(45deg);}
+.fi-a{display:none;padding:0 0 22px;font-size:.9rem;font-weight:300;color:var(--mid);line-height:1.8;}
+.fi.open .fi-a{display:block;}
+
+/* FOOTER */
+footer{background:var(--dark);padding:72px 6% 28px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.foot-logo .logo-name{color:#fff;font-size:1.4rem;}
+.foot-logo .logo-name span{color:var(--olive-light);}
+.foot-logo p{font-size:.88rem;color:rgba(255,255,255,.4);line-height:1.8;margin-top:14px;max-width:240px;font-weight:300;}
+.foot-col h5{font-size:.68rem;font-weight:700;color:rgba(255,255,255,.28);letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col a{font-size:.88rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s;}
+.foot-col a:hover{color:var(--olive-light);}
+.foot-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-bot p{font-size:.78rem;color:rgba(255,255,255,.25);}
+.soc-row{display:flex;gap:10px;}
+.soc-a{width:36px;height:36px;border-radius:4px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);text-decoration:none;transition:.3s;}
+.soc-a:hover{background:var(--olive);border-color:var(--olive);color:#fff;}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:130px 6% 80px;}
+  .prop-row{grid-template-columns:1fr 1fr;}
+  .sobre{grid-template-columns:1fr;}
+  .sobre-img-col{display:none;}
+  .equipe-grid{grid-template-columns:1fr 1fr;}
+  .serv-grid{grid-template-columns:1fr 1fr;}
+  .depoi-grid{grid-template-columns:1fr 1fr;}
+  .agenda-inner{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-btn{display:none;}
+  .ham{display:flex;}
+  .prop-row{grid-template-columns:1fr 1fr;}
+  .equipe-grid{grid-template-columns:1fr 1fr;}
+  .serv-grid{grid-template-columns:1fr;}
+  .depoi-grid{grid-template-columns:1fr;}
+  .agenda-form{padding:28px 20px;}
+  .foot-grid{grid-template-columns:1fr;}
+  .foot-bot{flex-direction:column;text-align:center;}
+}
+@media(max-width:480px){
+  .equipe-grid{grid-template-columns:1fr;}
+  .prop-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">
+    <div class="logo-name">Studio<span> Nutri</span></div>
+    <div class="logo-sub">Clínica de Nutrição Integrativa</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#agenda" class="nav-btn">Agendar Consulta</a>
+  <button class="ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <a href="#sobre" onclick="cM()">Sobre</a>
+  <a href="#equipe" onclick="cM()">Equipe</a>
+  <a href="#servicos" onclick="cM()">Serviços</a>
+  <a href="#depoimentos" onclick="cM()">Depoimentos</a>
+  <a href="#agenda" onclick="cM()">Agendar Consulta</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><span></span> Nutrição Integrativa & Funcional</div>
+    <h1 class="hero-title">Alimentação<br>que transforma<br><em>de dentro para fora.</em></h1>
+    <p class="hero-sub">Uma clínica de nutrição com equipe especializada, abordagem integrativa e foco no cuidado completo da sua saúde. Presencial em Brasília e online para todo o Brasil.</p>
+    <div class="hero-btns">
+      <a href="#agenda" class="btn-w"><i class="ri-calendar-line"></i> Agendar Consulta</a>
+      <a href="#equipe" class="btn-out"><i class="ri-team-line"></i> Nossa Equipe</a>
+    </div>
+    <div class="hero-nums">
+      <div class="hnum"><strong>15+</strong><span>Anos de clínica</span></div>
+      <div class="hnum"><strong>8.000+</strong><span>Consultas realizadas</span></div>
+      <div class="hnum"><strong>5</strong><span>Nutricionistas</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800&h=900&fit=crop" alt="Studio Nutri">
+    <div class="hero-badge">
+      <span>Clínica especializada</span>
+      <strong>Brasília & Online · Brasil</strong>
+    </div>
+  </div>
+</section>
+
+<!-- PROPOSTA -->
+<div class="proposta">
+  <div class="prop-row">
+    <div class="prop-item"><div class="prop-icon"><i class="ri-team-line"></i></div><h4>Equipe Especializada</h4><p>5 nutricionistas com especializações complementares para atender todas as suas necessidades.</p></div>
+    <div class="prop-item"><div class="prop-icon"><i class="ri-route-line"></i></div><h4>Abordagem Integrativa</h4><p>Nutrição, comportamento alimentar e estilo de vida integrados em um cuidado completo.</p></div>
+    <div class="prop-item"><div class="prop-icon"><i class="ri-file-user-line"></i></div><h4>Planos Personalizados</h4><p>Cada paciente recebe um protocolo único, construído para sua realidade e objetivos.</p></div>
+    <div class="prop-item"><div class="prop-icon"><i class="ri-video-line"></i></div><h4>Presencial & Online</h4><p>Clínica física em Brasília e atendimento online para qualquer lugar do Brasil.</p></div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-img-col">
+    <div class="sobre-img-main">
+      <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=700&fit=crop" alt="Studio Nutri">
+    </div>
+    <div class="sobre-img-second">
+      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=300&h=300&fit=crop" alt="Consultório">
+    </div>
+  </div>
+  <div>
+    <div class="stag">Sobre a clínica</div>
+    <h2>15 anos cuidando<br>da sua saúde com ciência</h2>
+    <p>O Studio Nutri nasceu da convicção de que nutrição bem feita vai muito além de dietas. É sobre entender o indivíduo na sua totalidade — bioquímica, comportamento, estilo de vida e objetivos.</p>
+    <p>Fundada em 2010 pela Dra. Helena Matos, a clínica cresceu para uma equipe de 5 especialistas com formações complementares, garantindo atendimento de excelência para qualquer demanda nutricional.</p>
+    <div class="sobre-feat">
+      <div class="sfeat"><div class="sfeat-ico"><i class="ri-team-line"></i></div><div><h5>Equipe multidisciplinar</h5><p>5 nutricionistas com especializações em clínica, esportiva, funcional, feminina e infantil.</p></div></div>
+      <div class="sfeat"><div class="sfeat-ico"><i class="ri-award-line"></i></div><div><h5>Reconhecimento profissional</h5><p>Premiação CRN-1 de excelência em atendimento nutricional por 3 anos consecutivos.</p></div></div>
+      <div class="sfeat"><div class="sfeat-ico"><i class="ri-heart-line"></i></div><div><h5>Parceiras de saúde</h5><p>Trabalhamos em parceria com médicos, psicólogos e fisioterapeutas para cuidado integral.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section class="equipe" id="equipe">
+  <div class="sec-c">
+    <div class="stag">Nossa equipe</div>
+    <h2>Especialistas em<br>cada área da nutrição</h2>
+    <p>Encontre o profissional ideal para a sua necessidade específica.</p>
+  </div>
+  <div class="equipe-grid">
+    <div class="nutri-card">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=300&fit=crop&crop=face" alt="Dra. Helena" class="nutri-img">
+      <div class="nutri-body"><div class="nutri-name">Dra. Helena Matos</div><div class="nutri-area">Fundadora · Nutrição Clínica</div><div class="nutri-crn">CRN 1/11223 · 15 anos exp.</div></div>
+    </div>
+    <div class="nutri-card">
+      <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=400&h=300&fit=crop&crop=face" alt="Dra. Renata" class="nutri-img">
+      <div class="nutri-body"><div class="nutri-name">Dra. Renata Alves</div><div class="nutri-area">Nutrição Feminina & Hormonal</div><div class="nutri-crn">CRN 1/22334 · 8 anos exp.</div></div>
+    </div>
+    <div class="nutri-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&crop=face" alt="Dr. Paulo" class="nutri-img">
+      <div class="nutri-body"><div class="nutri-name">Dr. Paulo Mendes</div><div class="nutri-area">Nutrição Esportiva</div><div class="nutri-crn">CRN 1/33445 · 10 anos exp.</div></div>
+    </div>
+    <div class="nutri-card">
+      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=400&h=300&fit=crop&crop=face" alt="Dra. Clara" class="nutri-img">
+      <div class="nutri-body"><div class="nutri-name">Dra. Clara Rocha</div><div class="nutri-area">Nutrição Infantil & Adolescentes</div><div class="nutri-crn">CRN 1/44556 · 6 anos exp.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <div class="sec-c" style="margin-bottom:0;">
+    <div class="stag" style="color:var(--olive);">Nossos serviços</div>
+    <h2 style="font-family:'Tenor Sans',serif;color:var(--dark);letter-spacing:.02em;">Atendimento para<br>cada necessidade</h2>
+    <p style="color:var(--mid);">Uma clínica completa com soluções para todas as demandas nutricionais.</p>
+  </div>
+  <div class="serv-grid">
+    <div class="serv-card">
+      <div class="serv-num">01</div>
+      <h4>Consulta Clínica</h4>
+      <p>Avaliação nutricional completa com anamnese detalhada, bioimpedância e elaboração de plano alimentar personalizado.</p>
+      <span class="serv-tag">Individual</span>
+    </div>
+    <div class="serv-card">
+      <div class="serv-num">02</div>
+      <h4>Nutrição Funcional</h4>
+      <p>Abordagem integrativa que investiga causas raiz de problemas de saúde: inflamação, disbiose, permeabilidade intestinal e mais.</p>
+      <span class="serv-tag">Integrativa</span>
+    </div>
+    <div class="serv-card">
+      <div class="serv-num">03</div>
+      <h4>Nutrição Esportiva</h4>
+      <p>Protocolo nutricional para performance, ganho de massa e recomposição corporal para atletas e praticantes de atividade física.</p>
+      <span class="serv-tag">Performance</span>
+    </div>
+    <div class="serv-card">
+      <div class="serv-num">04</div>
+      <h4>Saúde Feminina</h4>
+      <p>Atendimento especializado para SOP, menopausa, gestação, fertilidade e nutrição sincronizada ao ciclo menstrual.</p>
+      <span class="serv-tag">Feminino</span>
+    </div>
+    <div class="serv-card">
+      <div class="serv-num">05</div>
+      <h4>Nutrição Infantil</h4>
+      <p>Introdução alimentar, seletividade alimentar, sobrepeso infantil e hábitos saudáveis para crianças e adolescentes.</p>
+      <span class="serv-tag">Infantil</span>
+    </div>
+    <div class="serv-card">
+      <div class="serv-num">06</div>
+      <h4>Comportamento Alimentar</h4>
+      <p>Tratamento de compulsão alimentar, transtornos alimentares, relação emocional com a comida e saúde psicológica.</p>
+      <span class="serv-tag">Comportamental</span>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoi" id="depoimentos">
+  <div class="sec-c" style="margin-bottom:0;">
+    <div class="stag" style="color:var(--olive);">Depoimentos</div>
+    <h2 style="font-family:'Tenor Sans',serif;color:var(--dark);letter-spacing:.02em;">O que nossos pacientes<br>dizem sobre nós</h2>
+    <p style="color:var(--mid);">Resultados reais de transformação em saúde e qualidade de vida.</p>
+  </div>
+  <div class="depoi-grid">
+    <div class="dcard">
+      <div class="dcard-result">- 22 kg · 8 meses</div>
+      <p class="dcard-text">"O Studio Nutri mudou minha vida. O acompanhamento da Dra. Helena foi diferente de tudo que já fiz. Perdi peso, regulei meu colesterol e me sinto 10 anos mais nova."</p>
+      <div class="dcard-auth"><div class="dcard-av">S</div><div><strong>Sandra O.</strong><span>Nutrição clínica · 8 meses</span></div></div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-result">Performance máxima</div>
+      <p class="dcard-text">"O Dr. Paulo criou um protocolo que transformou meu desempenho nas maratonas. Bati meu PR em 12 minutos e me recupero muito mais rápido dos treinos longos."</p>
+      <div class="dcard-auth"><div class="dcard-av">E</div><div><strong>Eduardo F.</strong><span>Nutrição esportiva · 6 meses</span></div></div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-result">Criança saudável ✓</div>
+      <p class="dcard-text">"Meu filho de 7 anos era extremamente seletivo. A Dra. Clara criou estratégias que ampliaram o cardápio dele sem traumas. Hoje come de tudo e está no peso ideal."</p>
+      <div class="dcard-auth"><div class="dcard-av">P</div><div><strong>Priscila T.</strong><span>Nutrição infantil · 4 meses</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="agenda" id="agenda">
+  <div class="agenda-inner">
+    <div class="agenda-info">
+      <div class="stag">Agendamento</div>
+      <h2>Vamos cuidar<br>da sua saúde?</h2>
+      <p>Entre em contato e nossa equipe irá indicar o profissional mais adequado para sua necessidade.</p>
+      <div class="aginfo-items">
+        <div class="aii"><i class="ri-map-pin-line"></i><span>Asa Sul, Brasília — DF</span></div>
+        <div class="aii"><i class="ri-video-line"></i><span>Online — Todo o Brasil</span></div>
+        <div class="aii"><i class="ri-whatsapp-line"></i><span>(61) 9 9000-1111</span></div>
+        <div class="aii"><i class="ri-time-line"></i><span>Seg a Sex: 7h–20h · Sáb: 8h–14h</span></div>
+        <div class="aii"><i class="ri-shield-check-line"></i><span>Clínica registrada no CRN-1</span></div>
+      </div>
+    </div>
+    <div class="agenda-form">
+      <div class="fg"><label>Nome</label><input type="text" id="aNome" placeholder="Seu nome completo"></div>
+      <div class="fg"><label>WhatsApp</label><input type="tel" id="aTel" placeholder="(61) 9 0000-0000"></div>
+      <div class="fg"><label>Serviço desejado</label>
+        <select id="aServ">
+          <option value="">Selecione</option>
+          <option>Consulta clínica geral</option>
+          <option>Nutrição funcional</option>
+          <option>Nutrição esportiva</option>
+          <option>Saúde feminina / Hormonal</option>
+          <option>Nutrição infantil</option>
+          <option>Comportamento alimentar</option>
+          <option>Não sei ainda</option>
+        </select>
+      </div>
+      <div class="fg"><label>Modalidade</label>
+        <select id="aMod">
+          <option value="">Selecione</option>
+          <option>Presencial — Brasília, DF</option>
+          <option>Online — Videochamada</option>
+        </select>
+      </div>
+      <div class="fg"><label>Mensagem (opcional)</label><textarea id="aMsg" placeholder="Objetivos, condições de saúde, ou dúvidas..."></textarea></div>
+      <button class="btn-ag" onclick="aWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="stag">FAQ</div>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq-list">
+      <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Como escolho o nutricionista certo da equipe?</span><i class="ri-add-line"></i></div><div class="fi-a">Nossa equipe fará uma triagem inicial para entender sua demanda e indicar o profissional com melhor perfil. Se preferir, pode solicitar uma troca a qualquer momento — queremos que você esteja confortável com seu acompanhamento.</div></div>
+      <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Vocês atendem planos de saúde?</span><i class="ri-add-line"></i></div><div class="fi-a">Atendemos de forma particular. Emitimos recibos para que você possa solicitar reembolso junto ao seu plano de saúde, caso ele contemple consultas nutricionais. Consulte sua operadora sobre as condições.</div></div>
+      <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>O atendimento online é tão eficaz quanto o presencial?</span><i class="ri-add-line"></i></div><div class="fi-a">Para a maioria dos casos, sim. A principal diferença é a realização de bioimpedância, que fazemos no presencial. Para isso, orientamos locais próximos ao paciente para realizar o exame. Toda a anamnese, plano alimentar e acompanhamento funcionam da mesma forma.</div></div>
+      <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Atendem crianças pequenas?</span><i class="ri-add-line"></i></div><div class="fi-a">Sim! Nossa nutricionista infantil, Dra. Clara, atende desde a fase de introdução alimentar (6 meses). Para crianças menores, trabalhamos muito com orientação dos pais, que são os agentes fundamentais na alimentação nessa fase.</div></div>
+      <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Com que frequência são os retornos?</span><i class="ri-add-line"></i></div><div class="fi-a">Geralmente quinzenal no primeiro mês e mensal a partir do segundo. A frequência é ajustada de acordo com as necessidades individuais de cada paciente e a complexidade da demanda.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-logo">
+      <div class="logo-name">Studio<span> Nutri</span></div>
+      <p>Clínica de nutrição integrativa com equipe especializada. Cuidado completo para a sua saúde e bem-estar.</p>
+    </div>
+    <div class="foot-col"><h5>Navegação</h5><ul><li><a href="#sobre">Sobre</a></li><li><a href="#equipe">Equipe</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#depoimentos">Depoimentos</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div class="foot-col"><h5>Serviços</h5><ul><li><a href="#">Nutrição Clínica</a></li><li><a href="#">Nutrição Funcional</a></li><li><a href="#">Esportiva</a></li><li><a href="#">Feminina</a></li><li><a href="#">Infantil</a></li></ul></div>
+    <div class="foot-col"><h5>Contato</h5><ul><li><a href="https://wa.me/5561990001111">(61) 9 9000-1111</a></li><li><a href="#">contato@studionutri.com.br</a></li><li><a href="#">Asa Sul, Brasília — DF</a></li><li><a href="#">Registrada CRN-1</a></li></ul></div>
+  </div>
+  <div class="foot-bot">
+    <p>&copy; 2026 Studio Nutri · Clínica de Nutrição Integrativa · Brasília, DF · Todos os direitos reservados. Desenvolvido pela TechCoDesign.</p>
+    <div class="soc-row"><a href="#" class="soc-a"><i class="ri-instagram-line"></i></a><a href="#" class="soc-a"><i class="ri-whatsapp-line"></i></a><a href="#" class="soc-a"><i class="ri-facebook-line"></i></a><a href="#" class="soc-a"><i class="ri-youtube-line"></i></a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);});
+  document.getElementById('ham').addEventListener('click',function(){document.getElementById('mob').classList.toggle('open');});
+  window.cM=function(){document.getElementById('mob').classList.remove('open');};
+  window.tFi=function(item){var o=item.classList.contains('open');document.querySelectorAll('.fi.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+  window.aWpp=function(){
+    var nome=document.getElementById('aNome').value.trim();
+    var tel=document.getElementById('aTel').value.trim();
+    var serv=document.getElementById('aServ').value;
+    var mod=document.getElementById('aMod').value;
+    var msg=document.getElementById('aMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var txt='*🌿 Solicitação de Consulta — Studio Nutri*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(serv?'%0A*Serviço:* '+encodeURIComponent(serv):'')
+      +(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')
+      +(msg?'%0A%0A*Mensagem:*%0A'+encodeURIComponent(msg):'')
+      +'%0A%0A_Aguardo contato da equipe. Obrigado(a)!_';
+    window.open('https://wa.me/5561990001111?text='+txt,'_blank');
+  };
+})();
+</script>
+</body>
+</html>

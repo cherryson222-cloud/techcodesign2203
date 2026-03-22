@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. André Lopes | Psicólogo — Alta Performance Mental · Recife PE</title>
+<meta name="description" content="Psicólogo clínico especializado em saúde mental para líderes e executivos. Burnout, estresse e performance. Presencial em Recife e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d7377;
+  --teal-light:#e6f4f5;
+  --teal-mid:#4ecdc4;
+  --dark:#0f2027;
+  --gray:#637282;
+  --light:#f8fafb;
+  --white:#fff;
+  --border:#dce8ea;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden;line-height:1.6;}
+
+.btn-voltar{position:fixed;top:20px;left:20px;z-index:9999;background:var(--teal);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(13,115,119,.3);transition:background .3s;}
+.btn-voltar:hover{background:#0a5e61;}
+
+nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:1000;padding:1rem 0;transition:box-shadow .3s;}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center;}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--teal);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--gray);font-size:.88rem;text-decoration:none;font-weight:500;transition:color .3s;}
+.nav-links a:hover{color:var(--teal);}
+.nav-cta{background:var(--teal)!important;color:#fff!important;padding:.55rem 1.3rem;border-radius:50px;}
+.nav-ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.nav-ham span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px;transition:.3s;}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--white);z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--dark);text-decoration:none;transition:color .3s;}
+.mob-menu a:hover{color:var(--teal);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark);}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--dark) 0%,#1a3545 100%);display:flex;align-items:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(13,115,119,.25),transparent 65%);border-radius:50%;pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1;width:100%;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(13,115,119,.2);border:1px solid rgba(13,115,119,.4);color:var(--teal-mid);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;border-radius:4px;padding:.35rem .9rem;margin-bottom:1.5rem;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,5vw,3.6rem);color:#fff;line-height:1.15;margin-bottom:1.5rem;}
+.hero h1 em{color:var(--teal-mid);font-style:normal;}
+.hero p{color:rgba(255,255,255,.65);font-size:.95rem;line-height:1.8;margin-bottom:2.5rem;max-width:460px;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-teal{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:var(--teal);color:#fff;border-radius:50px;font-weight:600;text-decoration:none;font-size:.92rem;transition:all .3s;}
+.btn-teal:hover{background:#0a5e61;transform:translateY(-2px);}
+.btn-ghost-w{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:50px;font-weight:600;text-decoration:none;font-size:.92rem;transition:all .3s;}
+.btn-ghost-w:hover{border-color:var(--teal);color:var(--teal-mid);}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,.1);}
+.hm-num{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--teal-mid);display:block;line-height:1;}
+.hm-lbl{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:.3rem;}
+.hero-card{background:rgba(255,255,255,.06);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2rem;}
+.hc-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:#fff;margin-bottom:1.5rem;}
+.hc-items{display:flex;flex-direction:column;gap:1rem;}
+.hci{display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:rgba(255,255,255,.05);border-radius:12px;}
+.hci-icon{width:36px;height:36px;background:rgba(13,115,119,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--teal-mid);flex-shrink:0;}
+.hci-title{font-size:.88rem;font-weight:600;color:#fff;margin-bottom:.2rem;}
+.hci-sub{font-size:.75rem;color:rgba(255,255,255,.5);}
+
+/* SEÇÕES */
+section{padding:5rem 2rem;}
+.sec-inner{max-width:1200px;margin:0 auto;}
+.sec-tag{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--teal);margin-bottom:.5rem;}
+.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem;line-height:1.2;}
+.sec-desc{color:var(--gray);font-size:.92rem;max-width:580px;line-height:1.7;}
+.text-center{text-align:center;}
+.text-center .sec-desc{margin:0 auto 3rem;}
+.bg-light{background:var(--light);}
+
+/* SOBRE */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-img-wrap{border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.12);position:relative;}
+.about-img-wrap img{width:100%;height:500px;object-fit:cover;display:block;}
+.about-tag-card{position:absolute;bottom:28px;right:28px;background:var(--dark);color:#fff;border-radius:12px;padding:18px 22px;text-align:center;}
+.about-tag-card strong{display:block;font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--teal-mid);}
+.about-tag-card span{font-size:.75rem;color:rgba(255,255,255,.6);}
+.creds{margin:1.5rem 0;display:flex;flex-direction:column;gap:.8rem;}
+.cred-item{display:flex;align-items:center;gap:.8rem;font-size:.88rem;color:var(--gray);}
+.cred-item i{width:36px;height:36px;background:var(--teal-light);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:1rem;flex-shrink:0;}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .3s;}
+.card:hover{border-color:var(--teal);box-shadow:0 12px 40px rgba(13,115,119,.1);transform:translateY(-5px);}
+.card-icon{width:52px;height:52px;background:var(--teal-light);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:1.3rem;margin-bottom:1.2rem;}
+.card h3{font-size:.95rem;font-weight:700;margin-bottom:.5rem;}
+.card p{font-size:.84rem;color:var(--gray);line-height:1.6;}
+
+/* DEPOIMENTOS */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;}
+.t-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:2rem;}
+.stars{color:#f59e0b;font-size:.82rem;margin-bottom:.8rem;}
+.t-text{font-size:.88rem;color:var(--gray);font-style:italic;line-height:1.7;margin-bottom:1.2rem;}
+.t-name{font-weight:700;font-size:.88rem;}
+.t-role{font-size:.75rem;color:var(--gray);}
+
+/* FAQ */
+.faq-list{max-width:800px;margin:3rem auto 0;display:flex;flex-direction:column;gap:1rem;}
+.faq-item{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.faq-q{padding:1.2rem 1.5rem;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;font-size:.92rem;transition:background .3s;user-select:none;}
+.faq-q:hover{background:var(--teal-light);}
+.faq-q i{color:var(--teal);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-item.open .faq-a{max-height:220px;}
+.faq-a p{padding:0 1.5rem 1.2rem;font-size:.88rem;color:var(--gray);line-height:1.75;}
+
+/* CONTATO */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;}
+.ci-item{display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem;}
+.ci-icon{width:40px;height:40px;background:var(--teal-light);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0;}
+.ci-text{font-size:.88rem;color:var(--gray);}
+.ci-label{font-weight:700;color:var(--dark);font-size:.82rem;display:block;}
+.cf{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:2.5rem;}
+.cf h3{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:1.5rem;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem;color:var(--dark);}
+.fg input,.fg select,.fg textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--dark);transition:border-color .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--teal);}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn-form-wpp{width:100%;padding:.9rem;background:#25d366;color:#fff;border:none;border-radius:50px;font-weight:700;font-size:.92rem;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:background .3s;}
+.btn-form-wpp:hover{background:#1da851;}
+
+footer{background:var(--dark);color:rgba(255,255,255,.5);padding:3rem 2rem 1.5rem;text-align:center;}
+.f-logo{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--teal-mid);display:block;margin-bottom:.5rem;}
+.f-note{font-size:.78rem;margin-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);padding-top:1rem;}
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+
+@media(max-width:968px){
+  .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .nav-ham{display:flex;}
+  .hero-card{display:none;}
+  .hero-metrics{grid-template-columns:1fr 1fr;}
+  .hero{padding:7rem 2rem 4rem;}
+}
+@media(max-width:600px){
+  .hero{padding:6rem 1.5rem 3rem;}
+  .hero-metrics{grid-template-columns:1fr 1fr;}
+  .f-row{grid-template-columns:1fr;}
+  section{padding:4rem 1.5rem;}
+  .cards-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<a href="javascript:history.back()" class="btn-voltar" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+<nav aria-label="Navegação principal">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Dr. André Lopes</a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contato" class="nav-cta">Agendar Sessão</a></li>
+    </ul>
+    <button class="nav-ham" id="ham" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mob" role="dialog" aria-label="Menu mobile">
+  <button class="mob-close" id="mob-close" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#sobre" onclick="cM()">Sobre</a>
+  <a href="#especialidades" onclick="cM()">Especialidades</a>
+  <a href="#depoimentos" onclick="cM()">Depoimentos</a>
+  <a href="#faq" onclick="cM()">FAQ</a>
+  <a href="#contato" onclick="cM()">Agendar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><i class="ri-brain-line"></i> Psicólogo Clínico · CRP 02/54321</div>
+      <h1>Foco, clareza e <em>alta performance</em> mental.</h1>
+      <p>Atendimento psicológico especializado para líderes, executivos e profissionais de alta demanda. Presencial em Recife ou online para todo o Brasil.</p>
+      <div class="hero-btns">
+        <a href="#contato" class="btn-teal"><i class="ri-calendar-line"></i> Agendar Primeira Sessão</a>
+        <a href="#sobre" class="btn-ghost-w"><i class="ri-arrow-down-line"></i> Saiba mais</a>
+      </div>
+      <div class="hero-metrics">
+        <div><span class="hm-num">10+</span><span class="hm-lbl">Anos de experiência</span></div>
+        <div><span class="hm-num">600+</span><span class="hm-lbl">Pacientes atendidos</span></div>
+        <div><span class="hm-num">98%</span><span class="hm-lbl">Satisfação</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-title">Áreas de Atuação</div>
+      <div class="hc-items">
+        <div class="hci"><div class="hci-icon"><i class="ri-briefcase-line"></i></div><div><div class="hci-title">Psicologia Executiva</div><div class="hci-sub">Liderança e tomada de decisão</div></div></div>
+        <div class="hci"><div class="hci-icon"><i class="ri-fire-line"></i></div><div><div class="hci-title">Burnout & Estresse</div><div class="hci-sub">Recuperação e prevenção</div></div></div>
+        <div class="hci"><div class="hci-icon"><i class="ri-line-chart-line"></i></div><div><div class="hci-title">Performance Mental</div><div class="hci-sub">Foco, criatividade e resiliência</div></div></div>
+        <div class="hci"><div class="hci-icon"><i class="ri-group-line"></i></div><div><div class="hci-title">Relacionamentos</div><div class="hci-sub">Pessoais e profissionais</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="bg-light">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700&h=900&fit=crop&auto=format" alt="Dr. André Lopes — Psicólogo Clínico" loading="lazy">
+        <div class="about-tag-card"><strong>10+</strong><span>anos de prática</span></div>
+      </div>
+      <div>
+        <span class="sec-tag">Sobre mim</span>
+        <h2 class="sec-title">Olá, sou o <em style="color:var(--teal);">Dr. André!</em></h2>
+        <p style="color:var(--gray);font-size:.92rem;line-height:1.9;margin-bottom:1rem;">Sou psicólogo clínico com especialização em psicologia organizacional e saúde mental do trabalho. Há mais de 10 anos atendo executivos, líderes e profissionais que vivem sob alta pressão — ajudando-os a recuperar foco, equilíbrio e performance sustentável.</p>
+        <p style="color:var(--gray);font-size:.92rem;line-height:1.9;">Acredito que saúde mental e alta performance não são opostos. Meu trabalho é criar a ponte entre eles, de forma prática, baseada em evidências e sem julgamentos.</p>
+        <div class="creds">
+          <div class="cred-item"><i class="ri-graduation-cap-line"></i> Psicologia – UFPE (2013)</div>
+          <div class="cred-item"><i class="ri-award-line"></i> Especialização em Saúde Mental do Trabalho</div>
+          <div class="cred-item"><i class="ri-brain-line"></i> Formação em TCC e Terapia ACT</div>
+          <div class="cred-item"><i class="ri-id-card-line"></i> CRP 02/54321 – Ativo</div>
+        </div>
+        <a href="#contato" class="btn-teal" style="margin-top:1rem;display:inline-flex;"><i class="ri-calendar-line"></i> Agendar consulta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <div class="sec-inner">
+    <div class="text-center">
+      <span class="sec-tag">Especialidades</span>
+      <h2 class="sec-title">Como posso ajudar você</h2>
+      <p class="sec-desc">Abordagens baseadas em evidências para resultados concretos e duradouros.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon"><i class="ri-brain-line"></i></div><h3>Terapia Cognitivo-Comportamental</h3><p>Técnicas estruturadas para reestruturação de pensamentos e mudanças de comportamento duradouras.</p></div>
+      <div class="card"><div class="card-icon"><i class="ri-pulse-line"></i></div><h3>Gestão de Estresse</h3><p>Protocolos de mindfulness e TCC para redução do estresse crônico e prevenção do burnout.</p></div>
+      <div class="card"><div class="card-icon"><i class="ri-trophy-line"></i></div><h3>Alta Performance</h3><p>Desenvolvimento de mentalidade de crescimento, resiliência e gestão emocional para profissionais.</p></div>
+      <div class="card"><div class="card-icon"><i class="ri-heart-pulse-line"></i></div><h3>Ansiedade & Depressão</h3><p>Tratamento especializado com abordagem humanizada e foco em qualidade de vida plena.</p></div>
+      <div class="card"><div class="card-icon"><i class="ri-group-line"></i></div><h3>Relacionamentos</h3><p>Comunicação não-violenta, limites saudáveis e resolução de conflitos no âmbito pessoal e profissional.</p></div>
+      <div class="card"><div class="card-icon"><i class="ri-computer-line"></i></div><h3>Atendimento Online</h3><p>Sessões por videoconferência com a mesma qualidade do presencial, em horários flexíveis.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" class="bg-light">
+  <div class="sec-inner">
+    <div class="text-center">
+      <span class="sec-tag">Depoimentos</span>
+      <h2 class="sec-title">O que dizem meus pacientes</h2>
+    </div>
+    <div class="test-grid">
+      <div class="t-card"><div class="stars">★★★★★</div><p class="t-text">"O Dr. André me ajudou a sair do burnout e recuperar minha produtividade e bem-estar. Profissional excepcional."</p><div class="t-name">Ricardo Mendes</div><div class="t-role">CEO, 41 anos</div></div>
+      <div class="t-card"><div class="stars">★★★★★</div><p class="t-text">"Aprendi a gerenciar o estresse de uma forma que nunca imaginei. As ferramentas da TCC são transformadoras."</p><div class="t-name">Patrícia Alves</div><div class="t-role">Diretora de RH, 38 anos</div></div>
+      <div class="t-card"><div class="stars">★★★★★</div><p class="t-text">"Atendimento online impecável. Profissional, empático e com resultados concretos. Recomendo sem hesitar."</p><div class="t-name">Lucas Ferreira</div><div class="t-role">Empreendedor, 35 anos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="sec-inner">
+    <div class="text-center">
+      <span class="sec-tag">Dúvidas</span>
+      <h2 class="sec-title">Perguntas frequentes</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Em quanto tempo vejo resultados na terapia? <i class="ri-add-line"></i></div><div class="faq-a"><p>Os primeiros resultados costumam aparecer entre 4 e 8 sessões, com estratégias práticas aplicáveis no dia a dia. Processos mais profundos têm duração variável conforme os objetivos.</p></div></div>
+      <div class="faq-item"><div class="faq-q">Você atende executivos online? <i class="ri-add-line"></i></div><div class="faq-a"><p>Sim. Atendo profissionais de todo o Brasil por videoconferência, com horários flexíveis incluindo manhã cedo e final de tarde, respeitando a rotina de alta demanda.</p></div></div>
+      <div class="faq-item"><div class="faq-q">Qual a diferença da psicologia executiva? <i class="ri-add-line"></i></div><div class="faq-a"><p>A psicologia executiva foca em demandas específicas do ambiente corporativo — liderança, tomada de decisão sob pressão, gestão de equipes e prevenção do burnout — com abordagens pragmáticas e orientadas a resultados.</p></div></div>
+      <div class="faq-item"><div class="faq-q">Existe sigilo nas sessões? <i class="ri-add-line"></i></div><div class="faq-a"><p>Sim. O sigilo é garantido pelo Código de Ética do psicólogo. Tudo que é compartilhado em sessão é absolutamente confidencial.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="bg-light">
+  <div class="sec-inner">
+    <div class="contact-grid">
+      <div>
+        <span class="sec-tag">Contato</span>
+        <h2 class="sec-title">Agende sua sessão</h2>
+        <p style="color:var(--gray);margin-bottom:2rem;font-size:.92rem;line-height:1.7;">Primeira sessão com análise gratuita do seu caso. Respondo em até 24h.</p>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-phone-line"></i></div><div><span class="ci-label">WhatsApp</span><span class="ci-text">(81) 9 9627-3630</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-mail-line"></i></div><div><span class="ci-label">E-mail</span><span class="ci-text">andre@andrelopes.com.br</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-map-pin-line"></i></div><div><span class="ci-label">Consultório</span><span class="ci-text">Av. Conselheiro Aguiar, 800 · Recife – PE</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-time-line"></i></div><div><span class="ci-label">Horários</span><span class="ci-text">Seg–Sex: 8h–20h · Sáb: 8h–14h</span></div></div>
+      </div>
+      <div class="cf">
+        <h3>Fale Comigo</h3>
+        <div class="fg"><label for="nome">Nome Completo</label><input type="text" id="nome" placeholder="Seu nome"></div>
+        <div class="f-row">
+          <div class="fg"><label for="email">E-mail</label><input type="email" id="email" placeholder="seu@email.com"></div>
+          <div class="fg"><label for="tel">WhatsApp</label><input type="tel" id="tel" placeholder="(81) 9 9999-9999"></div>
+        </div>
+        <div class="fg"><label for="mod">Tipo de atendimento</label>
+          <select id="mod"><option value="">Selecione...</option><option>Presencial – Recife</option><option>Online</option></select>
+        </div>
+        <div class="fg"><label for="dem">Principal demanda</label>
+          <select id="dem"><option value="">Selecione...</option><option>Burnout / Estresse</option><option>Ansiedade</option><option>Performance Mental</option><option>Liderança</option><option>Relacionamentos</option><option>Outro</option></select>
+        </div>
+        <div class="fg"><label for="msg">Mensagem (opcional)</label><textarea id="msg" rows="3" placeholder="Como posso ajudar?"></textarea></div>
+        <button class="btn-form-wpp" onclick="enviarWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-logo">Dr. André Lopes</span>
+  <p>Psicólogo Clínico · CRP 02/54321 · Alta Performance Mental · Recife – PE</p>
+  <div class="f-note">&copy; 2026 Dr. André Lopes · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</div>
+</footer>
+
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="wa-float" aria-label="Fale pelo WhatsApp"><i class="ri-whatsapp-line"></i></a>
+
+<script>
+(function(){
+  var ham=document.getElementById('ham');
+  var mob=document.getElementById('mob');
+  var mobClose=document.getElementById('mob-close');
+  function openM(){mob.classList.add('open');document.body.style.overflow='hidden';ham.setAttribute('aria-expanded','true');}
+  function closeM(){mob.classList.remove('open');document.body.style.overflow='';ham.setAttribute('aria-expanded','false');}
+  ham.addEventListener('click',openM);
+  mobClose.addEventListener('click',closeM);
+  window.cM=closeM;
+
+  window.addEventListener('scroll',function(){
+    document.querySelector('nav').classList.toggle('scrolled',window.scrollY>60);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href');
+      if(!h||h==='#')return;
+      var el=document.querySelector(h);
+      if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
+      if(!isOpen)item.classList.add('open');
+    });
+  });
+
+  window.enviarWpp=function(){
+    var nome=document.getElementById('nome').value.trim();
+    var tel=document.getElementById('tel').value.trim();
+    var email=document.getElementById('email').value.trim();
+    var mod=document.getElementById('mod').value;
+    var dem=document.getElementById('dem').value;
+    var msg=document.getElementById('msg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var texto='*🧠 Agendamento — Dr. André Lopes*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(email?'%0A*E-mail:* '+encodeURIComponent(email):'')
+      +(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')
+      +(dem?'%0A*Demanda:* '+encodeURIComponent(dem):'')
+      +(msg?'%0A%0A*Mensagem:* '+encodeURIComponent(msg):'')
+      +'%0A%0A_Gostaria de agendar uma sessão. Aguardo contato!_';
+    window.open('https://wa.me/5581996273630?text='+texto,'_blank');
+  };
+})();
+</script>
+</body>
+</html>

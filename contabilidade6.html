@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Novatek Contabilidade | Finance Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2;--white:#ffffff;--dark:#0d0d12;--card:#ffffff;
+  --blue:#1a4fd6;--blue2:#3a6ef5;--accent:#e8f0fe;
+  --g1:#5a5870;--g2:#9896a8;--line:#e8e6f0;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px;}
+
+.grad{background:linear-gradient(135deg,var(--blue),var(--blue2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,246,242,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:.9rem 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.nav-logo{font-family:'Urbanist',sans-serif;font-size:1.05rem;font-weight:900;color:var(--dark);}
+.nav-logo span{background:linear-gradient(135deg,var(--blue),var(--blue2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--g1);transition:color .3s;}
+.nav-links a:hover{color:var(--blue);}
+.nav-cta{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:.55rem 1.3rem;border-radius:50px;font-size:.82rem;font-weight:700;transition:var(--tr);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,79,214,.25);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:1px;transition:var(--tr);}
+.mob{display:none;position:fixed;inset:0;background:rgba(247,246,242,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateY(-100%);transition:transform .5s;}
+.mob.open{transform:translateY(0);}
+.mob a{font-family:'Urbanist',sans-serif;font-size:1.6rem;font-weight:800;color:var(--dark);}
+.mob a:hover{color:var(--blue);}
+
+/* HERO — LIGHT */
+.hero{min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem;background:var(--white);position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(26,79,214,.07),transparent 70%);border-radius:50%;pointer-events:none;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-eye{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);border:1px solid rgba(26,79,214,.15);border-radius:50px;padding:.35rem 1rem;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:1.5rem;}
+.hero-title{font-family:'Urbanist',sans-serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;letter-spacing:-2px;line-height:1.04;margin-bottom:1.2rem;color:var(--dark);}
+.hero-sub{font-size:1rem;color:var(--g1);line-height:1.8;max-width:440px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-blue{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:.9rem 1.8rem;border-radius:50px;font-size:.88rem;font-weight:700;transition:var(--tr);}
+.btn-blue:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(26,79,214,.25);}
+.btn-out{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--dark);border:1.5px solid var(--line);padding:.88rem 1.7rem;border-radius:50px;font-size:.88rem;font-weight:600;transition:var(--tr);}
+.btn-out:hover{border-color:var(--blue);color:var(--blue);}
+.hero-metrics{display:flex;gap:2rem;flex-wrap:wrap;}
+.hm{display:flex;flex-direction:column;}
+.hm-n{font-family:'Urbanist',sans-serif;font-size:2rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--blue),var(--blue2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hm-l{font-size:.72rem;color:var(--g2);text-transform:uppercase;letter-spacing:1px;margin-top:.15rem;}
+
+/* HERO RIGHT — DASHBOARD */
+.dash{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:1.8rem;box-shadow:0 20px 60px rgba(0,0,0,.08);}
+.dash-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem;}
+.dash-title{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:800;color:var(--dark);}
+.dash-badge{background:rgba(26,79,214,.08);color:var(--blue);font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.25rem .7rem;border-radius:50px;border:1px solid rgba(26,79,214,.15);}
+.dash-svc{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.4rem;}
+.ds-item{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:var(--bg);border-radius:12px;}
+.ds-left{display:flex;align-items:center;gap:.7rem;}
+.ds-ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+.ds-ic.b{background:rgba(26,79,214,.1);color:var(--blue);}
+.ds-ic.g{background:rgba(39,174,96,.1);color:#27ae60;}
+.ds-ic.o{background:rgba(243,156,18,.1);color:#f39c12;}
+.ds-name{font-size:.82rem;font-weight:600;color:var(--dark);}
+.ds-val{font-family:'Urbanist',sans-serif;font-size:.82rem;font-weight:800;color:var(--dark);}
+.ds-tag{font-size:.62rem;font-weight:700;padding:.15rem .5rem;border-radius:50px;}
+.ds-tag.ok{background:rgba(39,174,96,.1);color:#27ae60;}
+.ds-tag.pend{background:rgba(243,156,18,.1);color:#f39c12;}
+.dash-divider{height:1px;background:var(--line);margin:.6rem 0;}
+.dash-total{display:flex;align-items:center;justify-content:space-between;}
+.dt-label{font-size:.75rem;color:var(--g2);}
+.dt-val{font-family:'Urbanist',sans-serif;font-size:1.4rem;font-weight:900;color:var(--dark);}
+
+/* SECTION */
+.section{padding:clamp(4rem,7vw,6rem) 0;}
+.sec-eye{font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);margin-bottom:.7rem;}
+.sec-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-bottom:.8rem;color:var(--dark);}
+.sec-sub{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;}
+.center{text-align:center;}
+.center .sec-sub{margin:0 auto;}
+
+/* SERVIÇOS */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.svc-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1.8rem;transition:var(--tr);}
+.svc-card:hover{border-color:rgba(26,79,214,.3);transform:translateY(-5px);box-shadow:0 16px 40px rgba(26,79,214,.1);}
+.svc-ic{width:52px;height:52px;border-radius:14px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--blue);margin-bottom:1.2rem;}
+.svc-name{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:800;margin-bottom:.5rem;color:var(--dark);}
+.svc-desc{font-size:.83rem;color:var(--g1);line-height:1.7;}
+.svc-list{list-style:none;margin-top:.9rem;display:flex;flex-direction:column;gap:.4rem;}
+.svc-list li{font-size:.78rem;color:var(--g2);display:flex;align-items:center;gap:.5rem;}
+.svc-list li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+
+/* MÉTRICAS */
+.met-section{background:linear-gradient(135deg,var(--blue),var(--blue2));padding:clamp(3rem,6vw,5rem) 0;}
+.met-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+.met-n{font-family:'Urbanist',sans-serif;font-size:clamp(2.2rem,4vw,3rem);font-weight:900;color:#fff;line-height:1;}
+.met-l{font-size:.78rem;color:rgba(255,255,255,.7);margin-top:.4rem;letter-spacing:.5px;}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.blog-card{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:var(--tr);}
+.blog-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.08);}
+.blog-img{height:180px;overflow:hidden;}
+.blog-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.blog-card:hover .blog-img img{transform:scale(1.06);}
+.blog-body{padding:1.4rem;}
+.blog-tag{font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue);background:var(--accent);padding:.2rem .6rem;border-radius:50px;display:inline-block;margin-bottom:.8rem;}
+.blog-title{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:800;line-height:1.35;margin-bottom:.5rem;color:var(--dark);}
+.blog-desc{font-size:.78rem;color:var(--g1);line-height:1.6;}
+.blog-meta{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.72rem;color:var(--g2);}
+
+/* DEPOIMENTOS */
+.dep-section{background:var(--white);}
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.dep-card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:1.8rem;transition:border-color .3s;}
+.dep-card:hover{border-color:rgba(26,79,214,.25);}
+.dep-stars{display:flex;gap:.2rem;margin-bottom:1rem;}
+.dep-stars i{font-size:.85rem;color:#f39c12;}
+.dep-text{font-size:.85rem;color:var(--g1);line-height:1.75;margin-bottom:1.2rem;font-style:italic;}
+.dep-author{display:flex;align-items:center;gap:.8rem;}
+.dep-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2));display:flex;align-items:center;justify-content:center;font-family:'Urbanist',sans-serif;font-size:.85rem;font-weight:900;color:#fff;flex-shrink:0;}
+.dep-name{font-size:.85rem;font-weight:700;color:var(--dark);}
+.dep-role{font-size:.72rem;color:var(--g2);}
+
+/* CONTATO */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:3rem;}
+.contact-form{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:2rem;box-shadow:0 8px 30px rgba(0,0,0,.06);}
+.cf-title{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:800;margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem;color:var(--dark);}
+.cf-title i{color:var(--blue);}
+.cf-field{margin-bottom:.9rem;position:relative;}
+.cf-field i.fi{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--g2);font-size:.9rem;pointer-events:none;}
+.cf-input{width:100%;padding:.8rem .9rem .8rem 2.5rem;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;color:var(--dark);font-family:'Figtree',sans-serif;font-size:.85rem;transition:border-color .3s;}
+.cf-input:focus{outline:none;border-color:var(--blue);}
+.cf-input::placeholder{color:var(--g2);}
+.cf-ta{resize:none;height:90px;padding-top:.8rem;}
+.cf-btn{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.cf-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,79,214,.25);}
+.contact-info{display:flex;flex-direction:column;gap:1.2rem;}
+.ci-item{display:flex;align-items:flex-start;gap:1rem;}
+.ci-ic{width:44px;height:44px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--blue);flex-shrink:0;}
+.ci-label{font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:.2rem;}
+.ci-val{font-size:.88rem;color:var(--dark);}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;margin-top:3rem;max-width:760px;margin-left:auto;margin-right:auto;}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .3s;}
+.faq-item.open{border-color:rgba(26,79,214,.3);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.4rem;user-select:none;}
+.faq-q-txt{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:700;color:var(--dark);}
+.faq-tog{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(26,79,214,.25);display:flex;align-items:center;justify-content:center;color:var(--blue);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.4rem;}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.4rem 1.1rem;}
+.faq-a p{font-size:.84rem;color:var(--g1);line-height:1.8;}
+
+/* CTA */
+.cta-banner{background:linear-gradient(135deg,var(--blue),var(--blue2));border-radius:28px;padding:clamp(2.5rem,5vw,4rem);text-align:center;color:#fff;}
+.cta-banner .sec-title{color:#fff;}
+.btn-white{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--blue);padding:.9rem 2rem;border-radius:50px;font-size:.9rem;font-weight:800;transition:var(--tr);}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.15);}
+
+/* FOOTER */
+footer{background:var(--dark);color:var(--white);padding:3rem 0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.footer-about{font-size:.83rem;color:rgba(255,255,255,.55);line-height:1.7;margin-top:.6rem;max-width:240px;}
+.footer-col h4{font-family:'Urbanist',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-col ul li a{font-size:.82rem;color:rgba(255,255,255,.5);transition:color .3s;}
+.footer-col ul li a:hover{color:#fff;}
+.footer-bottom{padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.35);}
+.footer-socials{display:flex;gap:.6rem;}
+.soc{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:.95rem;transition:var(--tr);}
+.soc:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+@media(max-width:1024px){.hero-grid{grid-template-columns:1fr;}.dash{display:none;}.svc-grid{grid-template-columns:1fr 1fr;}.met-grid{grid-template-columns:1fr 1fr;}.blog-grid{grid-template-columns:1fr 1fr;}.footer-grid{grid-template-columns:1fr 1fr;}.dep-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.ham{display:flex;}.mob{display:flex;}.svc-grid{grid-template-columns:1fr;}.blog-grid{grid-template-columns:1fr;}.dep-grid{grid-template-columns:1fr;}.contact-wrap{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}.met-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.hero-btns{flex-direction:column;}.hero-btns a{justify-content:center;}.hero-metrics{gap:1.2rem;}.met-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo"><span>Nova</span>tek Contabilidade</div>
+      <ul class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#depoimentos">Clientes</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="https://wa.me/5581999999999" class="nav-cta" target="_blank"><i class="ri-whatsapp-line"></i> WhatsApp</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mob" id="mob">
+  <a href="#servicos" class="ml">Serviços</a>
+  <a href="#blog" class="ml">Blog</a>
+  <a href="#depoimentos" class="ml">Clientes</a>
+  <a href="#contato" class="ml">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eye"><i class="ri-verified-badge-line"></i> Contabilidade digital · Recife – PE</div>
+        <h1 class="hero-title">Gestão financeira<br><span class="grad">inteligente</span><br>para sua empresa.</h1>
+        <p class="hero-sub">Tecnologia e expertise contábil unidas para você tomar decisões melhores, pagar menos impostos e ter mais tempo para o que importa.</p>
+        <div class="hero-btns">
+          <a href="#contato" class="btn-blue"><i class="ri-send-plane-line"></i> Fale com um especialista</a>
+          <a href="#servicos" class="btn-out">Ver serviços <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="hero-metrics">
+          <div class="hm"><span class="hm-n">500+</span><span class="hm-l">Empresas atendidas</span></div>
+          <div class="hm"><span class="hm-n">98%</span><span class="hm-l">Satisfação</span></div>
+          <div class="hm"><span class="hm-n">15a</span><span class="hm-l">No mercado</span></div>
+        </div>
+      </div>
+      <div class="dash">
+        <div class="dash-head"><span class="dash-title">Painel do cliente</span><span class="dash-badge">Atualizado hoje</span></div>
+        <div class="dash-svc">
+          <div class="ds-item"><div class="ds-left"><div class="ds-ic b"><i class="ri-file-text-line"></i></div><div><div class="ds-name">Obrigações Fiscais</div></div></div><span class="ds-tag ok">Em dia</span></div>
+          <div class="ds-item"><div class="ds-left"><div class="ds-ic g"><i class="ri-money-dollar-circle-line"></i></div><div><div class="ds-name">Folha de Pagamento</div></div></div><span class="ds-tag ok">Processada</span></div>
+          <div class="ds-item"><div class="ds-left"><div class="ds-ic o"><i class="ri-calendar-check-line"></i></div><div><div class="ds-name">DASN-SIMEI</div></div></div><span class="ds-tag pend">Ago/26</span></div>
+          <div class="ds-item"><div class="ds-left"><div class="ds-ic b"><i class="ri-shield-check-line"></i></div><div><div class="ds-name">Certidões Negativas</div></div></div><span class="ds-tag ok">Válidas</span></div>
+        </div>
+        <div class="dash-divider"></div>
+        <div class="dash-total"><span class="dt-label">Economia tributária acumulada</span><span class="dt-val" style="background:linear-gradient(135deg,var(--blue),var(--blue2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">R$ 48.200</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="section" id="servicos" style="background:var(--bg);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">O que fazemos</div>
+      <h2 class="sec-title">Serviços <span class="grad">especializados</span></h2>
+      <p class="sec-sub">Soluções contábeis completas para empresas que querem crescer com segurança, compliance e inteligência fiscal.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card"><div class="svc-ic"><i class="ri-file-chart-2-line"></i></div><div class="svc-name">Contabilidade Empresarial</div><div class="svc-desc">Escrituração e demonstrações conforme as normas IFRS e CPC vigentes.</div><ul class="svc-list"><li>Balanço patrimonial</li><li>DRE e DMPL</li><li>Notas explicativas</li><li>Relatórios gerenciais</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-government-line"></i></div><div class="svc-name">Planejamento Tributário</div><div class="svc-desc">Identificamos oportunidades legais para reduzir sua carga tributária.</div><ul class="svc-list"><li>Escolha do regime ideal</li><li>Análise de benefícios fiscais</li><li>Recuperação de créditos</li><li>Compliance tributário</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-team-line"></i></div><div class="svc-name">Departamento Pessoal</div><div class="svc-desc">Gestão completa de RH com eSocial e todas as obrigações acessórias.</div><ul class="svc-list"><li>Folha de pagamento</li><li>FGTS e INSS</li><li>eSocial e EFD-Reinf</li><li>Gestão de férias</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-store-2-line"></i></div><div class="svc-name">Abertura e Legalização</div><div class="svc-desc">Do zero ao CNPJ ativo com toda a documentação em ordem.</div><ul class="svc-list"><li>MEI, ME e EPP</li><li>LTDA e S/A</li><li>Alvarás e licenças</li><li>Alterações societárias</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-bar-chart-2-line"></i></div><div class="svc-name">Controladoria</div><div class="svc-desc">Análise financeira estratégica para apoiar a tomada de decisão.</div><ul class="svc-list"><li>KPIs financeiros</li><li>Orçamento empresarial</li><li>Análise de rentabilidade</li><li>Business Intelligence</li></ul></div>
+      <div class="svc-card"><div class="svc-ic"><i class="ri-cloud-line"></i></div><div class="svc-name">Portal Digital</div><div class="svc-desc">Acesso remoto 24h a todos os documentos e relatórios da sua empresa.</div><ul class="svc-list"><li>Dashboard financeiro</li><li>Documentos na nuvem</li><li>Alertas de vencimentos</li><li>Suporte via WhatsApp</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTRICAS -->
+<div class="met-section">
+  <div class="container">
+    <div class="met-grid">
+      <div><div class="met-n">500+</div><div class="met-l">Empresas atendidas</div></div>
+      <div><div class="met-n">R$2M+</div><div class="met-l">Economia gerada para clientes</div></div>
+      <div><div class="met-n">15</div><div class="met-l">Anos de mercado</div></div>
+      <div><div class="met-n">98%</div><div class="met-l">Índice de satisfação</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG -->
+<section class="section" id="blog" style="background:var(--bg);">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div><div class="sec-eye">Conteúdo gratuito</div><h2 class="sec-title">Blog <span class="grad">tributário</span></h2></div>
+      <a href="#" class="btn-out" style="padding:.65rem 1.3rem;font-size:.82rem;">Ver todos os artigos <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=360&fit=crop" alt="Simples Nacional" loading="lazy"></div><div class="blog-body"><span class="blog-tag">Tributário</span><div class="blog-title">Simples Nacional 2026: o que mudou e como isso impacta sua empresa</div><div class="blog-desc">Confira as principais atualizações das faixas e alíquotas do Simples Nacional para este ano fiscal.</div><div class="blog-meta"><i class="ri-time-line"></i> 5 min de leitura <span>·</span> 15 Mar 2026</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=360&fit=crop" alt="IRPJ" loading="lazy"></div><div class="blog-body"><span class="blog-tag">Fiscal</span><div class="blog-title">Lucro Real x Lucro Presumido: como escolher o regime certo</div><div class="blog-desc">Entenda as diferenças entre os regimes e descubra qual gera mais economia para o seu negócio.</div><div class="blog-meta"><i class="ri-time-line"></i> 7 min de leitura <span>·</span> 8 Mar 2026</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&h=360&fit=crop" alt="eSocial" loading="lazy"></div><div class="blog-body"><span class="blog-tag">eSocial</span><div class="blog-title">eSocial 2026: guia completo para não cometer erros</div><div class="blog-desc">Checklist das obrigações do eSocial e os erros mais comuns cometidos pelas empresas.</div><div class="blog-meta"><i class="ri-time-line"></i> 6 min de leitura <span>·</span> 1 Mar 2026</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section dep-section" id="depoimentos">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Depoimentos</div>
+      <h2 class="sec-title">Quem já <span class="grad">confia em nós</span></h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Com o planejamento tributário da Novatek, economizamos R$ 85.000 em impostos no último ano. Dinheiro que reinvestimos no crescimento da empresa."</p><div class="dep-author"><div class="dep-av">RS</div><div><div class="dep-name">Roberto Souza</div><div class="dep-role">CEO · Tech Solutions PE</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"O portal digital deles é incrível. Tenho todos os relatórios na palma da mão e recebo alertas automáticos de vencimentos. Mudou minha relação com a contabilidade."</p><div class="dep-author"><div class="dep-av">PL</div><div><div class="dep-name">Patrícia Lima</div><div class="dep-role">Diretora · Grupo Lima Varejo</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Fiz a migração de outro escritório e foi tranquilo. Em menos de duas semanas já estávamos completamente integrados ao sistema deles. Excelência total."</p><div class="dep-author"><div class="dep-av">FA</div><div><div class="dep-name">Felipe Andrade</div><div class="dep-role">Sócio · Construtora FA</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--bg);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Dúvidas</div>
+      <h2 class="sec-title">Perguntas <span class="grad">frequentes</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Como funciona o atendimento digital?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Todo o atendimento pode ser feito remotamente via nosso portal exclusivo, WhatsApp e videochamada. Você envia documentos digitalizados, acompanha tudo em tempo real e recebe relatórios por e-mail e no app.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Vocês fazem recuperação de impostos pagos a mais?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim! Fazemos uma análise retroativa dos últimos 5 anos para identificar créditos tributários e oportunidades de restituição ou compensação. Muitos clientes recuperam valores significativos.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Qual o prazo mínimo de contrato?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Nossos contratos são mensais, sem fidelidade mínima. Acreditamos que a qualidade do nosso serviço é o único motivo para você continuar — e por isso temos 98% de retenção de clientes.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Atendem startups e empresas de tecnologia?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim, com especialidade! Temos expertise em regimes específicos para tech, como Lei do Bem, desoneração da folha e modelos de stock options — áreas que contadores generalistas costumam não dominar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section" id="contato">
+  <div class="container">
+    <div class="sec-eye">Entre em contato</div>
+    <h2 class="sec-title">Solicite uma análise <span class="grad">gratuita</span></h2>
+    <div class="contact-wrap">
+      <div class="contact-form">
+        <div class="cf-title"><i class="ri-user-received-line"></i> Fale com um especialista</div>
+        <div class="cf-field"><i class="fi ri-user-3-line"></i><input type="text" class="cf-input" placeholder="Seu nome"></div>
+        <div class="cf-field"><i class="fi ri-building-line"></i><input type="text" class="cf-input" placeholder="Nome da empresa"></div>
+        <div class="cf-field"><i class="fi ri-whatsapp-line"></i><input type="tel" class="cf-input" placeholder="WhatsApp"></div>
+        <div class="cf-field"><i class="fi ri-mail-line"></i><input type="email" class="cf-input" placeholder="E-mail corporativo"></div>
+        <div class="cf-field" style="position:relative;"><i class="fi ri-chat-3-line" style="position:absolute;left:.9rem;top:.9rem;"></i><textarea class="cf-input cf-ta" style="padding-left:2.5rem;" placeholder="Como podemos ajudar?"></textarea></div>
+        <button class="cf-btn" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-send-plane-line"></i> Enviar mensagem</button>
+      </div>
+      <div class="contact-info">
+        <p style="font-size:.92rem;color:var(--g1);line-height:1.8;margin-bottom:1rem;">Nossa equipe de especialistas está pronta para fazer uma análise gratuita da situação fiscal e contábil da sua empresa.</p>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-map-pin-line"></i></div><div><div class="ci-label">Endereço</div><div class="ci-val">R. do Hospício, 300, Ed. Empresarial · Recife – PE</div></div></div>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-whatsapp-line"></i></div><div><div class="ci-label">WhatsApp</div><div class="ci-val">(81) 9 9888-7766</div></div></div>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-mail-line"></i></div><div><div class="ci-label">E-mail</div><div class="ci-val">contato@novatekcontabil.com.br</div></div></div>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-time-line"></i></div><div><div class="ci-label">Horário</div><div class="ci-val">Segunda a Sexta · 8h às 18h</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-banner">
+      <div class="sec-eye" style="color:rgba(255,255,255,.7);justify-content:center;display:flex;">Comece hoje</div>
+      <h2 class="sec-title" style="margin:.5rem 0 .8rem;">Análise tributária gratuita<br>para sua empresa</h2>
+      <p style="font-size:.95rem;color:rgba(255,255,255,.75);max-width:480px;margin:0 auto 2rem;line-height:1.8;">Descubra quanto você pode economizar em impostos ainda este ano. Sem compromisso.</p>
+      <a href="https://wa.me/5581999999999" target="_blank" class="btn-white"><i class="ri-whatsapp-line"></i> Falar com especialista</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="font-family:'Urbanist',sans-serif;font-size:1.05rem;font-weight:900;"><span style="background:linear-gradient(135deg,var(--blue),var(--blue2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Nova</span>tek Contabilidade</div>
+        <p class="footer-about">Tecnologia e expertise contábil para empresas que querem crescer com segurança fiscal.</p>
+        <div class="footer-socials" style="margin-top:1rem;"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a><a href="https://wa.me/5581999999999" target="_blank" class="soc"><i class="ri-whatsapp-fill"></i></a></div>
+      </div>
+      <div class="footer-col"><h4>Serviços</h4><ul><li><a href="#">Contabilidade</a></li><li><a href="#">Planejamento Tributário</a></li><li><a href="#">Depto. Pessoal</a></li><li><a href="#">Controladoria</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="#">(81) 9 9888-7766</a></li><li><a href="#">contato@novatekcontabil.com.br</a></li><li><a href="#">R. do Hospício, 300 · Recife</a></li><li><a href="#">Seg–Sex · 8h–18h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Novatek Contabilidade. CRC/PE 54321.</p><div class="footer-socials"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a></div></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+  if(ham&&mob){ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');document.body.style.overflow='';});});}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.toggleFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Sofia Mendes | Psicóloga Infanto-Juvenil · Recife PE</title>
+<meta name="description" content="Psicóloga especialista em psicologia infantil e adolescente. Atendimento acolhedor para crianças, adolescentes e suas famílias em Recife e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Fraunces:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --sun:#f4a261;
+  --sun-light:#fcd5b0;
+  --sun-pale:#fff5eb;
+  --blue:#264653;
+  --blue2:#2a5f6f;
+  --green:#52b788;
+  --green-pale:#e8f5ef;
+  --cream:#fdfaf6;
+  --white:#ffffff;
+  --text:#3d3d3d;
+  --mid:#6b7280;
+  --line:rgba(244,162,97,.2);
+  --shadow:0 8px 40px rgba(38,70,83,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* BTN VOLTAR */
+.btn-voltar{position:fixed;top:20px;left:20px;z-index:9999;background:var(--sun);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(244,162,97,.4);transition:background .3s;}
+.btn-voltar:hover{background:var(--blue);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;transition:.4s;}
+nav.scrolled{background:rgba(253,250,246,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(38,70,83,.08);}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:38px;height:38px;background:var(--sun);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0;}
+.logo-text{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:500;color:var(--blue);}
+.logo-text span{color:var(--sun);}
+.nav-links{display:flex;gap:30px;list-style:none;}
+.nav-links a{font-size:.87rem;font-weight:600;color:var(--mid);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--sun);}
+.nav-btn{background:var(--sun);color:#fff;padding:11px 26px;border-radius:50px;font-size:.85rem;font-weight:700;text-decoration:none;transition:.3s;}
+.nav-btn:hover{background:var(--blue);}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.ham span{width:22px;height:2.5px;background:var(--blue);border-radius:2px;display:block;transition:.3s;}
+.mob{display:none;position:fixed;inset:0;background:var(--cream);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mob.open{display:flex;}
+.mob a{font-family:'Fraunces',serif;font-size:1.8rem;color:var(--blue);text-decoration:none;transition:color .3s;}
+.mob a:hover{color:var(--sun);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--blue);}
+
+/* HERO */
+.hero{padding:120px 6% 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;right:0;width:55%;height:100%;background:var(--sun-pale);clip-path:ellipse(90% 100% at 100% 50%);z-index:0;}
+.hero-content{position:relative;z-index:1;}
+.hero-emoji{font-size:2.5rem;margin-bottom:20px;display:block;animation:wave 2s ease-in-out infinite;}
+@keyframes wave{0%,100%{transform:rotate(0deg);}25%{transform:rotate(15deg);}75%{transform:rotate(-10deg);}}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--sun-light);padding:8px 18px;border-radius:50px;font-size:.78rem;font-weight:700;color:var(--blue);letter-spacing:.06em;margin-bottom:22px;}
+.hero-title{font-family:'Fraunces',serif;font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:500;line-height:1.15;color:var(--blue);margin-bottom:20px;}
+.hero-title em{font-style:italic;color:var(--sun);}
+.hero-sub{font-size:1rem;font-weight:400;color:var(--mid);line-height:1.8;max-width:440px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-main{background:var(--sun);color:#fff;padding:15px 32px;border-radius:50px;font-size:.92rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-main:hover{background:var(--blue);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:var(--blue);border:2px solid var(--blue);padding:15px 32px;border-radius:50px;font-size:.92rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-ghost:hover{background:var(--blue);color:#fff;}
+.hero-img{position:relative;z-index:1;}
+.hero-img-main{width:100%;max-width:440px;border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;overflow:hidden;box-shadow:var(--shadow);margin:0 auto;}
+.hero-img-main img{width:100%;height:520px;object-fit:cover;display:block;}
+.hero-float{position:absolute;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 8px 30px rgba(38,70,83,.12);}
+.hero-float-1{top:60px;left:-30px;display:flex;align-items:center;gap:12px;}
+.hero-float-1 i{font-size:1.4rem;color:var(--sun);}
+.hero-float-1 strong{display:block;font-size:.9rem;color:var(--blue);}
+.hero-float-1 span{font-size:.75rem;color:var(--mid);}
+.hero-float-2{bottom:60px;right:-20px;text-align:center;}
+.hero-float-2 strong{display:block;font-family:'Fraunces',serif;font-size:1.8rem;color:var(--sun);}
+.hero-float-2 span{font-size:.75rem;color:var(--mid);}
+
+/* QUEM ATENDO */
+.atendo{padding:80px 6%;background:var(--blue);}
+.atendo-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.atendo-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:32px 28px;text-align:center;transition:.3s;}
+.atendo-card:hover{background:rgba(255,255,255,.12);transform:translateY(-4px);}
+.atendo-emoji{font-size:2.4rem;margin-bottom:18px;}
+.atendo-card h3{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:500;color:#fff;margin-bottom:10px;}
+.atendo-card p{font-size:.88rem;color:rgba(255,255,255,.6);line-height:1.7;}
+
+/* SOBRE */
+.sobre{padding:110px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.sobre-img{position:relative;}
+.sobre-img-frame{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);}
+.sobre-img-frame img{width:100%;height:520px;object-fit:cover;display:block;}
+.sobre-deco-1{position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:var(--sun-pale);border-radius:50%;z-index:-1;}
+.sobre-deco-2{position:absolute;bottom:-20px;left:-20px;width:60px;height:60px;background:var(--green-pale);border-radius:50%;z-index:-1;}
+.sobre-tag{font-size:.75rem;font-weight:700;color:var(--sun);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;}
+.sobre h2{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;color:var(--blue);margin-bottom:20px;line-height:1.2;}
+.sobre h2 em{font-style:italic;color:var(--sun);}
+.sobre p{font-size:.97rem;color:var(--mid);line-height:1.9;margin-bottom:16px;}
+.forma{margin:28px 0;display:flex;flex-direction:column;gap:12px;}
+.forma-item{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--text);}
+.forma-item i{color:var(--sun);font-size:1rem;flex-shrink:0;}
+.sobre-nums{display:flex;gap:32px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap;}
+.num strong{font-family:'Fraunces',serif;font-size:2rem;font-weight:500;color:var(--blue);}
+.num span{display:block;font-size:.78rem;color:var(--mid);}
+
+/* COMO TRABALHO */
+.trab{background:var(--sun-pale);padding:110px 6%;}
+.sec-h{text-align:center;max-width:560px;margin:0 auto 64px;}
+.sec-h .stag{font-size:.75rem;font-weight:700;color:var(--sun);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;}
+.sec-h h2{font-family:'Fraunces',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:500;color:var(--blue);line-height:1.2;}
+.sec-h h2 em{font-style:italic;color:var(--sun);}
+.sec-h p{font-size:.97rem;color:var(--mid);line-height:1.8;margin-top:14px;}
+.trab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.trab-card{background:#fff;border-radius:20px;padding:36px 30px;box-shadow:0 4px 20px rgba(38,70,83,.07);transition:.3s;}
+.trab-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(38,70,83,.12);}
+.trab-num{font-family:'Fraunces',serif;font-size:2.5rem;font-weight:300;font-style:italic;color:var(--sun);opacity:.5;line-height:1;margin-bottom:12px;}
+.trab-card h4{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:500;color:var(--blue);margin-bottom:12px;}
+.trab-card p{font-size:.88rem;color:var(--mid);line-height:1.8;}
+
+/* SINAIS */
+.sinais{padding:110px 6%;}
+.sinais-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:64px;}
+.sinais-list{display:flex;flex-direction:column;gap:14px;}
+.sinal-item{display:flex;align-items:flex-start;gap:14px;padding:20px;background:var(--sun-pale);border-radius:14px;transition:.3s;}
+.sinal-item:hover{background:var(--sun-light);}
+.sinal-item i{color:var(--sun);font-size:1.2rem;margin-top:2px;flex-shrink:0;}
+.sinal-item div h5{font-size:.95rem;font-weight:700;color:var(--blue);margin-bottom:4px;}
+.sinal-item div p{font-size:.85rem;color:var(--mid);line-height:1.6;}
+.sinais-img{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);position:sticky;top:120px;}
+.sinais-img img{width:100%;height:100%;object-fit:cover;display:block;max-height:600px;}
+
+/* DEPOIMENTOS */
+.depoi{background:var(--blue);padding:110px 6%;}
+.depoi .sec-h .stag{color:var(--sun-light);}
+.depoi .sec-h h2{color:#fff;}
+.depoi .sec-h h2 em{color:var(--sun);}
+.depoi .sec-h p{color:rgba(255,255,255,.55);}
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;}
+.depoi-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px 28px;}
+.depoi-stars{display:flex;gap:4px;color:var(--sun);margin-bottom:18px;}
+.depoi-text{font-size:.93rem;color:rgba(255,255,255,.8);line-height:1.8;font-style:italic;margin-bottom:24px;}
+.depoi-auth{display:flex;align-items:center;gap:12px;}
+.depoi-av{width:42px;height:42px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;}
+.depoi-auth strong{color:#fff;font-size:.9rem;}
+.depoi-auth span{color:rgba(255,255,255,.45);font-size:.78rem;}
+
+/* FAQ */
+.faq{padding:110px 6%;max-width:760px;margin:0 auto;}
+.faq-list{margin-top:48px;display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(38,70,83,.06);}
+.faq-q{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;font-size:.95rem;color:var(--blue);user-select:none;}
+.faq-q i{color:var(--sun);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 28px 22px;font-size:.9rem;color:var(--mid);line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+
+/* CONTATO */
+.contato{background:var(--sun-pale);padding:110px 6%;}
+.contato-inner{max-width:840px;margin:0 auto;background:#fff;border-radius:28px;padding:60px;box-shadow:var(--shadow);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-full{grid-column:1/-1;}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:4px;}
+.fg label{font-size:.78rem;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{padding:14px 18px;border:2px solid var(--line);border-radius:12px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);background:var(--cream);transition:border .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--sun);}
+.fg textarea{resize:vertical;min-height:90px;}
+.btns-form{display:flex;gap:14px;margin-top:24px;}
+.btn-wpp{background:#25d366;color:#fff;padding:15px 32px;border-radius:50px;font-size:.92rem;font-weight:700;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-family:'Nunito',sans-serif;transition:.3s;}
+.btn-wpp:hover{background:#1fb85a;}
+
+/* FOOTER */
+footer{background:var(--blue);padding:72px 6% 28px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.foot-logo p{font-size:.88rem;color:rgba(255,255,255,.45);line-height:1.8;margin-top:14px;max-width:240px;}
+.foot-col h5{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col ul a{font-size:.88rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s;}
+.foot-col ul a:hover{color:var(--sun);}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-bottom p{font-size:.8rem;color:rgba(255,255,255,.3);}
+.soc-row{display:flex;gap:10px;}
+.soc-a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);text-decoration:none;transition:.3s;}
+.soc-a:hover{background:var(--sun);border-color:var(--sun);color:#fff;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;text-align:center;}
+  .hero-sub{max-width:100%;}
+  .hero-btns{justify-content:center;}
+  .hero-img{display:none;}
+  .atendo-inner{grid-template-columns:1fr 1fr;}
+  .sobre{grid-template-columns:1fr;}
+  .sobre-img{display:none;}
+  .trab-grid{grid-template-columns:1fr 1fr;}
+  .sinais-grid{grid-template-columns:1fr;}
+  .sinais-img{display:none;}
+  .depoi-grid{grid-template-columns:1fr 1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .hero{padding:100px 5% 60px;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-btn{display:none;}
+  .ham{display:flex;}
+  .atendo-inner{grid-template-columns:1fr;}
+  .trab-grid{grid-template-columns:1fr;}
+  .depoi-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .contato-inner{padding:36px 24px;}
+  .btns-form{flex-direction:column;}
+  .foot-grid{grid-template-columns:1fr;}
+  .foot-bottom{flex-direction:column;text-align:center;}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column;align-items:flex-start;}
+  .sobre-nums{gap:20px;}
+}
+</style>
+</head>
+<body>
+
+<a href="javascript:history.back()" class="btn-voltar" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+<nav id="nav" aria-label="Navegação principal">
+  <div class="logo">
+    <div class="logo-icon"><i class="ri-seedling-line"></i></div>
+    <div class="logo-text">Dra. Sofia <span>Mendes</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#como-trabalho">Como trabalho</a></li>
+    <li><a href="#sinais">Sinais de alerta</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-btn">Agendar Consulta</a>
+  <button class="ham" id="ham" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob" id="mob" role="dialog" aria-label="Menu mobile">
+  <button class="mob-close" id="mob-close" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#sobre" onclick="cM()">Sobre</a>
+  <a href="#como-trabalho" onclick="cM()">Como trabalho</a>
+  <a href="#sinais" onclick="cM()">Sinais de alerta</a>
+  <a href="#depoimentos" onclick="cM()">Depoimentos</a>
+  <a href="#contato" onclick="cM()">Agendar Consulta</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <div class="hero-content">
+    <span class="hero-emoji">🌱</span>
+    <div class="hero-tag"><i class="ri-heart-pulse-line"></i> Psicologia Infanto-Juvenil</div>
+    <h1 class="hero-title">Cada criança<br>merece florescer<br><em>do seu jeito.</em></h1>
+    <p class="hero-sub">Atendimento especializado em psicologia infantil e adolescente. Um espaço acolhedor onde crianças e jovens podem se expressar, crescer e encontrar equilíbrio emocional.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-main"><i class="ri-calendar-line"></i> Agendar Consulta</a>
+      <a href="#sobre" class="btn-ghost"><i class="ri-information-line"></i> Conhecer mais</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-main">
+      <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=700&h=800&fit=crop&auto=format" alt="Dra. Sofia Mendes — Psicóloga Infanto-Juvenil" loading="eager">
+    </div>
+    <div class="hero-float hero-float-1">
+      <i class="ri-award-line"></i>
+      <div><strong>CRP 02/456789</strong><span>Registro ativo</span></div>
+    </div>
+    <div class="hero-float hero-float-2">
+      <strong>7+</strong>
+      <span>Anos<br>de experiência</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUEM ATENDO -->
+<div class="atendo">
+  <div class="atendo-inner">
+    <div class="atendo-card"><div class="atendo-emoji">👶</div><h3>Crianças (3–12 anos)</h3><p>Atendimento com linguagem lúdica, brincadeiras e arte para facilitar a expressão emocional e o desenvolvimento saudável.</p></div>
+    <div class="atendo-card"><div class="atendo-emoji">🧑</div><h3>Adolescentes (13–18 anos)</h3><p>Apoio especializado nas questões de identidade, relacionamentos, pressão escolar e descoberta de si mesmo.</p></div>
+    <div class="atendo-card"><div class="atendo-emoji">👨‍👩‍👧</div><h3>Família</h3><p>Orientação parental e sessões em família para fortalecer vínculos e melhorar a comunicação entre pais e filhos.</p></div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-img">
+    <div class="sobre-img-frame">
+      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&h=700&fit=crop&auto=format" alt="Consultório da Dra. Sofia Mendes" loading="lazy">
+    </div>
+    <div class="sobre-deco-1"></div>
+    <div class="sobre-deco-2"></div>
+  </div>
+  <div>
+    <div class="sobre-tag">Sobre mim</div>
+    <h2>Dra. Sofia Mendes,<br><em>Psicóloga Infanto-Juvenil</em></h2>
+    <p>Há sete anos me dedico ao que mais amo: ajudar crianças e adolescentes a navegar pelas fases mais desafiadoras do crescimento com leveza, segurança e autoconhecimento.</p>
+    <p>Minha prática combina abordagens lúdicas e baseadas em ciência, adaptadas à faixa etária de cada criança ou jovem. Acredito que quando damos a um jovem as ferramentas emocionais certas, ele floresce naturalmente.</p>
+    <div class="forma">
+      <div class="forma-item"><i class="ri-graduation-cap-line"></i>Psicologia — UFPE (2016)</div>
+      <div class="forma-item"><i class="ri-award-line"></i>Especialização em Psicologia Infantil — Instituto NeuroSaber</div>
+      <div class="forma-item"><i class="ri-book-open-line"></i>Formação em Terapia do Jogo — ABPJ</div>
+      <div class="forma-item"><i class="ri-parent-line"></i>Certificação em Orientação Parental</div>
+    </div>
+    <div class="sobre-nums">
+      <div class="num"><strong>7+</strong><span>Anos de atuação</span></div>
+      <div class="num"><strong>800+</strong><span>Crianças atendidas</span></div>
+      <div class="num"><strong>150+</strong><span>Famílias atendidas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO TRABALHO -->
+<section class="trab" id="como-trabalho">
+  <div class="sec-h">
+    <div class="stag">Minha abordagem</div>
+    <h2>Como trabalho com<br><em>crianças e adolescentes</em></h2>
+    <p>Cada faixa etária tem suas próprias formas de se comunicar e processar emoções. Minha abordagem é sempre adaptada.</p>
+  </div>
+  <div class="trab-grid">
+    <div class="trab-card"><div class="trab-num">01</div><h4>Terapia Lúdica</h4><p>Para crianças menores, o brincar é a linguagem principal. Usamos jogos, arte, fantoches e histórias para acessar emoções de forma segura e natural.</p></div>
+    <div class="trab-card"><div class="trab-num">02</div><h4>TCC Adaptada</h4><p>A Terapia Cognitivo-Comportamental aplicada à infância e adolescência, com exercícios e linguagem adequados a cada idade.</p></div>
+    <div class="trab-card"><div class="trab-num">03</div><h4>Orientação Parental</h4><p>Sessões com pais e responsáveis para fortalecer o suporte em casa, com estratégias práticas para cada situação.</p></div>
+    <div class="trab-card"><div class="trab-num">04</div><h4>Psicoeducação</h4><p>Ensinar crianças e adolescentes sobre emoções, autorregulação e saúde mental de forma acessível e divertida.</p></div>
+    <div class="trab-card"><div class="trab-num">05</div><h4>Trabalho com TDAH e TEA</h4><p>Avaliação e acompanhamento especializado para crianças com TDAH, TEA e outras neurodivergências.</p></div>
+    <div class="trab-card"><div class="trab-num">06</div><h4>Intervenção Escolar</h4><p>Parceria com escolas e professores para garantir suporte integrado ao desenvolvimento da criança no ambiente educacional.</p></div>
+  </div>
+</section>
+
+<!-- SINAIS DE ALERTA -->
+<section class="sinais" id="sinais">
+  <div class="sec-h">
+    <div class="stag">Quando buscar ajuda</div>
+    <h2>Sinais de que seu filho<br><em>pode precisar de apoio</em></h2>
+    <p>Reconhecer esses sinais precocemente faz toda a diferença no desenvolvimento emocional da criança ou adolescente.</p>
+  </div>
+  <div class="sinais-grid">
+    <div class="sinais-list">
+      <div class="sinal-item"><i class="ri-emotion-sad-line"></i><div><h5>Mudanças bruscas de humor</h5><p>Irritabilidade intensa, choros frequentes ou tristeza prolongada sem motivo aparente.</p></div></div>
+      <div class="sinal-item"><i class="ri-user-unfollow-line"></i><div><h5>Isolamento social</h5><p>Afastamento de amigos, recusa em participar de atividades antes prazerosas ou rejeição familiar.</p></div></div>
+      <div class="sinal-item"><i class="ri-book-2-line"></i><div><h5>Queda no rendimento escolar</h5><p>Dificuldades de concentração, desinteresse pelos estudos ou recusa em ir à escola.</p></div></div>
+      <div class="sinal-item"><i class="ri-zzz-line"></i><div><h5>Alterações de sono e alimentação</h5><p>Insônia, pesadelos frequentes, perda ou aumento de apetite sem causa médica.</p></div></div>
+      <div class="sinal-item"><i class="ri-alarm-warning-line"></i><div><h5>Medos e ansiedades intensos</h5><p>Fobias, ansiedade de separação excessiva, medos que limitam as atividades do dia a dia.</p></div></div>
+      <div class="sinal-item"><i class="ri-chat-off-line"></i><div><h5>Dificuldades de comunicação</h5><p>Dificuldade para expressar sentimentos, agressividade verbal ou física sem controle.</p></div></div>
+    </div>
+    <div class="sinais-img">
+      <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=700&h=800&fit=crop&auto=format" alt="Criança feliz" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoi" id="depoimentos">
+  <div class="sec-h">
+    <div class="stag">Depoimentos</div>
+    <h2>O que as famílias<br><em>dizem</em></h2>
+    <p>Histórias reais de transformação de crianças, adolescentes e suas famílias.</p>
+  </div>
+  <div class="depoi-grid">
+    <div class="depoi-card"><div class="depoi-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="depoi-text">Minha filha de 8 anos tinha crises de ansiedade antes da escola. Depois de 4 meses com a Dra. Sofia, ela vai para a escola feliz e segura. É uma transformação incrível.</p><div class="depoi-auth"><div class="depoi-av">A</div><div><strong>Ana C.</strong><span>Mãe da Isabela, 8 anos</span></div></div></div>
+    <div class="depoi-card"><div class="depoi-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="depoi-text">Meu filho adolescente se fechou completamente depois de um bullying na escola. A Dra. Sofia foi a única que conseguiu criar uma conexão genuína com ele. Gratidão eterna.</p><div class="depoi-auth"><div class="depoi-av">F</div><div><strong>Fernando R.</strong><span>Pai do Gabriel, 15 anos</span></div></div></div>
+    <div class="depoi-card"><div class="depoi-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="depoi-text">As sessões de orientação parental mudaram nossa dinâmica familiar. Aprendemos a escutar nosso filho e ele se abriu de formas que nunca imaginamos. Recomendo muito!</p><div class="depoi-auth"><div class="depoi-av">P</div><div><strong>Patricia e Jorge</strong><span>Pais do Lucas, 11 anos</span></div></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="sec-h" style="text-align:left;max-width:none;margin-bottom:0;">
+    <div class="stag">Dúvidas frequentes</div>
+    <h2>Perguntas <em>comuns</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>A partir de qual idade meu filho pode fazer terapia?</span><i class="ri-add-line"></i></div><div class="faq-a">Atendo crianças a partir dos 3 anos de idade. Para crianças muito pequenas, trabalho muito com os pais também, em sessões de orientação parental, para garantir o suporte adequado em casa.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Como é uma sessão com crianças pequenas?</span><i class="ri-add-line"></i></div><div class="faq-a">Com crianças menores, as sessões usam o brincar como linguagem principal. Através de jogos, desenhos, fantoches e histórias, a criança consegue expressar seus sentimentos e processar experiências difíceis de forma natural e segura.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Os pais participam das sessões?</span><i class="ri-add-line"></i></div><div class="faq-a">Depende da faixa etária e da demanda. Com crianças menores, costumo incluir sessões de orientação parental mensais. Com adolescentes, as sessões são individuais, mas sempre realizo devolutivas periódicas com a família, com permissão do adolescente.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Atende crianças com TDAH e TEA?</span><i class="ri-add-line"></i></div><div class="faq-a">Sim! Tenho formação específica para atendimento de crianças com TDAH, TEA e outras neurodivergências. Cada plano terapêutico é completamente individualizado e adaptado às necessidades específicas de cada criança.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Faz atendimento online para adolescentes?</span><i class="ri-add-line"></i></div><div class="faq-a">Sim, atendo adolescentes a partir de 12 anos pelo formato online. Muitos adolescentes inclusive se sentem mais confortáveis nesse formato. Para crianças menores, recomendo o presencial em Recife.</div></div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="contato-inner">
+    <div class="sec-h" style="text-align:left;max-width:none;margin-bottom:36px;">
+      <div class="stag">Agende uma consulta</div>
+      <h2>Vamos conversar<br><em>sobre seu filho?</em></h2>
+      <p style="font-size:.95rem;color:var(--mid);margin-top:10px;">Preencha o formulário e retorno em até 24 horas para alinharmos o melhor horário.</p>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Seu nome (responsável)</label><input type="text" id="cNome" placeholder="Nome completo"></div>
+      <div class="fg"><label>WhatsApp</label><input type="tel" id="cTel" placeholder="(81) 9 0000-0000"></div>
+      <div class="fg"><label>Nome da criança/adolescente</label><input type="text" id="cFilho" placeholder="Nome do seu filho(a)"></div>
+      <div class="fg"><label>Idade</label>
+        <select id="cIdade"><option value="">Selecione</option><option>3 a 5 anos</option><option>6 a 9 anos</option><option>10 a 12 anos</option><option>13 a 15 anos</option><option>16 a 18 anos</option></select>
+      </div>
+      <div class="fg"><label>Modalidade</label>
+        <select id="cMod"><option value="">Selecione</option><option>Presencial — Recife, PE</option><option>Online — Videochamada</option></select>
+      </div>
+      <div class="fg"><label>Motivo da consulta</label>
+        <select id="cMotivo"><option value="">Selecione</option><option>Ansiedade / Medos</option><option>Comportamento / Birras</option><option>TDAH / TEA</option><option>Dificuldades escolares</option><option>Bullying</option><option>Depressão / Tristeza</option><option>Orientação parental</option><option>Outro</option></select>
+      </div>
+      <div class="fg form-full"><label>Conte um pouco mais (opcional)</label><textarea id="cMsg" placeholder="O que você está observando no seu filho? Qual é a principal preocupação?"></textarea></div>
+    </div>
+    <div class="btns-form">
+      <button class="btn-wpp" onclick="cWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-logo">
+      <div class="logo"><div class="logo-icon"><i class="ri-seedling-line"></i></div><div class="logo-text">Dra. Sofia <span style="color:var(--sun)">Mendes</span></div></div>
+      <p>Psicóloga infanto-juvenil dedicada ao florescimento emocional de crianças, adolescentes e suas famílias.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Navegação</h5>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#como-trabalho">Como trabalho</a></li>
+        <li><a href="#sinais">Sinais de alerta</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="https://wa.me/5581996273630">(81) 9 9627-3630</a></li>
+        <li><a href="mailto:sofia@sofiamendesinfanto.com.br">sofia@sofiamendesinfanto.com.br</a></li>
+        <li><a href="#">Recife — PE</a></li>
+        <li><a href="#">CRP 02/456789</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>&copy; 2026 Dra. Sofia Mendes · CRP 02/456789 · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</p>
+    <div class="soc-row">
+      <a href="#" class="soc-a" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+      <a href="https://wa.me/5581996273630" class="soc-a" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+      <a href="#" class="soc-a" aria-label="Facebook"><i class="ri-facebook-line"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="wa-float" aria-label="Fale pelo WhatsApp"><i class="ri-whatsapp-line"></i></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var ham=document.getElementById('ham');
+  var mob=document.getElementById('mob');
+  var mobClose=document.getElementById('mob-close');
+
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);});
+
+  function openM(){mob.classList.add('open');document.body.style.overflow='hidden';ham.setAttribute('aria-expanded','true');}
+  function closeM(){mob.classList.remove('open');document.body.style.overflow='';ham.setAttribute('aria-expanded','false');}
+  ham.addEventListener('click',openM);
+  mobClose.addEventListener('click',closeM);
+  window.cM=closeM;
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href');
+      if(!h||h==='#')return;
+      var el=document.querySelector(h);
+      if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+
+  window.tFaq=function(item){
+    var o=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
+    if(!o)item.classList.add('open');
+  };
+
+  window.cWpp=function(){
+    var nome=document.getElementById('cNome').value.trim();
+    var tel=document.getElementById('cTel').value.trim();
+    var filho=document.getElementById('cFilho').value.trim();
+    var idade=document.getElementById('cIdade').value;
+    var mod=document.getElementById('cMod').value;
+    var motivo=document.getElementById('cMotivo').value;
+    var msg=document.getElementById('cMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var texto='*🌱 Solicitação de Consulta — Dra. Sofia Mendes*'
+      +'%0A%0A*Responsável:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(filho?'%0A*Criança/Adolescente:* '+encodeURIComponent(filho):'')
+      +(idade?'%0A*Faixa etária:* '+encodeURIComponent(idade):'')
+      +(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')
+      +(motivo?'%0A*Motivo:* '+encodeURIComponent(motivo):'')
+      +(msg?'%0A%0A*Observações:*%0A'+encodeURIComponent(msg):'')
+      +'%0A%0A_Aguardo retorno. Obrigado(a)!_';
+    window.open('https://wa.me/5581996273630?text='+texto,'_blank');
+  };
+})();
+</script>
+</body>
+</html>

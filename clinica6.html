@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro Ortopédico Torres | Ortopedia & Traumatologia</title>
+<meta name="description" content="Clínica especializada em ortopedia, traumatologia, cirurgia do joelho, coluna e quadril. Dr. Ricardo Torres — referência em Recife.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#111010;
+  --card:#1a1919;
+  --card2:#222121;
+  --gold:#c9a84c;
+  --gold2:#e0c06e;
+  --gold-pale:rgba(201,168,76,.08);
+  --white:#f5f3ef;
+  --gray:#9a9590;
+  --line:rgba(201,168,76,.18);
+  --shadow:0 8px 40px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;transition:.4s;}
+nav.scrolled{background:rgba(17,16,16,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.logo{display:flex;flex-direction:column;line-height:1;}
+.logo-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.06em;color:var(--white);}
+.logo-name span{color:var(--gold);}
+.logo-sub{font-size:.62rem;font-weight:500;color:var(--gray);letter-spacing:.2em;text-transform:uppercase;margin-top:2px;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:400;color:var(--gray);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-btn{border:1.5px solid var(--gold);color:var(--gold);padding:11px 26px;border-radius:2px;font-size:.84rem;font-weight:600;text-decoration:none;letter-spacing:.06em;font-family:'Bebas Neue',sans-serif;transition:.3s;}
+.nav-btn:hover{background:var(--gold);color:var(--bg);}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+.ham span{width:22px;height:1.5px;background:var(--white);display:block;}
+.mob{display:none;position:fixed;inset:0;background:var(--bg);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mob.open{display:flex;}
+.mob a{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--white);text-decoration:none;letter-spacing:.06em;}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.25) grayscale(20%);}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(17,16,16,.95) 50%,transparent);}
+.hero-content{position:relative;z-index:2;padding:140px 8% 80px;max-width:700px;}
+.hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:36px;}
+.hero-line{width:40px;height:1px;background:var(--gold);}
+.hero-eyebrow span{font-size:.72rem;font-weight:600;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,7vw,7rem);line-height:.95;color:var(--white);letter-spacing:.02em;margin-bottom:28px;}
+.hero-title .accent{color:var(--gold);}
+.hero-sub{font-family:'Crimson Pro',serif;font-size:1.2rem;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8;max-width:480px;margin-bottom:48px;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:60px;}
+.btn-g{background:var(--gold);color:var(--bg);padding:16px 36px;border-radius:2px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.3s;}
+.btn-g:hover{background:var(--gold2);}
+.btn-go{border:1.5px solid rgba(255,255,255,.2);color:var(--gray);padding:16px 36px;border-radius:2px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.3s;}
+.btn-go:hover{border-color:var(--gold);color:var(--gold);}
+.hero-nums{display:flex;gap:48px;}
+.hnum strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--gold);letter-spacing:.04em;line-height:1;}
+.hnum span{font-size:.72rem;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;}
+
+/* STRIP */
+.strip{background:var(--gold);padding:16px 6%;}
+.strip-row{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;}
+.strip-item{display:flex;align-items:center;gap:9px;color:var(--bg);}
+.strip-item i{font-size:1rem;}
+.strip-item span{font-size:.84rem;font-weight:600;letter-spacing:.04em;}
+
+/* SOBRE */
+.sobre{padding:110px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.sobre-img-wrap{position:relative;}
+.sobre-img{border-radius:4px;overflow:hidden;box-shadow:var(--shadow);}
+.sobre-img img{width:100%;height:560px;object-fit:cover;display:block;filter:grayscale(15%);}
+.sobre-img-card{position:absolute;bottom:28px;right:-24px;background:var(--gold);border-radius:4px;padding:22px 26px;box-shadow:0 8px 28px rgba(0,0,0,.4);}
+.sobre-img-card strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--bg);line-height:1;}
+.sobre-img-card span{font-size:.76rem;color:rgba(17,16,16,.7);letter-spacing:.08em;text-transform:uppercase;}
+.stag{font-size:.72rem;font-weight:600;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;}
+.sobre-content h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4vw,3.5rem);color:var(--white);letter-spacing:.04em;line-height:.95;margin-bottom:24px;}
+.sobre-content h2 .acc{color:var(--gold);}
+.sobre-content p{font-family:'Crimson Pro',serif;font-size:1.1rem;font-weight:300;color:var(--gray);line-height:1.85;margin-bottom:16px;}
+.creds{display:flex;flex-direction:column;gap:14px;margin-top:28px;}
+.cred{display:flex;align-items:center;gap:12px;font-size:.92rem;color:rgba(255,255,255,.7);}
+.cred i{color:var(--gold);}
+
+/* ESPECIALIDADES */
+.espec{background:var(--card);padding:110px 6%;}
+.sec-c{text-align:center;max-width:600px;margin:0 auto 64px;}
+.sec-c h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4vw,3.5rem);color:var(--white);letter-spacing:.04em;line-height:.95;}
+.sec-c h2 .acc{color:var(--gold);}
+.sec-c p{font-family:'Crimson Pro',serif;font-size:1.1rem;color:var(--gray);line-height:1.8;margin-top:14px;}
+.espec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.espec-card{background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:36px 30px;transition:.3s;position:relative;overflow:hidden;}
+.espec-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:.3s;transform-origin:left;}
+.espec-card:hover{border-color:var(--gold);background:var(--gold-pale);}
+.espec-card:hover::after{transform:scaleX(1);}
+.espec-ico{width:52px;height:52px;border:1.5px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.3rem;margin-bottom:20px;}
+.espec-card h4{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--white);letter-spacing:.04em;margin-bottom:10px;}
+.espec-card p{font-size:.88rem;font-weight:300;color:var(--gray);line-height:1.7;}
+
+/* COMO FUNCIONA */
+.como{padding:110px 6%;}
+.como-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.como-img{border-radius:4px;overflow:hidden;box-shadow:var(--shadow);}
+.como-img img{width:100%;height:560px;object-fit:cover;display:block;filter:grayscale(10%);}
+.como-steps{display:flex;flex-direction:column;gap:24px;}
+.cs{display:flex;gap:20px;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:4px;transition:.3s;}
+.cs:hover{border-color:var(--gold);background:var(--gold-pale);}
+.cs-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);opacity:.25;line-height:1;flex-shrink:0;}
+.cs h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--white);letter-spacing:.04em;margin-bottom:8px;}
+.cs p{font-size:.87rem;font-weight:300;color:var(--gray);line-height:1.7;}
+
+/* DEPOI */
+.depoi{background:var(--card);padding:110px 6%;}
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px;}
+.dcard{border:1px solid var(--line);border-radius:4px;padding:32px 26px;transition:.3s;}
+.dcard:hover{border-color:var(--gold);}
+.dcard-quote{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold);opacity:.3;line-height:1;margin-bottom:12px;}
+.dcard-text{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:22px;}
+.dcard-auth{display:flex;align-items:center;gap:12px;}
+.dcard-av{width:42px;height:42px;border-radius:50%;background:var(--gold-pale);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:600;}
+.dcard-auth strong{color:var(--white);font-size:.9rem;}
+.dcard-auth span{font-size:.78rem;color:var(--gray);}
+
+/* AGENDAMENTO */
+.agenda{padding:110px 6%;}
+.agenda-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+.agenda-info .stag{margin-bottom:14px;}
+.agenda-info h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4vw,3.5rem);color:var(--white);letter-spacing:.04em;line-height:.95;margin-bottom:20px;}
+.agenda-info h2 .acc{color:var(--gold);}
+.agenda-info p{font-family:'Crimson Pro',serif;font-size:1.05rem;color:var(--gray);line-height:1.8;margin-bottom:32px;}
+.ct-items{display:flex;flex-direction:column;gap:14px;}
+.ct-i{display:flex;align-items:center;gap:14px;}
+.ct-i i{color:var(--gold);font-size:1.1rem;}
+.ct-i span{font-size:.9rem;color:rgba(255,255,255,.65);}
+.agenda-form{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:40px 36px;}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.fg label{font-size:.7rem;font-weight:600;color:var(--gray);letter-spacing:.18em;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{padding:13px 16px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:2px;font-family:'Barlow',sans-serif;font-size:.93rem;color:var(--white);transition:border .3s;}
+.fg input::placeholder{color:rgba(255,255,255,.2);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gold);}
+.fg select option{background:var(--card2);}
+.fg textarea{resize:vertical;min-height:80px;}
+.btn-ag{width:100%;background:var(--gold);color:var(--bg);padding:15px;border-radius:2px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.08em;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.3s;}
+.btn-ag:hover{background:var(--gold2);}
+
+/* FAQ */
+.faq{background:var(--card);padding:110px 6%;max-width:none;}
+.faq-inner{max-width:740px;margin:0 auto;}
+.faq-inner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4vw,3.5rem);color:var(--white);letter-spacing:.04em;margin-bottom:48px;margin-top:10px;line-height:.95;}
+.faq-list{display:flex;flex-direction:column;gap:0;}
+.fi{border-bottom:1px solid var(--line);}
+.fi:first-child{border-top:1px solid var(--line);}
+.fi-q{padding:22px 0;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:500;font-size:.95rem;color:var(--white);}
+.fi-q:hover{color:var(--gold);}
+.fi-q i{color:var(--gold);transition:transform .3s;flex-shrink:0;}
+.fi.open .fi-q i{transform:rotate(45deg);}
+.fi-a{display:none;padding:0 0 22px;font-family:'Crimson Pro',serif;font-size:1rem;color:var(--gray);line-height:1.8;}
+.fi.open .fi-a{display:block;}
+
+footer{background:#0a0a0a;padding:72px 6% 28px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.foot-logo .logo-name{font-size:1.6rem;}
+.foot-logo p{font-family:'Crimson Pro',serif;font-size:.95rem;color:var(--gray);line-height:1.8;margin-top:14px;max-width:260px;}
+.foot-col h5{font-size:.68rem;font-weight:600;color:rgba(255,255,255,.22);letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col a{font-size:.9rem;color:var(--gray);text-decoration:none;transition:color .3s;}
+.foot-col a:hover{color:var(--gold);}
+.foot-bot{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-bot p{font-size:.78rem;color:rgba(255,255,255,.22);}
+.soc-row{display:flex;gap:10px;}
+.soc-a{width:36px;height:36px;border-radius:2px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gray);text-decoration:none;transition:.3s;}
+.soc-a:hover{background:var(--gold);border-color:var(--gold);color:var(--bg);}
+
+@media(max-width:1024px){
+  .sobre{grid-template-columns:1fr;}
+  .sobre-img-wrap{display:none;}
+  .espec-grid{grid-template-columns:1fr 1fr;}
+  .como-grid{grid-template-columns:1fr;}
+  .como-img{display:none;}
+  .depoi-grid{grid-template-columns:1fr 1fr;}
+  .agenda-inner{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-btn{display:none;}
+  .ham{display:flex;}
+  .hero-nums{flex-wrap:wrap;gap:32px;}
+  .espec-grid{grid-template-columns:1fr;}
+  .depoi-grid{grid-template-columns:1fr;}
+  .strip-row{gap:24px;}
+  .agenda-form{padding:28px 20px;}
+  .foot-grid{grid-template-columns:1fr;}
+  .foot-bot{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">
+    <div class="logo-name">Torres <span>Ortopedia</span></div>
+    <div class="logo-sub">Centro Ortopédico Especializado</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Dr. Torres</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#como">Tratamentos</a></li>
+    <li><a href="#depoimentos">Pacientes</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#agendamento" class="nav-btn">Agendar Consulta</a>
+  <button class="ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <a href="#sobre" onclick="cM()">Dr. Torres</a>
+  <a href="#especialidades" onclick="cM()">Especialidades</a>
+  <a href="#como" onclick="cM()">Tratamentos</a>
+  <a href="#depoimentos" onclick="cM()">Pacientes</a>
+  <a href="#agendamento" onclick="cM()">Agendar</a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=1400&h=900&fit=crop" alt="Ortopedia"><div></div></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="hero-line"></div><span>Ortopedia & Traumatologia</span></div>
+    <h1 class="hero-title">MOVIMENTO<br>É <span class="accent">VIDA.</span></h1>
+    <p class="hero-sub">Referência em cirurgia ortopédica minimamente invasiva. Tratamento especializado para joelho, quadril, coluna e ombro com tecnologia de ponta.</p>
+    <div class="hero-btns">
+      <a href="#agendamento" class="btn-g"><i class="ri-calendar-line"></i> AGENDAR CONSULTA</a>
+      <a href="#especialidades" class="btn-go"><i class="ri-arrow-right-line"></i> VER ESPECIALIDADES</a>
+    </div>
+    <div class="hero-nums">
+      <div class="hnum"><strong>25+</strong><span>Anos de experiência</span></div>
+      <div class="hnum"><strong>4.000+</strong><span>Cirurgias realizadas</span></div>
+      <div class="hnum"><strong>98%</strong><span>Satisfação</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-row">
+    <div class="strip-item"><i class="ri-shield-check-line"></i><span>Todos os convênios</span></div>
+    <div class="strip-item"><i class="ri-scan-line"></i><span>RX e ultrassom no local</span></div>
+    <div class="strip-item"><i class="ri-hospital-line"></i><span>Cirurgia minimamente invasiva</span></div>
+    <div class="strip-item"><i class="ri-time-line"></i><span>Urgências ortopédicas</span></div>
+  </div>
+</div>
+
+<section class="sobre" id="sobre">
+  <div class="sobre-img-wrap">
+    <div class="sobre-img"><img src="https://images.unsplash.com/photo-1609188076864-c35269136b09?w=700&h=800&fit=crop" alt="Dr. Ricardo Torres"></div>
+    <div class="sobre-img-card"><strong>25+</strong><span>Anos de<br>experiência</span></div>
+  </div>
+  <div class="sobre-content">
+    <div class="stag">O especialista</div>
+    <h2>DR. RICARDO <span class="acc">TORRES</span></h2>
+    <p>Com 25 anos dedicados à ortopedia, o Dr. Ricardo Torres é reconhecido como uma das principais referências em cirurgia artroscópica e próteses articulares do Nordeste.</p>
+    <p>Formado pela USP e com fellowship em joelho na Alemanha, traz ao Brasil as técnicas mais avançadas de cirurgia minimamente invasiva, garantindo recuperação mais rápida e resultados superiores.</p>
+    <div class="creds">
+      <div class="cred"><i class="ri-graduation-cap-line"></i> Medicina — Universidade de São Paulo (USP)</div>
+      <div class="cred"><i class="ri-award-line"></i> Residência em Ortopedia — Hospital das Clínicas USP</div>
+      <div class="cred"><i class="ri-globe-line"></i> Fellowship em Joelho — Universidade de Munique, Alemanha</div>
+      <div class="cred"><i class="ri-user-star-line"></i> Membro titular da SBOT e SBCJ</div>
+      <div class="cred"><i class="ri-hospital-line"></i> CRM-PE 54321</div>
+    </div>
+  </div>
+</section>
+
+<section class="espec" id="especialidades">
+  <div class="sec-c">
+    <div class="stag">Especialidades</div>
+    <h2>ÁREAS DE <span class="acc">ATUAÇÃO</span></h2>
+    <p>Tratamento cirúrgico e conservador para todas as condições ortopédicas com tecnologia de ponta.</p>
+  </div>
+  <div class="espec-grid">
+    <div class="espec-card"><div class="espec-ico"><i class="ri-walk-line"></i></div><h4>Cirurgia do Joelho</h4><p>Artroscopia, ligamento cruzado (LCA), menisco, prótese total e unicompartimental com técnica minimamente invasiva.</p></div>
+    <div class="espec-card"><div class="espec-ico"><i class="ri-body-scan-line"></i></div><h4>Cirurgia do Quadril</h4><p>Prótese total e parcial do quadril, artroscopia do quadril e tratamento do impingement femoroacetabular.</p></div>
+    <div class="espec-card"><div class="espec-ico"><i class="ri-pulse-line"></i></div><h4>Cirurgia da Coluna</h4><p>Hérnia de disco, estenose do canal, escoliose e cirurgia de coluna minimamente invasiva.</p></div>
+    <div class="espec-card"><div class="espec-ico"><i class="ri-hand-line"></i></div><h4>Ombro e Cotovelo</h4><p>Artroscopia do ombro, ruptura do manguito rotador, instabilidade e epicondilite lateral e medial.</p></div>
+    <div class="espec-card"><div class="espec-ico"><i class="ri-lightning-line"></i></div><h4>Traumatologia</h4><p>Tratamento de fraturas, luxações e lesões traumáticas agudas com abordagem cirúrgica ou conservadora.</p></div>
+    <div class="espec-card"><div class="espec-ico"><i class="ri-run-line"></i></div><h4>Medicina Esportiva</h4><p>Lesões esportivas, retorno ao esporte após cirurgia e protocolo de reabilitação multidisciplinar.</p></div>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <div class="como-grid">
+    <div class="como-img"><img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=700&h=800&fit=crop" alt="Cirurgia ortopédica"></div>
+    <div>
+      <div class="stag">Processo de atendimento</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4vw,3rem);color:var(--white);letter-spacing:.04em;line-height:.95;margin-bottom:40px;">DO DIAGNÓSTICO<br>À <span style="color:var(--gold)">RECUPERAÇÃO</span></h2>
+      <div class="como-steps">
+        <div class="cs"><div class="cs-num">01</div><div><h4>Consulta & Diagnóstico</h4><p>Avaliação clínica completa com exames de imagem. RX e ultrassonografia realizados no próprio consultório.</p></div></div>
+        <div class="cs"><div class="cs-num">02</div><div><h4>Plano de Tratamento</h4><p>Discussão detalhada das opções terapêuticas — conservador ou cirúrgico — com clareza e transparência.</p></div></div>
+        <div class="cs"><div class="cs-num">03</div><div><h4>Cirurgia de Excelência</h4><p>Procedimento com técnicas minimamente invasivas em hospitais de referência, com anestesia e equipe especializada.</p></div></div>
+        <div class="cs"><div class="cs-num">04</div><div><h4>Reabilitação</h4><p>Protocolo de fisioterapia personalizado e acompanhamento pós-operatório até o retorno completo às atividades.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="depoi" id="depoimentos">
+  <div class="sec-c">
+    <div class="stag">Depoimentos</div>
+    <h2>O QUE NOSSOS <span class="acc">PACIENTES</span> DIZEM</h2>
+    <p>Recuperação real, qualidade de vida de volta. Histórias de quem confiou no Dr. Torres.</p>
+  </div>
+  <div class="depoi-grid">
+    <div class="dcard"><div class="dcard-quote">"</div><p class="dcard-text">Operei o LCA e em 6 meses estava de volta ao futebol. O Dr. Torres e toda a equipe foram excepcionais em cada etapa. Técnica impecável e acompanhamento próximo.</p><div class="dcard-auth"><div class="dcard-av">M</div><div><strong>Marcos A.</strong><span>Cirurgia do LCA</span></div></div></div>
+    <div class="dcard"><div class="dcard-quote">"</div><p class="dcard-text">Tinha dor no quadril há anos e precisava de prótese. Com o Dr. Torres a cirurgia foi muito mais tranquila do que eu esperava. Hoje ando sem dor e com qualidade de vida.</p><div class="dcard-auth"><div class="dcard-av">J</div><div><strong>Jorge F., 68 anos</strong><span>Prótese de Quadril</span></div></div></div>
+    <div class="dcard"><div class="dcard-quote">"</div><p class="dcard-text">Hérnia de disco incapacitante. Depois de anos sofrendo, a cirurgia minimamente invasiva do Dr. Torres me devolveu a vida. Recuperação rápida e sem complicações.</p><div class="dcard-auth"><div class="dcard-av">C</div><div><strong>Cristiane M.</strong><span>Cirurgia da Coluna</span></div></div></div>
+  </div>
+</section>
+
+<section class="agenda" id="agendamento">
+  <div class="agenda-inner">
+    <div class="agenda-info">
+      <div class="stag">Agendamento</div>
+      <h2>AGENDE SUA<br><span class="acc">CONSULTA</span></h2>
+      <p>Entre em contato para agendar sua avaliação com o Dr. Torres. Atendemos todos os convênios e particulares.</p>
+      <div class="ct-items">
+        <div class="ct-i"><i class="ri-whatsapp-line"></i><span>(81) 9 9111-2222</span></div>
+        <div class="ct-i"><i class="ri-phone-line"></i><span>(81) 3111-4444</span></div>
+        <div class="ct-i"><i class="ri-map-pin-line"></i><span>Ilha do Leite, Recife — PE</span></div>
+        <div class="ct-i"><i class="ri-time-line"></i><span>Seg, Qua e Sex · 8h–18h</span></div>
+        <div class="ct-i"><i class="ri-shield-check-line"></i><span>Todos os convênios aceitos</span></div>
+      </div>
+    </div>
+    <div class="agenda-form">
+      <div class="fg"><label>Nome completo</label><input type="text" id="aNome" placeholder="Seu nome"></div>
+      <div class="fg"><label>WhatsApp</label><input type="tel" id="aTel" placeholder="(81) 9 0000-0000"></div>
+      <div class="fg"><label>Queixa principal</label>
+        <select id="aQueixa">
+          <option value="">Selecione</option>
+          <option>Dor no joelho</option><option>Dor no quadril</option><option>Dor na coluna</option>
+          <option>Dor no ombro</option><option>Fratura / Trauma</option><option>Lesão esportiva</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Convênio</label>
+        <select id="aConv">
+          <option value="">Selecione</option>
+          <option>Unimed</option><option>Bradesco Saúde</option><option>Amil</option>
+          <option>Hapvida</option><option>Particular</option><option>Outro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Descreva brevemente (opcional)</label><textarea id="aMsg" placeholder="Há quanto tempo tem a dor? Fez algum exame?"></textarea></div>
+      <button class="btn-ag" onclick="aWpp()"><i class="ri-whatsapp-line"></i> AGENDAR PELO WHATSAPP</button>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="stag">FAQ</div>
+    <h2>DÚVIDAS <span style="color:var(--gold)">FREQUENTES</span></h2>
+    <div class="faq-list">
+      <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>A cirurgia minimamente invasiva é indicada para todos?</span><i class="ri-add-line"></i></div><div class="fi-a">Cada caso é avaliado individualmente. A cirurgia minimamente invasiva é indicada para a maioria dos procedimentos ortopédicos e oferece vantagens como menor cicatriz, menos dor pós-operatória e recuperação mais rápida. Na consulta, o Dr. Torres definirá a melhor abordagem para o seu caso.</div></div>
+      <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Quanto tempo leva a recuperação de uma cirurgia de joelho?</span><i class="ri-add-line"></i></div><div class="fi-a">Depende do procedimento. Uma artroscopia simples pode ter recuperação em 2-4 semanas. A reconstrução do LCA leva em média 6-9 meses para retorno ao esporte. A prótese total do joelho tem alta hospitalar em 2-3 dias e retorno às atividades em 6-12 semanas.</div></div>
+      <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Preciso de encaminhamento médico para consultar?</span><i class="ri-add-line"></i></div><div class="fi-a">Não é obrigatório para consulta particular. Para consulta pelo convênio, verifique as exigências da sua operadora. Em muitos planos, a ortopedia não exige encaminhamento.</div></div>
+      <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Devo trazer exames de imagem para a consulta?</span><i class="ri-add-line"></i></div><div class="fi-a">Sim, traga todos os exames que tiver: radiografias, ressonância magnética, tomografias e laudos anteriores. Isso agiliza o diagnóstico e evita exames desnecessários. Caso não tenha exames, podemos realizá-los no consultório.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-logo">
+      <div class="logo"><div class="logo-name">Torres <span>Ortopedia</span></div><div class="logo-sub">Centro Ortopédico Especializado</div></div>
+      <p>Referência em ortopedia e traumatologia há 25 anos. Movimento é vida — e nós devolvemos o seu.</p>
+    </div>
+    <div class="foot-col"><h5>Especialidades</h5><ul><li><a href="#">Cirurgia do Joelho</a></li><li><a href="#">Cirurgia do Quadril</a></li><li><a href="#">Coluna</a></li><li><a href="#">Ombro e Cotovelo</a></li><li><a href="#">Medicina Esportiva</a></li></ul></div>
+    <div class="foot-col"><h5>Contato</h5><ul><li><a href="https://wa.me/5581991112222">(81) 9 9111-2222</a></li><li><a href="#">(81) 3111-4444</a></li><li><a href="#">Ilha do Leite, Recife — PE</a></li><li><a href="#">CRM-PE 54321</a></li></ul></div>
+  </div>
+  <div class="foot-bot">
+    <p>&copy; 2026 Centro Ortopédico Torres · Dr. Ricardo Torres CRM-PE 54321 · Todos os direitos reservados</p>
+    <div class="soc-row"><a href="#" class="soc-a"><i class="ri-instagram-line"></i></a><a href="#" class="soc-a"><i class="ri-whatsapp-line"></i></a><a href="#" class="soc-a"><i class="ri-youtube-line"></i></a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);});
+  document.getElementById('ham').addEventListener('click',function(){document.getElementById('mob').classList.toggle('open');});
+  window.cM=function(){document.getElementById('mob').classList.remove('open');};
+  window.tFi=function(item){var o=item.classList.contains('open');document.querySelectorAll('.fi.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+  window.aWpp=function(){
+    var nome=document.getElementById('aNome').value.trim();
+    var tel=document.getElementById('aTel').value.trim();
+    var q=document.getElementById('aQueixa').value;
+    var conv=document.getElementById('aConv').value;
+    var msg=document.getElementById('aMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var txt='*🦴 Solicitação de Consulta — Dr. Torres Ortopedia*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(q?'%0A*Queixa principal:* '+encodeURIComponent(q):'')
+      +(conv?'%0A*Convênio:* '+encodeURIComponent(conv):'')
+      +(msg?'%0A%0A*Descrição:*%0A'+encodeURIComponent(msg):'')
+      +'%0A%0A_Aguardo confirmação. Obrigado!_';
+    window.open('https://wa.me/5581991112222?text='+txt,'_blank');
+  };
+})();
+</script>
+</body>
+</html>

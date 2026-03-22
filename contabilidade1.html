@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contábil Excelência | Soluções Contábeis Estratégicas</title>
+  <meta name="description" content="Escritório de contabilidade especializado em planejamento tributário, BPO financeiro e abertura de empresas em Recife-PE.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1a4d2e;
+      --green-mid: #2d6a4f;
+      --gold: #d4af37;
+      --gold-light: #f9f3dc;
+      --dark: #0d1b0f;
+      --bg: #f6f8f4;
+      --white: #ffffff;
+      --gray: #64748b;
+      --border: #dde8dd;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+
+    .btn-back { position: fixed; top: 20px; left: 20px; z-index: 9999; background: var(--green); color: #fff; padding: 10px 18px; border-radius: 50px; font-size: .82rem; font-weight: 700; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 16px rgba(26,77,46,.35); transition: background .3s; }
+    .btn-back:hover { background: var(--green-mid); }
+
+    /* NAV */
+    nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,.97); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); z-index: 1000; padding: 1rem 0; }
+    .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { font-family: 'Libre Baskerville', serif; font-size: 1.3rem; font-weight: 700; color: var(--green); }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: .88rem; font-weight: 500; color: var(--gray); transition: color .3s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta { background: var(--green); color: #fff; padding: .65rem 1.5rem; border-radius: 6px; font-weight: 700; font-size: .88rem; transition: background .3s; }
+    .nav-cta:hover { background: var(--green-mid); }
+
+    /* HERO */
+    .hero { min-height: 100vh; background: linear-gradient(155deg, var(--dark) 0%, #0f2d1a 55%, #1a4d2e 100%); display: flex; align-items: center; padding: 8rem 2.5rem 5rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(212,175,55,.15), transparent 65%); border-radius: 50%; }
+    .hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(45,106,79,.3), transparent 65%); border-radius: 50%; }
+    .hero-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 5rem; align-items: center; position: relative; z-index: 1; }
+    .hero-label { display: inline-flex; align-items: center; gap: .6rem; color: var(--gold); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1.5rem; }
+    .hero-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+    .hero h1 { font-family: 'Libre Baskerville', serif; font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 700; color: #fff; line-height: 1.18; margin-bottom: 1.5rem; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero p { color: rgba(255,255,255,.68); font-size: .98rem; line-height: 1.85; margin-bottom: 2.5rem; max-width: 500px; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .btn-gold { display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 2rem; background: var(--gold); color: #1a1a1a; border-radius: 6px; font-weight: 700; font-size: .9rem; transition: all .3s; }
+    .btn-gold:hover { background: #c5a02a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,.3); }
+    .btn-ghost-w { display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 2rem; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; font-weight: 600; font-size: .9rem; transition: all .3s; }
+    .btn-ghost-w:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-badges { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .hbadge { display: flex; align-items: center; gap: .5rem; color: rgba(255,255,255,.6); font-size: .8rem; }
+    .hbadge i { color: var(--gold); }
+    .hero-visual { background: rgba(255,255,255,.05); backdrop-filter: blur(20px); border: 1px solid rgba(212,175,55,.2); border-radius: 20px; padding: 2.5rem; }
+    .visual-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .visual-icon { width: 48px; height: 48px; background: var(--gold); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #1a1a1a; font-size: 1.3rem; flex-shrink: 0; }
+    .visual-title { font-family: 'Libre Baskerville', serif; font-size: 1.1rem; color: #fff; }
+    .visual-sub { font-size: .75rem; color: rgba(255,255,255,.5); margin-top: .1rem; }
+    .visual-stats { display: flex; flex-direction: column; gap: 1.2rem; }
+    .vstat { display: flex; flex-direction: column; gap: .5rem; }
+    .vstat-row { display: flex; justify-content: space-between; color: rgba(255,255,255,.8); font-size: .85rem; }
+    .vstat-bar { height: 6px; background: rgba(255,255,255,.1); border-radius: 3px; overflow: hidden; }
+    .vstat-fill { height: 100%; background: var(--gold); border-radius: 3px; animation: fillBar 1.8s ease forwards; }
+    @keyframes fillBar { from { width: 0; } }
+    .vstat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .vstat-card { background: rgba(255,255,255,.06); border-radius: 12px; padding: 1.2rem; }
+    .vstat-card-num { font-family: 'Libre Baskerville', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .vstat-card-lbl { font-size: .72rem; color: rgba(255,255,255,.5); margin-top: .3rem; }
+
+    /* SECTION BASE */
+    section { padding: 6rem 2.5rem; }
+    .sec-inner { max-width: 1280px; margin: 0 auto; }
+    .sec-label { display: inline-flex; align-items: center; gap: .5rem; color: var(--gold); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; margin-bottom: .8rem; }
+    .sec-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+    .sec-title { font-family: 'Libre Baskerville', serif; font-size: clamp(2rem, 3.8vw, 2.8rem); font-weight: 700; line-height: 1.25; margin-bottom: 1rem; }
+    .sec-title em { color: var(--green); font-style: normal; }
+    .sec-desc { color: var(--gray); font-size: .95rem; max-width: 580px; line-height: 1.8; }
+    .text-center { text-align: center; }
+    .text-center .sec-label { justify-content: center; }
+    .text-center .sec-label::before { display: none; }
+    .text-center .sec-desc { margin: 0 auto 3.5rem; }
+    .bg-white { background: var(--white); }
+    .bg-dark { background: var(--dark); color: var(--white); }
+    .bg-green { background: var(--green); color: var(--white); }
+
+    /* SOBRE */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img { width: 100%; height: 500px; object-fit: cover; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.15); }
+    .about-badge { position: absolute; bottom: -24px; right: -24px; background: var(--white); border-radius: 16px; padding: 1.5rem 2rem; box-shadow: 0 16px 48px rgba(0,0,0,.12); text-align: center; min-width: 160px; }
+    .about-badge-num { font-family: 'Libre Baskerville', serif; font-size: 2.8rem; font-weight: 700; color: var(--green); line-height: 1; }
+    .about-badge-lbl { font-size: .75rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-top: .4rem; }
+    .creds-list { list-style: none; display: flex; flex-direction: column; gap: .9rem; margin: 2rem 0; }
+    .creds-list li { display: flex; align-items: center; gap: .8rem; font-size: .92rem; color: var(--gray); }
+    .creds-list i { color: var(--green); font-size: 1rem; width: 20px; }
+    .specs-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .spec-chip { background: #edf4ec; color: var(--green); border: 1px solid #c7dfcc; border-radius: 50px; padding: .35rem 1rem; font-size: .8rem; font-weight: 600; }
+
+    /* SERVIÇOS */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .svc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; transition: all .35s; position: relative; overflow: hidden; }
+    .svc-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--green), var(--gold)); transform: scaleX(0); transition: transform .4s; transform-origin: left; }
+    .svc-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(26,77,46,.1); border-color: transparent; }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-icon { width: 56px; height: 56px; background: #edf4ec; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--green); font-size: 1.4rem; margin-bottom: 1.5rem; }
+    .svc-card h3 { font-family: 'Libre Baskerville', serif; font-size: 1.15rem; margin-bottom: .6rem; }
+    .svc-card p { font-size: .85rem; color: var(--gray); line-height: 1.7; margin-bottom: 1.5rem; }
+    .svc-link { font-size: .8rem; font-weight: 700; color: var(--green); display: inline-flex; align-items: center; gap: .4rem; }
+
+    /* PROCESSO */
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3.5rem; position: relative; }
+    .process-grid::before { content: ''; position: absolute; top: 40px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--green), var(--gold)); z-index: 0; }
+    .process-step { text-align: center; position: relative; z-index: 1; }
+    .step-num { width: 80px; height: 80px; background: var(--white); border: 3px solid var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Libre Baskerville', serif; font-size: 1.6rem; font-weight: 700; color: var(--green); margin: 0 auto 1.5rem; box-shadow: 0 8px 24px rgba(26,77,46,.12); }
+    .process-step h4 { font-size: .95rem; font-weight: 700; margin-bottom: .5rem; }
+    .process-step p { font-size: .82rem; color: var(--gray); line-height: 1.6; }
+
+    /* DEPOIMENTOS */
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
+    .test-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 2.5rem; transition: all .3s; }
+    .test-card:hover { background: rgba(255,255,255,.09); transform: translateY(-6px); }
+    .test-quote { font-size: 2rem; color: var(--gold); opacity: .5; font-family: 'Libre Baskerville', serif; line-height: 1; margin-bottom: .8rem; }
+    .test-text { font-size: .9rem; color: rgba(255,255,255,.78); font-style: italic; line-height: 1.75; margin-bottom: 1.8rem; }
+    .test-author { display: flex; align-items: center; gap: 1rem; }
+    .test-avatar { width: 48px; height: 48px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #1a1a1a; font-size: .95rem; flex-shrink: 0; }
+    .test-name { font-weight: 700; font-size: .9rem; }
+    .test-role { font-size: .75rem; color: rgba(255,255,255,.45); margin-top: .1rem; }
+
+    /* NÚMEROS */
+    .numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .num-card { text-align: center; padding: 2.5rem 1.5rem; }
+    .num-val { font-family: 'Libre Baskerville', serif; font-size: 3rem; font-weight: 700; color: var(--gold); line-height: 1; display: block; margin-bottom: .6rem; }
+    .num-lbl { font-size: .85rem; color: rgba(255,255,255,.6); }
+
+    /* CONTATO */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4.5rem; align-items: start; }
+    .ci-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+    .ci-icon { width: 44px; height: 44px; background: #edf4ec; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--green); flex-shrink: 0; font-size: 1.1rem; }
+    .ci-label { font-weight: 700; font-size: .82rem; display: block; margin-bottom: .2rem; }
+    .ci-text { font-size: .88rem; color: var(--gray); }
+    .contact-form { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 3rem; }
+    .contact-form h3 { font-family: 'Libre Baskerville', serif; font-size: 1.6rem; margin-bottom: 2rem; }
+    .fg { margin-bottom: 1.2rem; }
+    .fg label { display: block; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-bottom: .4rem; color: var(--dark); }
+    .fg input, .fg select, .fg textarea { width: 100%; padding: .85rem 1rem; border: 1.5px solid var(--border); border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: .9rem; transition: border-color .3s; background: var(--white); }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { outline: none; border-color: var(--green); }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit { width: 100%; padding: 1rem; background: var(--green); color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: .95rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .3s; }
+    .btn-submit:hover { background: var(--green-mid); }
+
+    /* FAQ */
+    .faq-list { max-width: 860px; margin: 3rem auto 0; display: flex; flex-direction: column; gap: 1rem; }
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .faq-q { padding: 1.3rem 1.6rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .92rem; transition: background .3s; }
+    .faq-q:hover { background: #f0f7f0; }
+    .faq-q i { color: var(--green); transition: transform .3s; flex-shrink: 0; }
+    .faq-item.open .faq-q i { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s; }
+    .faq-item.open .faq-a { max-height: 220px; }
+    .faq-a p { padding: 0 1.6rem 1.3rem; font-size: .88rem; color: var(--gray); line-height: 1.75; }
+
+    /* FOOTER */
+    footer { background: var(--dark); color: rgba(255,255,255,.5); padding: 4rem 2.5rem 2rem; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-logo { font-family: 'Libre Baskerville', serif; font-size: 1.3rem; color: var(--gold); display: block; margin-bottom: .6rem; }
+    .footer-about { font-size: .85rem; line-height: 1.7; color: rgba(255,255,255,.5); }
+    .footer-col h4 { color: #fff; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .footer-col ul li a { font-size: .85rem; color: rgba(255,255,255,.5); transition: color .3s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1280px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.08); text-align: center; font-size: .78rem; }
+
+    .wa-float { position: fixed; bottom: 28px; right: 28px; width: 56px; height: 56px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.5rem; box-shadow: 0 4px 16px rgba(37,211,102,.4); z-index: 900; transition: transform .3s; }
+    .wa-float:hover { transform: scale(1.1); }
+
+    @media (max-width: 1024px) {
+      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .services-grid, .test-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid, .numbers-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .process-grid::before { display: none; }
+      nav .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .services-grid, .test-grid, .numbers-grid { grid-template-columns: 1fr; }
+      .f-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .about-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="javascript:history.back()" class="btn-back"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-logo">Contábil <span>Excelência</span></span>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#depoimentos">Clientes</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contato" class="nav-cta">Solicitar Proposta</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-label">Escritório Contábil · Recife – PE</div>
+        <h1>Contabilidade estratégica que <em>protege</em> e faz crescer.</h1>
+        <p>Mais de 15 anos assessorando empresas com planejamento tributário, compliance fiscal e gestão financeira inteligente. Tranquilidade para você, resultados para o seu negócio.</p>
+        <div class="hero-btns">
+          <a href="#contato" class="btn-gold"><i class="ri-file-text-line"></i> Solicitar Proposta</a>
+          <a href="#servicos" class="btn-ghost-w"><i class="ri-arrow-down-line"></i> Conheça os serviços</a>
+        </div>
+        <div class="hero-badges">
+          <span class="hbadge"><i class="ri-award-line"></i> CRC/PE Ativo</span>
+          <span class="hbadge"><i class="ri-building-line"></i> 500+ empresas</span>
+          <span class="hbadge"><i class="ri-calendar-check-line"></i> 15 anos de mercado</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-head">
+          <div class="visual-icon"><i class="ri-line-chart-line"></i></div>
+          <div>
+            <div class="visual-title">Gestão Tributária</div>
+            <div class="visual-sub">Monitoramento em tempo real</div>
+          </div>
+        </div>
+        <div class="visual-stats">
+          <div class="vstat">
+            <div class="vstat-row"><span>Redução de Carga Fiscal</span><strong>28%</strong></div>
+            <div class="vstat-bar"><div class="vstat-fill" style="--w:72%;width:var(--w)"></div></div>
+          </div>
+          <div class="vstat">
+            <div class="vstat-row"><span>Eficiência no Compliance</span><strong>96%</strong></div>
+            <div class="vstat-bar"><div class="vstat-fill" style="--w:96%;width:var(--w)"></div></div>
+          </div>
+          <div class="vstat">
+            <div class="vstat-row"><span>Satisfação dos Clientes</span><strong>99%</strong></div>
+            <div class="vstat-bar"><div class="vstat-fill" style="--w:99%;width:var(--w)"></div></div>
+          </div>
+        </div>
+        <div class="vstat-cards">
+          <div class="vstat-card"><div class="vstat-card-num">500+</div><div class="vstat-card-lbl">Empresas Atendidas</div></div>
+          <div class="vstat-card"><div class="vstat-card-num">15+</div><div class="vstat-card-lbl">Anos de Mercado</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="bg-white">
+    <div class="sec-inner">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=900&fit=crop" alt="Equipe Contábil Excelência" class="about-img">
+          <div class="about-badge">
+            <div class="about-badge-num">15+</div>
+            <div class="about-badge-lbl">Anos de mercado</div>
+          </div>
+        </div>
+        <div>
+          <div class="sec-label">Quem Somos</div>
+          <h2 class="sec-title">Expertise contábil com <em>visão estratégica</em></h2>
+          <p style="color:var(--gray);font-size:.95rem;line-height:1.8;margin-bottom:1rem;">Fundada há mais de 15 anos, a Contábil Excelência se consolidou como referência em soluções contábeis estratégicas em Pernambuco. Nossa missão é transformar a complexidade tributária em tranquilidade para nossos clientes.</p>
+          <p style="color:var(--gray);font-size:.95rem;line-height:1.8;">Combinamos expertise técnica, tecnologia de ponta e atendimento humanizado para entregar não apenas números, mas insights que impulsionam o crescimento sustentável.</p>
+          <ul class="creds-list">
+            <li><i class="ri-shield-check-line"></i> CRC/PE 000000 · Registro ativo e regularizado</li>
+            <li><i class="ri-graduation-cap-line"></i> Equipe com MBA em Gestão Tributária e Financeira</li>
+            <li><i class="ri-computer-line"></i> Portal do cliente com acesso 24h aos documentos</li>
+            <li><i class="ri-map-pin-line"></i> Escritório em Recife com atendimento presencial e online</li>
+          </ul>
+          <div class="specs-row">
+            <span class="spec-chip">Simples Nacional</span>
+            <span class="spec-chip">Lucro Presumido</span>
+            <span class="spec-chip">Lucro Real</span>
+            <span class="spec-chip">MEI / ME</span>
+            <span class="spec-chip">BPO Financeiro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="sec-inner">
+      <div class="text-center">
+        <div class="sec-label">O que oferecemos</div>
+        <h2 class="sec-title">Soluções completas para <em>sua empresa</em></h2>
+        <p class="sec-desc">Portfólio completo de serviços contábeis, fiscais e de gestão adaptados às necessidades específicas do seu negócio.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card"><div class="svc-icon"><i class="ri-book-open-line"></i></div><h3>Contabilidade Empresarial</h3><p>Escrituração contábil completa, demonstrações financeiras e relatórios gerenciais para todas as modalidades (MEI, ME, EPP, Ltda).</p><a href="#contato" class="svc-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div>
+        <div class="svc-card"><div class="svc-icon"><i class="ri-pie-chart-line"></i></div><h3>Planejamento Tributário</h3><p>Análise estratégica para redução legal da carga tributária. Escolha do regime mais vantajoso com estudo comparativo completo.</p><a href="#contato" class="svc-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div>
+        <div class="svc-card"><div class="svc-icon"><i class="ri-shield-check-line"></i></div><h3>Assessoria Fiscal</h3><p>Gestão de obrigações acessórias, apuração de impostos e garantia de compliance fiscal para evitar multas e penalidades.</p><a href="#contato" class="svc-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div>
+        <div class="svc-card"><div class="svc-icon"><i class="ri-team-line"></i></div><h3>Departamento Pessoal</h3><p>Folha de pagamento, admissões, rescisões, férias, encargos trabalhistas e gestão completa de RH com conformidade legal.</p><a href="#contato" class="svc-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div>
+        <div class="svc-card"><div class="svc-icon"><i class="ri-building-2-line"></i></div><h3>Abertura de Empresas</h3><p>Consultoria completa para abertura, alteração e encerramento de empresas. Registro em todos os órgãos competentes de forma ágil.</p><a href="#contato" class="svc-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div>
+        <div class="svc-card"><div class="svc-icon"><i class="ri-wallet-3-line"></i></div><h3>BPO Financeiro</h3><p>Terceirização do departamento financeiro com controle de contas, fluxo de caixa e conciliação bancária mensalmente.</p><a href="#contato" class="svc-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo" class="bg-white">
+    <div class="sec-inner">
+      <div class="text-center">
+        <div class="sec-label">Como Trabalhamos</div>
+        <h2 class="sec-title">Processo simples e <em>transparente</em></h2>
+        <p class="sec-desc">Da consulta inicial à gestão contínua, cada etapa foi pensada para gerar segurança e resultado.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step"><div class="step-num">1</div><h4>Diagnóstico Gratuito</h4><p>Análise completa da situação fiscal e financeira da sua empresa sem compromisso.</p></div>
+        <div class="process-step"><div class="step-num">2</div><h4>Proposta Personalizada</h4><p>Plano de serviços sob medida para o seu negócio, com escopo e condições claras.</p></div>
+        <div class="process-step"><div class="step-num">3</div><h4>Migração ou Abertura</h4><p>Cuidamos de toda a transição, documentação e cadastros nos órgãos competentes.</p></div>
+        <div class="process-step"><div class="step-num">4</div><h4>Gestão Contínua</h4><p>Acompanhamento mensal com relatórios, alertas e suporte proativo da nossa equipe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="bg-dark">
+    <div class="sec-inner">
+      <div class="numbers-grid">
+        <div class="num-card"><span class="num-val">500+</span><span class="num-lbl">Empresas atendidas</span></div>
+        <div class="num-card"><span class="num-val">15+</span><span class="num-lbl">Anos de mercado</span></div>
+        <div class="num-card"><span class="num-val">R$2M+</span><span class="num-lbl">Economia tributária gerada</span></div>
+        <div class="num-card"><span class="num-val">99%</span><span class="num-lbl">Satisfação dos clientes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos" class="bg-green">
+    <div class="sec-inner">
+      <div class="text-center">
+        <div class="sec-label" style="color:var(--gold);">Depoimentos</div>
+        <h2 class="sec-title" style="color:#fff;">O que nossos <em style="color:var(--gold)">clientes</em> dizem</h2>
+        <p class="sec-desc" style="color:rgba(255,255,255,.65);margin:0 auto 3.5rem;">Empresas reais que confiam na Contábil Excelência há anos.</p>
+      </div>
+      <div class="test-grid">
+        <div class="test-card"><div class="test-quote">"</div><p class="test-text">A Contábil Excelência transformou nossa gestão. Com o planejamento tributário que desenvolveram, reduzimos a carga fiscal em 28% de forma totalmente legal.</p><div class="test-author"><div class="test-avatar">MR</div><div><div class="test-name">Marina Rodrigues</div><div class="test-role">CEO, TechSolutions Ltda</div></div></div></div>
+        <div class="test-card"><div class="test-quote">"</div><p class="test-text">Atendimento excepcional! A equipe é extremamente proativa e sempre nos mantém informados sobre obrigações e prazos. Nunca tivemos problemas com fiscalização.</p><div class="test-author"><div class="test-avatar">CS</div><div><div class="test-name">Carlos Silva</div><div class="test-role">Proprietário, Padaria Artesanal</div></div></div></div>
+        <div class="test-card"><div class="test-quote">"</div><p class="test-text">Desde que migramos para a Contábil Excelência, nossa empresa ganhou organização e clareza financeira. Os relatórios gerenciais são essenciais para nossas decisões.</p><div class="test-author"><div class="test-avatar">AP</div><div><div class="test-name">Ana Paula Costa</div><div class="test-role">Diretora Financeira, Clínica Vida</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-inner">
+      <div class="text-center">
+        <div class="sec-label">Dúvidas</div>
+        <h2 class="sec-title">Perguntas <em>frequentes</em></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-q">Qual regime tributário é melhor para minha empresa? <i class="ri-add-line"></i></div><div class="faq-a"><p>Depende do faturamento, atividade e margem de lucro. Fazemos uma análise comparativa entre Simples Nacional, Lucro Presumido e Lucro Real para identificar a melhor opção para o seu caso específico.</p></div></div>
+        <div class="faq-item"><div class="faq-q">Como funciona a migração do contador atual? <i class="ri-add-line"></i></div><div class="faq-a"><p>O processo é totalmente tranquilo. Cuidamos de toda a documentação necessária, solicitamos os arquivos do escritório anterior e fazemos a transição sem que você precise se preocupar com nada.</p></div></div>
+        <div class="faq-item"><div class="faq-q">Vocês atendem empresas de outros estados? <i class="ri-add-line"></i></div><div class="faq-a"><p>Sim! Realizamos todo o atendimento de forma digital com reuniões por videoconferência, portal do cliente para envio de documentos e assinatura eletrônica de contratos.</p></div></div>
+        <div class="faq-item"><div class="faq-q">Quanto custa os serviços contábeis? <i class="ri-add-line"></i></div><div class="faq-a"><p>Os honorários variam conforme o porte da empresa, regime tributário e serviços contratados. Realizamos um diagnóstico gratuito e apresentamos uma proposta personalizada sem compromisso.</p></div></div>
+        <div class="faq-item"><div class="faq-q">Como acompanho o andamento dos meus processos? <i class="ri-add-line"></i></div><div class="faq-a"><p>Disponibilizamos um portal exclusivo onde você acessa todos os documentos, demonstrativos e relatórios em tempo real, 24 horas por dia, de qualquer lugar.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="bg-white">
+    <div class="sec-inner">
+      <div class="contact-grid">
+        <div>
+          <div class="sec-label">Fale Conosco</div>
+          <h2 class="sec-title">Solicite sua <em>proposta gratuita</em></h2>
+          <p style="color:var(--gray);font-size:.92rem;line-height:1.8;margin-bottom:2.5rem;">Nossa equipe está pronta para analisar sua situação e apresentar a melhor solução contábil para sua empresa.</p>
+          <div class="ci-item"><div class="ci-icon"><i class="ri-phone-line"></i></div><div><span class="ci-label">Telefone / WhatsApp</span><span class="ci-text">(81) 9 9627-3630</span></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="ri-mail-line"></i></div><div><span class="ci-label">E-mail</span><span class="ci-text">contato@contabilexcelencia.com.br</span></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="ri-map-pin-line"></i></div><div><span class="ci-label">Endereço</span><span class="ci-text">Recife – PE · Atendimento presencial e online</span></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="ri-time-line"></i></div><div><span class="ci-label">Horário</span><span class="ci-text">Segunda a Sexta · 8h às 18h</span></div></div>
+        </div>
+        <div class="contact-form">
+          <h3>Solicite uma Proposta</h3>
+          <form onsubmit="submitForm(event)">
+            <div class="fg"><label>Nome Completo</label><input type="text" placeholder="Seu nome" required></div>
+            <div class="f-row">
+              <div class="fg"><label>E-mail</label><input type="email" placeholder="seu@email.com" required></div>
+              <div class="fg"><label>Telefone</label><input type="tel" placeholder="(81) 9 9999-9999" required></div>
+            </div>
+            <div class="fg"><label>Tipo de Empresa</label>
+              <select required><option value="">Selecione...</option><option>Ainda não tenho empresa</option><option>MEI</option><option>ME – Microempresa</option><option>EPP</option><option>Médio/Grande Porte</option></select>
+            </div>
+            <div class="fg"><label>Mensagem</label><textarea rows="3" placeholder="Descreva suas necessidades..."></textarea></div>
+            <button type="submit" class="btn-submit">Enviar Solicitação</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-logo">Contábil Excelência</span>
+        <p class="footer-about">Soluções contábeis estratégicas para impulsionar o crescimento do seu negócio. Há mais de 15 anos transformando números em resultados.</p>
+      </div>
+      <div class="footer-col"><h4>Serviços</h4><ul><li><a href="#">Contabilidade</a></li><li><a href="#">Planejamento Tributário</a></li><li><a href="#">Dep. Pessoal</a></li><li><a href="#">Abertura de Empresas</a></li></ul></div>
+      <div class="footer-col"><h4>Empresa</h4><ul><li><a href="#sobre">Sobre Nós</a></li><li><a href="#depoimentos">Depoimentos</a></li><li><a href="#">Blog</a></li><li><a href="#">Carreiras</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="tel:+5581996273630">(81) 9 9627-3630</a></li><li><a href="mailto:contato@contabilexcelencia.com.br">contato@contabilexcelencia.com.br</a></li><li><a href="#">Recife – PE</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Contábil Excelência · CRC/PE 000000 · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5581996273630" target="_blank" class="wa-float" aria-label="WhatsApp"><i class="ri-whatsapp-fill"></i></a>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        var h = a.getAttribute('href');
+        if (!h || h === '#') return;
+        e.preventDefault();
+        var t = document.querySelector(h);
+        if (t) t.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    document.querySelectorAll('.faq-q').forEach(function(q) {
+      q.addEventListener('click', function() {
+        var item = q.parentElement;
+        document.querySelectorAll('.faq-item.open').forEach(function(i) { if (i !== item) i.classList.remove('open'); });
+        item.classList.toggle('open');
+      });
+    });
+    function submitForm(e) {
+      e.preventDefault();
+      alert('Proposta solicitada! Entraremos em contato em breve.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

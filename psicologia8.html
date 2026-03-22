@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Conexão | Psicologia Integrativa · Recife PE</title>
+<meta name="description" content="Clínica de psicologia com equipe multidisciplinar. Atendimento individual, casal, família e grupos terapêuticos. Presencial em Recife e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f6f2;
+  --white:#ffffff;
+  --dark:#1c1917;
+  --card:#2c2825;
+  --rose:#c4705e;
+  --rose-light:#d9957f;
+  --rose-pale:#fbeae6;
+  --stone:#8b8580;
+  --line:rgba(196,112,94,.18);
+  --shadow:0 8px 40px rgba(28,25,23,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;}
+
+/* BTN VOLTAR */
+.btn-voltar{position:fixed;top:20px;left:20px;z-index:9999;background:var(--rose);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(196,112,94,.35);transition:background .3s;}
+.btn-voltar:hover{background:#a85e4d;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;transition:.4s;}
+nav.scrolled{background:rgba(248,246,242,.96);backdrop-filter:blur(14px);box-shadow:0 2px 20px rgba(28,25,23,.07);}
+.logo{display:flex;flex-direction:column;line-height:1.1;}
+.logo-main{font-family:'Libre Baskerville',serif;font-size:1.2rem;font-weight:700;color:var(--dark);}
+.logo-main span{color:var(--rose);}
+.logo-sub{font-size:.68rem;font-weight:400;color:var(--stone);letter-spacing:.14em;text-transform:uppercase;}
+.nav-links{display:flex;gap:34px;list-style:none;}
+.nav-links a{font-size:.84rem;font-weight:500;color:var(--stone);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--rose);}
+.nav-cta{background:var(--dark);color:#fff;padding:12px 28px;border-radius:6px;font-size:.84rem;font-weight:600;text-decoration:none;transition:.3s;}
+.nav-cta:hover{background:var(--rose);}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.ham span{width:22px;height:2px;background:var(--dark);display:block;border-radius:2px;transition:.3s;}
+.mob{display:none;position:fixed;inset:0;background:var(--bg);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mob.open{display:flex;}
+.mob a{font-family:'Libre Baskerville',serif;font-size:1.8rem;color:var(--dark);text-decoration:none;transition:color .3s;}
+.mob a:hover{color:var(--rose);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark);}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden;}
+.hero-left{background:var(--dark);padding:140px 5% 80px 8%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.hero-left::after{content:'';position:absolute;right:-40px;top:0;bottom:0;width:80px;background:var(--dark);clip-path:polygon(0 0,0 100%,100% 50%);}
+.hero-pretag{display:flex;align-items:center;gap:10px;margin-bottom:36px;}
+.hero-pretag-dot{width:8px;height:8px;border-radius:50%;background:var(--rose);}
+.hero-pretag span{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.16em;text-transform:uppercase;}
+.hero-title{font-family:'Libre Baskerville',serif;font-size:clamp(2.4rem,4vw,3.6rem);font-weight:700;line-height:1.1;color:#fff;margin-bottom:24px;}
+.hero-title em{font-style:italic;color:var(--rose-light);}
+.hero-text{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.85;max-width:400px;margin-bottom:44px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-h1{background:var(--rose);color:#fff;padding:16px 36px;border-radius:6px;font-size:.9rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.3s;}
+.btn-h1:hover{background:var(--rose-light);}
+.btn-h2{border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:16px 36px;border-radius:6px;font-size:.9rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.3s;}
+.btn-h2:hover{border-color:var(--rose);color:var(--rose-light);}
+.hero-nums{display:flex;gap:40px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap;}
+.hnum strong{display:block;font-family:'Libre Baskerville',serif;font-size:2rem;color:#fff;}
+.hnum span{font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:.06em;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;}
+.hero-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(28,25,23,.3),rgba(28,25,23,.1));z-index:1;}
+.hero-badge{position:absolute;bottom:40px;left:40px;z-index:2;background:#fff;border-radius:12px;padding:18px 22px;box-shadow:0 8px 30px rgba(28,25,23,.2);}
+.hero-badge-line{display:flex;align-items:center;gap:10px;}
+.hero-badge-dot{width:10px;height:10px;border-radius:50%;background:#4caf50;flex-shrink:0;}
+.hero-badge span{font-size:.82rem;font-weight:600;color:var(--dark);}
+
+/* DIFERENCIAIS */
+.diferenciais{background:var(--rose);padding:20px 6%;}
+.dif-row{display:flex;align-items:center;justify-content:center;gap:50px;flex-wrap:wrap;}
+.dif-item{display:flex;align-items:center;gap:10px;color:#fff;}
+.dif-item i{font-size:1.1rem;opacity:.8;}
+.dif-item span{font-size:.85rem;font-weight:500;}
+
+/* SOBRE */
+.sobre{padding:110px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.sobre-tag{font-size:.72rem;font-weight:700;color:var(--rose);letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px;}
+.sobre h2{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--dark);margin-bottom:22px;line-height:1.2;}
+.sobre h2 em{font-style:italic;color:var(--rose);}
+.sobre p{font-size:.97rem;font-weight:300;color:var(--stone);line-height:1.9;margin-bottom:16px;}
+.sobre-feats{margin-top:32px;display:flex;flex-direction:column;gap:20px;}
+.sfeat{display:flex;gap:16px;align-items:flex-start;}
+.sfeat-icon{width:44px;height:44px;background:var(--rose-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:1.2rem;flex-shrink:0;}
+.sfeat-body h5{font-size:.9rem;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.sfeat-body p{font-size:.84rem;font-weight:300;color:var(--stone);line-height:1.6;}
+.sobre-img-wrap{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);position:relative;}
+.sobre-img-wrap img{width:100%;height:540px;object-fit:cover;display:block;}
+.sobre-overlay{position:absolute;bottom:28px;right:28px;background:var(--dark);border-radius:10px;padding:16px 20px;color:#fff;}
+.sobre-overlay p{font-size:.72rem;color:rgba(255,255,255,.5);}
+.sobre-overlay strong{font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--rose-light);}
+
+/* EQUIPE */
+.equipe{background:var(--dark);padding:110px 6%;}
+.sec-c{text-align:center;max-width:560px;margin:0 auto 64px;}
+.sec-c .stag{font-size:.72rem;font-weight:700;color:var(--rose);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;}
+.sec-c h2{font-family:'Libre Baskerville',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:#fff;line-height:1.2;}
+.sec-c h2 em{font-style:italic;color:var(--rose-light);}
+.sec-c p{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.8;margin-top:14px;}
+.equipe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.psi-card{border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;transition:.3s;}
+.psi-card:hover{border-color:var(--rose);transform:translateY(-6px);}
+.psi-img{width:100%;height:240px;object-fit:cover;display:block;filter:grayscale(20%);}
+.psi-body{padding:22px 20px;}
+.psi-name{font-family:'Libre Baskerville',serif;font-size:1.05rem;color:#fff;margin-bottom:6px;}
+.psi-area{font-size:.78rem;color:var(--rose-light);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+.psi-crp{font-size:.75rem;color:rgba(255,255,255,.35);}
+
+/* MODALIDADES */
+.modal{padding:110px 6%;}
+.modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:64px;}
+.modal-card{border:1.5px solid var(--line);border-radius:16px;padding:36px 32px;display:flex;gap:24px;align-items:flex-start;transition:.3s;}
+.modal-card:hover{background:var(--rose-pale);border-color:var(--rose);}
+.modal-icon{width:56px;height:56px;border-radius:12px;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:1.4rem;flex-shrink:0;}
+.modal-body h4{font-family:'Libre Baskerville',serif;font-size:1.15rem;color:var(--dark);margin-bottom:10px;}
+.modal-body p{font-size:.9rem;font-weight:300;color:var(--stone);line-height:1.7;}
+
+/* DEPOIMENTOS */
+.depoi{background:var(--rose-pale);padding:110px 6%;}
+.depoi .sec-c .stag{color:var(--rose);}
+.depoi .sec-c h2{color:var(--dark);}
+.depoi .sec-c p{color:var(--stone);}
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;}
+.dcard{background:#fff;border-radius:16px;padding:32px 28px;box-shadow:0 4px 20px rgba(28,25,23,.06);}
+.dcard-stars{color:var(--rose);display:flex;gap:4px;margin-bottom:18px;}
+.dcard-text{font-family:'Libre Baskerville',serif;font-style:italic;font-size:1rem;color:var(--dark);line-height:1.7;margin-bottom:24px;}
+.dcard-author{display:flex;align-items:center;gap:12px;}
+.dcard-av{width:42px;height:42px;border-radius:50%;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;color:var(--rose);font-weight:700;flex-shrink:0;}
+.dcard-author strong{font-size:.9rem;color:var(--dark);}
+.dcard-author span{font-size:.78rem;color:var(--stone);}
+
+/* AGENDAMENTO */
+.agenda{background:var(--dark);padding:110px 6%;}
+.agenda-wrap{max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+.agenda-info .stag{font-size:.72rem;font-weight:700;color:var(--rose);letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px;}
+.agenda-info h2{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;margin-bottom:20px;line-height:1.2;}
+.agenda-info h2 em{font-style:italic;color:var(--rose-light);}
+.agenda-info p{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:36px;}
+.agendas-tipos{display:flex;flex-direction:column;gap:14px;}
+.agenda-tipo{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid rgba(255,255,255,.08);border-radius:10px;}
+.agenda-tipo i{font-size:1.1rem;color:var(--rose);}
+.agenda-tipo div strong{display:block;font-size:.9rem;color:#fff;margin-bottom:2px;}
+.agenda-tipo div span{font-size:.8rem;color:rgba(255,255,255,.4);}
+.agenda-form{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:40px 36px;}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.fg label{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.12em;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{padding:13px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.93rem;color:#fff;transition:border .3s;}
+.fg input::placeholder{color:rgba(255,255,255,.3);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--rose);}
+.fg select option{background:var(--card);}
+.fg textarea{resize:vertical;min-height:80px;}
+.btn-ag{width:100%;background:#25d366;color:#fff;padding:16px;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.3s;margin-top:8px;}
+.btn-ag:hover{background:#1da851;}
+
+/* FAQ */
+.faq{padding:110px 6%;max-width:760px;margin:0 auto;}
+.faq .sec-c{text-align:left;margin-bottom:0;}
+.faq .sec-c h2{color:var(--dark);}
+.faq .sec-c p{color:var(--stone);}
+.faq-list{margin-top:48px;display:flex;flex-direction:column;gap:10px;}
+.fi{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;}
+.fi-q{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;font-size:.93rem;color:var(--dark);user-select:none;}
+.fi-q:hover{background:var(--rose-pale);}
+.fi-q i{color:var(--rose);transition:transform .3s;flex-shrink:0;}
+.fi.open .fi-q i{transform:rotate(45deg);}
+.fi-a{display:none;padding:0 24px 20px;font-size:.9rem;font-weight:300;color:var(--stone);line-height:1.8;}
+.fi.open .fi-a{display:block;}
+
+/* FOOTER */
+footer{background:var(--card);padding:72px 6% 28px;}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.foot-brand p{font-size:.88rem;color:rgba(255,255,255,.4);line-height:1.8;margin-top:14px;max-width:240px;}
+.foot-col h5{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col ul a{font-size:.88rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s;}
+.foot-col ul a:hover{color:var(--rose-light);}
+.foot-bot{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-bot p{font-size:.78rem;color:rgba(255,255,255,.25);}
+.soc-row{display:flex;gap:10px;}
+.soc-a{width:36px;height:36px;border-radius:6px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);text-decoration:none;transition:.3s;}
+.soc-a:hover{background:var(--rose);border-color:var(--rose);color:#fff;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:130px 6% 80px;}
+  .hero-left::after{display:none;}
+  .sobre{grid-template-columns:1fr;}
+  .sobre-img-wrap{display:none;}
+  .equipe-grid{grid-template-columns:1fr 1fr;}
+  .modal-grid{grid-template-columns:1fr;}
+  .depoi-grid{grid-template-columns:1fr 1fr;}
+  .agenda-wrap{grid-template-columns:1fr;}
+  .foot-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .ham{display:flex;}
+  .equipe-grid{grid-template-columns:1fr 1fr;}
+  .depoi-grid{grid-template-columns:1fr;}
+  .foot-top{grid-template-columns:1fr;}
+  .foot-bot{flex-direction:column;text-align:center;}
+  .dif-row{gap:24px;}
+  .hero-nums{gap:24px;}
+  .agenda-form{padding:28px 24px;}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column;}
+  .equipe-grid{grid-template-columns:1fr;}
+  .modal-card{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<a href="javascript:history.back()" class="btn-voltar" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+<nav id="nav" aria-label="Navegação principal">
+  <div class="logo">
+    <div class="logo-main">Instituto <span>Conexão</span></div>
+    <div class="logo-sub">Psicologia Integrativa</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#modalidades">Modalidades</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#agendamento" class="nav-cta">Agendar Consulta</a>
+  <button class="ham" id="ham" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob" id="mob" role="dialog" aria-label="Menu mobile">
+  <button class="mob-close" id="mob-close" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#sobre" onclick="cM()">Sobre</a>
+  <a href="#equipe" onclick="cM()">Equipe</a>
+  <a href="#modalidades" onclick="cM()">Modalidades</a>
+  <a href="#depoimentos" onclick="cM()">Depoimentos</a>
+  <a href="#agendamento" onclick="cM()">Agendar Consulta</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <div class="hero-left">
+    <div class="hero-pretag"><div class="hero-pretag-dot"></div><span>Psicologia Integrativa & Humanizada</span></div>
+    <h1 class="hero-title">Onde a cura<br>começa pela<br><em>conexão.</em></h1>
+    <p class="hero-text">Uma clínica de psicologia com equipe multidisciplinar dedicada a oferecer cuidado integral — individual, casal, família e grupos. Atendimento presencial em Recife e online.</p>
+    <div class="hero-btns">
+      <a href="#agendamento" class="btn-h1"><i class="ri-calendar-2-line"></i> Agendar Consulta</a>
+      <a href="#equipe" class="btn-h2"><i class="ri-team-line"></i> Nossa Equipe</a>
+    </div>
+    <div class="hero-nums">
+      <div class="hnum"><strong>12+</strong><span>Anos de atuação</span></div>
+      <div class="hnum"><strong>5.000+</strong><span>Atendimentos realizados</span></div>
+      <div class="hnum"><strong>6</strong><span>Psicólogos especializados</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=900&fit=crop&auto=format" alt="Instituto Conexão — Clínica de Psicologia" loading="eager">
+    <div class="hero-badge">
+      <div class="hero-badge-line"><div class="hero-badge-dot"></div><span>Atendendo agora · Agenda aberta</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<div class="diferenciais">
+  <div class="dif-row">
+    <div class="dif-item"><i class="ri-team-line"></i><span>Equipe multidisciplinar</span></div>
+    <div class="dif-item"><i class="ri-video-line"></i><span>Presencial & Online</span></div>
+    <div class="dif-item"><i class="ri-lock-line"></i><span>Sigilo garantido</span></div>
+    <div class="dif-item"><i class="ri-calendar-check-line"></i><span>Agenda flexível</span></div>
+    <div class="dif-item"><i class="ri-shield-check-line"></i><span>CFP regularizado</span></div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div>
+    <div class="sobre-tag">Sobre o instituto</div>
+    <h2>Uma clínica fundada<br><em>na essência do cuidado</em></h2>
+    <p>O Instituto Conexão nasceu da crença de que a saúde mental é um direito, não um privilégio. Desde 2012, reunimos psicólogos apaixonados pelo cuidado humano em um espaço que acolhe e transforma.</p>
+    <p>Nossa abordagem integrativa combina diversas perspectivas terapêuticas, garantindo que cada pessoa receba o suporte mais adequado às suas necessidades específicas.</p>
+    <div class="sobre-feats">
+      <div class="sfeat"><div class="sfeat-icon"><i class="ri-team-line"></i></div><div class="sfeat-body"><h5>Equipe especializada</h5><p>6 psicólogos com especializações complementares, garantindo cobertura completa das demandas.</p></div></div>
+      <div class="sfeat"><div class="sfeat-icon"><i class="ri-route-line"></i></div><div class="sfeat-body"><h5>Abordagem integrativa</h5><p>Combinamos TCC, Psicanálise, Humanismo e outras abordagens de acordo com cada caso.</p></div></div>
+      <div class="sfeat"><div class="sfeat-icon"><i class="ri-heart-line"></i></div><div class="sfeat-body"><h5>Cuidado personalizado</h5><p>Cada plano terapêutico é único. Respeitamos a singularidade de cada pessoa que nos procura.</p></div></div>
+    </div>
+  </div>
+  <div class="sobre-img-wrap">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&h=800&fit=crop&auto=format" alt="Instituto Conexão — Ambiente terapêutico" loading="lazy">
+    <div class="sobre-overlay"><p>Fundado em</p><strong>2012 · Recife, PE</strong></div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section class="equipe" id="equipe">
+  <div class="sec-c">
+    <div class="stag">Nossa equipe</div>
+    <h2>Psicólogos <em>especializados</em></h2>
+    <p>Uma equipe multidisciplinar com especializações diversas para atender todas as suas necessidades.</p>
+  </div>
+  <div class="equipe-grid">
+    <div class="psi-card"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=300&fit=crop&crop=face&auto=format" alt="Dra. Marina Costa" class="psi-img" loading="lazy"><div class="psi-body"><div class="psi-name">Dra. Marina Costa</div><div class="psi-area">Ansiedade & Depressão</div><div class="psi-crp">CRP 02/111222 · 9 anos exp.</div></div></div>
+    <div class="psi-card"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&crop=face&auto=format" alt="Dr. Rafael Duarte" class="psi-img" loading="lazy"><div class="psi-body"><div class="psi-name">Dr. Rafael Duarte</div><div class="psi-area">Terapia de Casal</div><div class="psi-crp">CRP 02/222333 · 7 anos exp.</div></div></div>
+    <div class="psi-card"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=400&h=300&fit=crop&crop=face&auto=format" alt="Dra. Lara Vasconcelos" class="psi-img" loading="lazy"><div class="psi-body"><div class="psi-name">Dra. Lara Vasconcelos</div><div class="psi-area">Psicologia Infantil</div><div class="psi-crp">CRP 02/333444 · 6 anos exp.</div></div></div>
+    <div class="psi-card"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=300&fit=crop&crop=face&auto=format" alt="Dr. Bruno Faria" class="psi-img" loading="lazy"><div class="psi-body"><div class="psi-name">Dr. Bruno Faria</div><div class="psi-area">Burnout & Carreira</div><div class="psi-crp">CRP 02/444555 · 8 anos exp.</div></div></div>
+  </div>
+</section>
+
+<!-- MODALIDADES -->
+<section class="modal" id="modalidades">
+  <div class="sec-c" style="margin-bottom:0;">
+    <div class="stag">Modalidades de atendimento</div>
+    <h2>Como podemos<br><em>te ajudar</em></h2>
+    <p style="color:var(--stone);">Oferecemos diferentes modalidades para atender todas as necessidades e contextos.</p>
+  </div>
+  <div class="modal-grid">
+    <div class="modal-card"><div class="modal-icon"><i class="ri-user-line"></i></div><div class="modal-body"><h4>Atendimento Individual</h4><p>Sessões individuais com psicólogo especializado, adaptadas às suas demandas específicas. Presencial ou online, com horários flexíveis de segunda a sábado.</p></div></div>
+    <div class="modal-card"><div class="modal-icon"><i class="ri-couple-line"></i></div><div class="modal-body"><h4>Terapia de Casal</h4><p>Atendimento especializado para casais que enfrentam conflitos de comunicação, crises relacionais ou que querem fortalecer o vínculo.</p></div></div>
+    <div class="modal-card"><div class="modal-icon"><i class="ri-parent-line"></i></div><div class="modal-body"><h4>Terapia Familiar</h4><p>Sessões com toda a família ou membros específicos para trabalhar dinâmicas relacionais, comunicação e suporte a crises.</p></div></div>
+    <div class="modal-card"><div class="modal-icon"><i class="ri-group-line"></i></div><div class="modal-body"><h4>Grupos Terapêuticos</h4><p>Grupos de suporte para demandas específicas como ansiedade social, luto e autoestima. Espaço de troca e apoio mútuo com facilitação profissional.</p></div></div>
+    <div class="modal-card"><div class="modal-icon"><i class="ri-seedling-line"></i></div><div class="modal-body"><h4>Psicologia Infantil</h4><p>Atendimento especializado para crianças e adolescentes, com técnicas adaptadas a cada faixa etária, incluindo terapia lúdica e orientação parental.</p></div></div>
+    <div class="modal-card"><div class="modal-icon"><i class="ri-video-line"></i></div><div class="modal-body"><h4>Atendimento Online</h4><p>Sessões por videochamada com a mesma qualidade do presencial. Plataforma segura e criptografada, para todo o Brasil, com horários estendidos.</p></div></div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoi" id="depoimentos">
+  <div class="sec-c">
+    <div class="stag">Depoimentos</div>
+    <h2>O que nossos<br><em>pacientes dizem</em></h2>
+    <p>Histórias reais de cuidado, transformação e recomeço.</p>
+  </div>
+  <div class="depoi-grid">
+    <div class="dcard"><div class="dcard-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dcard-text">"O Instituto Conexão mudou minha vida. Encontrei não apenas uma psicóloga excelente, mas um acolhimento que nunca imaginei encontrar em uma clínica."</p><div class="dcard-author"><div class="dcard-av">V</div><div><strong>Viviane M.</strong><span>Paciente individual</span></div></div></div>
+    <div class="dcard"><div class="dcard-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dcard-text">"Fizemos terapia de casal e foi transformador. Aprendemos a nos comunicar de um jeito que nunca tínhamos tentado antes. Salvou nosso relacionamento."</p><div class="dcard-author"><div class="dcard-av">T</div><div><strong>Thiago e Camila</strong><span>Terapia de casal</span></div></div></div>
+    <div class="dcard"><div class="dcard-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dcard-text">"O grupo terapêutico para ansiedade foi uma revelação. Perceber que não estava sozinha nessa luta, com apoio profissional, foi exatamente o que precisava."</p><div class="dcard-author"><div class="dcard-av">R</div><div><strong>Renata S.</strong><span>Grupo terapêutico</span></div></div></div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section class="agenda" id="agendamento">
+  <div class="agenda-wrap">
+    <div class="agenda-info">
+      <div class="stag">Agendamento</div>
+      <h2>Agende sua<br><em>primeira sessão</em></h2>
+      <p>Estamos prontos para receber você. Entre em contato e encontraremos o profissional mais adequado às suas necessidades.</p>
+      <div class="agendas-tipos">
+        <div class="agenda-tipo"><i class="ri-map-pin-line"></i><div><strong>Presencial — Recife, PE</strong><span>Boa Viagem · Seg a Sáb</span></div></div>
+        <div class="agenda-tipo"><i class="ri-video-line"></i><div><strong>Online — Todo o Brasil</strong><span>Videochamada · Horários flexíveis</span></div></div>
+        <div class="agenda-tipo"><i class="ri-whatsapp-line"></i><div><strong>(81) 9 9627-3630</strong><span>Atendimento via WhatsApp</span></div></div>
+        <div class="agenda-tipo"><i class="ri-time-line"></i><div><strong>Seg a Sex: 8h–21h</strong><span>Sáb: 8h–16h</span></div></div>
+      </div>
+    </div>
+    <div class="agenda-form">
+      <div class="fg"><label>Nome</label><input type="text" id="aNome" placeholder="Seu nome completo"></div>
+      <div class="fg"><label>WhatsApp</label><input type="tel" id="aTel" placeholder="(81) 9 0000-0000"></div>
+      <div class="fg"><label>Tipo de atendimento</label>
+        <select id="aTipo"><option value="">Selecione</option><option>Individual — adulto</option><option>Terapia de casal</option><option>Terapia familiar</option><option>Psicologia infantil/adolescente</option><option>Grupo terapêutico</option><option>Não sei ainda</option></select>
+      </div>
+      <div class="fg"><label>Modalidade</label>
+        <select id="aMod"><option value="">Selecione</option><option>Presencial — Recife, PE</option><option>Online — Videochamada</option></select>
+      </div>
+      <div class="fg"><label>Como posso ajudar? (opcional)</label><textarea id="aMsg" placeholder="Conte brevemente o que te trouxe..."></textarea></div>
+      <button class="btn-ag" onclick="agWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="sec-c" style="text-align:left;max-width:none;margin-bottom:0;">
+    <div class="stag">FAQ</div>
+    <h2>Perguntas <em style="color:var(--rose);">frequentes</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Como sei qual psicólogo da equipe é o ideal para mim?</span><i class="ri-add-line"></i></div><div class="fi-a">Na sua primeira mensagem, você nos conta um pouco sobre você e o que busca. Nossa coordenação avalia e indica o profissional com melhor perfil para a sua demanda. É uma triagem humana e cuidadosa, sem burocracia.</div></div>
+    <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Vocês aceitam plano de saúde?</span><i class="ri-add-line"></i></div><div class="fi-a">No momento atendemos de forma particular. Emitimos recibo para possível reembolso junto ao seu plano de saúde. Consulte sua operadora sobre as condições de reembolso para psicologia.</div></div>
+    <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>É possível trocar de psicólogo dentro da clínica?</span><i class="ri-add-line"></i></div><div class="fi-a">Sim, com toda a tranquilidade. A relação terapêutica é fundamental para o processo. Se você sentir que precisa de uma mudança, basta nos comunicar e faremos a transição de forma cuidadosa e ética.</div></div>
+    <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Oferecem valores sociais ou deslizantes?</span><i class="ri-add-line"></i></div><div class="fi-a">Sim, temos algumas vagas com valores sociais para pessoas em situação de vulnerabilidade financeira. Entre em contato para verificar disponibilidade e critérios de elegibilidade.</div></div>
+    <div class="fi"><div class="fi-q" onclick="tFi(this.parentElement)"><span>Como funciona a terapia de casal?</span><i class="ri-add-line"></i></div><div class="fi-a">A terapia de casal acontece com ambos os parceiros presentes na mesma sessão. Eventualmente podem ser feitas sessões individuais com cada um. O objetivo é criar um espaço neutro onde o casal possa se comunicar com apoio profissional.</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="logo"><div class="logo-main" style="color:#fff">Instituto <span style="color:var(--rose-light)">Conexão</span></div><div class="logo-sub">Psicologia Integrativa</div></div>
+      <p>Uma clínica com coração. Cuidamos de pessoas com ética, sensibilidade e técnica desde 2012.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Navegação</h5>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#modalidades">Modalidades</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Atendimento</h5>
+      <ul>
+        <li><a href="#modalidades">Individual</a></li>
+        <li><a href="#modalidades">Casal</a></li>
+        <li><a href="#modalidades">Família</a></li>
+        <li><a href="#modalidades">Infantil</a></li>
+        <li><a href="#modalidades">Grupos</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="https://wa.me/5581996273630">(81) 9 9627-3630</a></li>
+        <li><a href="mailto:contato@institutoconexao.com.br">contato@institutoconexao.com.br</a></li>
+        <li><a href="#">Boa Viagem, Recife — PE</a></li>
+        <li><a href="#">Seg–Sex 8h–21h · Sáb 8h–16h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <p>&copy; 2026 Instituto Conexão · Psicologia Integrativa · Recife, PE · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</p>
+    <div class="soc-row">
+      <a href="#" class="soc-a" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+      <a href="https://wa.me/5581996273630" class="soc-a" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+      <a href="#" class="soc-a" aria-label="Facebook"><i class="ri-facebook-line"></i></a>
+      <a href="#" class="soc-a" aria-label="LinkedIn"><i class="ri-linkedin-line"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="wa-float" aria-label="Fale pelo WhatsApp"><i class="ri-whatsapp-line"></i></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var ham=document.getElementById('ham');
+  var mob=document.getElementById('mob');
+  var mobClose=document.getElementById('mob-close');
+
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);});
+
+  function openM(){mob.classList.add('open');document.body.style.overflow='hidden';ham.setAttribute('aria-expanded','true');}
+  function closeM(){mob.classList.remove('open');document.body.style.overflow='';ham.setAttribute('aria-expanded','false');}
+  ham.addEventListener('click',openM);
+  mobClose.addEventListener('click',closeM);
+  window.cM=closeM;
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href');
+      if(!h||h==='#')return;
+      var el=document.querySelector(h);
+      if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+
+  window.tFi=function(item){
+    var o=item.classList.contains('open');
+    document.querySelectorAll('.fi.open').forEach(function(i){i.classList.remove('open');});
+    if(!o)item.classList.add('open');
+  };
+
+  window.agWpp=function(){
+    var nome=document.getElementById('aNome').value.trim();
+    var tel=document.getElementById('aTel').value.trim();
+    var tipo=document.getElementById('aTipo').value;
+    var mod=document.getElementById('aMod').value;
+    var msg=document.getElementById('aMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var texto='*🏥 Solicitação de Agendamento — Instituto Conexão*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(tipo?'%0A*Tipo de atendimento:* '+encodeURIComponent(tipo):'')
+      +(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')
+      +(msg?'%0A%0A*Mensagem:* '+encodeURIComponent(msg):'')
+      +'%0A%0A_Gostaria de agendar uma consulta. Aguardo indicação do profissional mais adequado!_';
+    window.open('https://wa.me/5581996273630?text='+texto,'_blank');
+  };
+})();
+</script>
+</body>
+</html>

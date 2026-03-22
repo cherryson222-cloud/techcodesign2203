@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Rocha Advogados | Advocacia Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f0;--white:#ffffff;--dark:#0e0e14;
+  --indigo:#2e3f8f;--indigo2:#4a5caa;--indigo3:rgba(46,63,143,.1);
+  --g1:#5a5870;--g2:#9896a8;--line:#e4e2f0;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--indigo);border-radius:3px;}
+.grad{background:linear-gradient(135deg,var(--indigo),var(--indigo2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,244,240,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:.9rem 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.nav-logo{font-family:'Urbanist',sans-serif;font-size:1.05rem;font-weight:900;color:var(--dark);}
+.nav-logo span{background:linear-gradient(135deg,var(--indigo),var(--indigo2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:.84rem;font-weight:500;color:var(--g1);transition:color .3s;}
+.nav-links a:hover{color:var(--indigo);}
+.nav-cta{background:linear-gradient(135deg,var(--indigo),var(--indigo2));color:#fff;padding:.52rem 1.3rem;border-radius:50px;font-size:.82rem;font-weight:700;transition:var(--tr);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,63,143,.25);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:1px;}
+.mob{display:none;position:fixed;inset:0;background:rgba(245,244,240,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateY(-100%);transition:transform .5s;}
+.mob.open{transform:translateY(0);}
+.mob a{font-family:'Urbanist',sans-serif;font-size:1.5rem;font-weight:800;color:var(--dark);}
+.mob a:hover{color:var(--indigo);}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem;background:var(--white);position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;top:0;right:0;width:55%;height:100%;background:linear-gradient(135deg,rgba(46,63,143,.05),rgba(74,92,170,.08));clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);pointer-events:none;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:var(--indigo3);border:1px solid rgba(46,63,143,.2);border-radius:50px;padding:.35rem 1rem;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--indigo);margin-bottom:1.5rem;}
+.hero-title{font-family:'Urbanist',sans-serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;letter-spacing:-2px;line-height:1.04;margin-bottom:1.2rem;}
+.hero-sub{font-size:.98rem;color:var(--g1);line-height:1.85;max-width:460px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-indigo{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--indigo),var(--indigo2));color:#fff;padding:.9rem 1.8rem;border-radius:50px;font-size:.88rem;font-weight:700;transition:var(--tr);}
+.btn-indigo:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(46,63,143,.25);}
+.btn-out{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--dark);border:1.5px solid var(--line);padding:.88rem 1.7rem;border-radius:50px;font-size:.88rem;font-weight:600;transition:var(--tr);}
+.btn-out:hover{border-color:var(--indigo);color:var(--indigo);}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap;}
+.hs-item{display:flex;flex-direction:column;}
+.hs-n{font-family:'Urbanist',sans-serif;font-size:1.8rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--indigo),var(--indigo2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hs-l{font-size:.7rem;color:var(--g2);text-transform:uppercase;letter-spacing:1px;margin-top:.15rem;}
+
+/* HERO RIGHT — PROFILE */
+.profile-card{background:var(--bg);border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.06);}
+.pc-img{height:280px;overflow:hidden;}
+.pc-img img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.pc-body{padding:1.6rem;}
+.pc-name{font-family:'Urbanist',sans-serif;font-size:1.2rem;font-weight:900;color:var(--dark);}
+.pc-role{font-size:.78rem;color:var(--indigo);font-weight:600;margin-top:.2rem;}
+.pc-oab{font-size:.72rem;color:var(--g2);margin-top:.15rem;}
+.pc-bio{font-size:.83rem;color:var(--g1);line-height:1.7;margin:1rem 0;}
+.pc-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.pc-tag{font-size:.62rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:.2rem .6rem;border-radius:50px;background:var(--indigo3);border:1px solid rgba(46,63,143,.18);color:var(--indigo);}
+.pc-prems{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;}
+.pc-prem{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:var(--g2);}
+.pc-prem i{font-size:.85rem;color:var(--indigo);}
+
+/* SECTION */
+.section{padding:clamp(4rem,7vw,6rem) 0;}
+.sec-eye{font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--indigo);margin-bottom:.7rem;}
+.sec-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;color:var(--dark);}
+.sec-sub{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-top:.7rem;}
+.center{text-align:center;}
+.center .sec-sub{margin-left:auto;margin-right:auto;}
+
+/* AREAS */
+.areas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:3rem;}
+.area-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1.8rem;display:flex;gap:1.2rem;align-items:flex-start;transition:var(--tr);}
+.area-card:hover{border-color:rgba(46,63,143,.3);transform:translateY(-4px);box-shadow:0 12px 32px rgba(46,63,143,.08);}
+.ac-ic{width:52px;height:52px;border-radius:14px;background:var(--indigo3);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--indigo);flex-shrink:0;}
+.ac-body{}
+.ac-name{font-family:'Urbanist',sans-serif;font-size:.98rem;font-weight:800;margin-bottom:.4rem;color:var(--dark);}
+.ac-desc{font-size:.82rem;color:var(--g1);line-height:1.7;}
+.ac-link{display:inline-flex;align-items:center;gap:.3rem;font-size:.75rem;font-weight:700;color:var(--indigo);margin-top:.7rem;transition:gap .2s;}
+.ac-link:hover{gap:.5rem;}
+
+/* ARTIGOS */
+.arts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.art-card{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:var(--tr);}
+.art-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.07);}
+.art-img{height:176px;overflow:hidden;}
+.art-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.art-card:hover .art-img img{transform:scale(1.06);}
+.art-body{padding:1.3rem;}
+.art-cat{font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--indigo);background:var(--indigo3);padding:.2rem .6rem;border-radius:50px;display:inline-block;margin-bottom:.7rem;}
+.art-title{font-family:'Urbanist',sans-serif;font-size:.93rem;font-weight:800;line-height:1.35;margin-bottom:.4rem;color:var(--dark);}
+.art-desc{font-size:.77rem;color:var(--g1);line-height:1.6;}
+.art-meta{font-size:.7rem;color:var(--g2);margin-top:.8rem;display:flex;align-items:center;gap:.4rem;}
+
+/* CONQUISTAS */
+.conq-section{background:linear-gradient(135deg,var(--indigo),var(--indigo2));padding:clamp(3rem,6vw,5rem) 0;}
+.conq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+.conq-n{font-family:'Urbanist',sans-serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:900;color:#fff;line-height:1;}
+.conq-l{font-size:.78rem;color:rgba(255,255,255,.7);margin-top:.4rem;}
+
+/* PRÊMIOS */
+.premios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.premio-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.6rem;display:flex;gap:1rem;align-items:flex-start;transition:var(--tr);}
+.premio-card:hover{border-color:rgba(46,63,143,.25);}
+.p-ic{width:44px;height:44px;border-radius:12px;background:var(--indigo3);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--indigo);flex-shrink:0;}
+.p-year{font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:.2rem;}
+.p-name{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:800;color:var(--dark);}
+.p-org{font-size:.75rem;color:var(--g1);margin-top:.15rem;}
+
+/* DEPOIMENTOS */
+.dep-section{background:var(--white);}
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.dep-card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:1.8rem;transition:border-color .3s;}
+.dep-card:hover{border-color:rgba(46,63,143,.25);}
+.dep-stars{display:flex;gap:.2rem;margin-bottom:1rem;}
+.dep-stars i{font-size:.85rem;color:#f39c12;}
+.dep-text{font-size:.85rem;color:var(--g1);line-height:1.75;font-style:italic;margin-bottom:1.2rem;}
+.dep-author{display:flex;align-items:center;gap:.8rem;}
+.dep-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--indigo2));display:flex;align-items:center;justify-content:center;font-family:'Urbanist',sans-serif;font-size:.85rem;font-weight:900;color:#fff;flex-shrink:0;}
+.dep-name{font-size:.85rem;font-weight:700;color:var(--dark);}
+.dep-role{font-size:.72rem;color:var(--g2);}
+
+/* FAQ */
+.faq-wrap{display:grid;grid-template-columns:1fr 380px;gap:3rem;margin-top:3rem;align-items:start;}
+.faq-list{display:flex;flex-direction:column;gap:.7rem;}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .3s;}
+.faq-item.open{border-color:rgba(46,63,143,.3);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;user-select:none;}
+.faq-q-txt{font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:700;color:var(--dark);}
+.faq-tog{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(46,63,143,.25);display:flex;align-items:center;justify-content:center;color:var(--indigo);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.3rem;}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.3rem 1.1rem;}
+.faq-a p{font-size:.83rem;color:var(--g1);line-height:1.8;}
+.faq-aside{background:linear-gradient(135deg,var(--indigo),var(--indigo2));border-radius:24px;padding:2rem;color:#fff;}
+.fa-title{font-family:'Urbanist',sans-serif;font-size:1.2rem;font-weight:900;margin-bottom:.5rem;}
+.fa-sub{font-size:.84rem;color:rgba(255,255,255,.78);line-height:1.7;margin-bottom:1.4rem;}
+.fa-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#fff;color:var(--indigo);padding:.85rem;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.85rem;font-weight:800;transition:var(--tr);}
+.fa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.15);}
+.fa-info{display:flex;flex-direction:column;gap:.7rem;margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.15);}
+.fa-info-item{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:rgba(255,255,255,.75);}
+.fa-info-item i{color:rgba(255,255,255,.6);}
+
+/* CONTATO */
+.contact-section{background:var(--dark);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start;padding:clamp(3rem,6vw,5rem) 0;}
+.cl-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;letter-spacing:-1.5px;color:#eeecea;margin-bottom:.8rem;}
+.cl-sub{font-size:.93rem;color:#9896aa;line-height:1.8;margin-bottom:2rem;}
+.ci-list{display:flex;flex-direction:column;gap:1.1rem;}
+.ci-item{display:flex;gap:1rem;align-items:flex-start;}
+.ci-ic{width:40px;height:40px;border-radius:12px;background:rgba(46,63,143,.18);border:1px solid rgba(46,63,143,.3);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:#7b8fd4;flex-shrink:0;}
+.ci-label{font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#4a4858;margin-bottom:.2rem;}
+.ci-val{font-size:.85rem;color:#eeecea;}
+.contact-form-d{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:2rem;position:relative;}
+.contact-form-d::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--indigo),var(--indigo2));border-radius:24px 24px 0 0;}
+.cfd-title{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:800;color:#eeecea;margin-bottom:1.3rem;display:flex;align-items:center;gap:.5rem;}
+.cfd-title i{color:#7b8fd4;}
+.cf-field{margin-bottom:.8rem;position:relative;}
+.cf-field i.fi{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:#4a4858;font-size:.88rem;pointer-events:none;}
+.cf-input-d{width:100%;padding:.8rem .9rem .8rem 2.5rem;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.08);color:#eeecea;font-family:'Figtree',sans-serif;font-size:.85rem;border-radius:12px;transition:border-color .3s;}
+.cf-input-d:focus{outline:none;border-color:var(--indigo2);}
+.cf-input-d::placeholder{color:#4a4858;}
+.cf-ta-d{resize:none;height:85px;padding-top:.8rem;}
+.cf-btn-d{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--indigo),var(--indigo2));color:#fff;border:none;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);margin-top:.4rem;}
+.cf-btn-d:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(46,63,143,.35);}
+
+/* FOOTER */
+footer{background:rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,.07);padding:3rem 0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.footer-about{font-size:.8rem;color:#4a4858;line-height:1.7;margin-top:.5rem;max-width:220px;}
+.footer-col h4{font-family:'Urbanist',sans-serif;font-size:.75rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.9rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.footer-col ul li a{font-size:.8rem;color:#4a4858;transition:color .3s;}
+.footer-col ul li a:hover{color:#eeecea;}
+.footer-bottom{padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:.74rem;color:#4a4858;}
+.soc-row{display:flex;gap:.5rem;}
+.soc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#4a4858;font-size:.9rem;transition:var(--tr);}
+.soc:hover{background:var(--indigo);color:#fff;border-color:var(--indigo);}
+
+@media(max-width:1024px){.hero-grid{grid-template-columns:1fr;}.profile-card{display:none;}.areas-grid{grid-template-columns:1fr;}.conq-grid{grid-template-columns:1fr 1fr;}.premios-grid{grid-template-columns:1fr 1fr;}.faq-wrap{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.ham{display:flex;}.mob{display:flex;}.arts-grid{grid-template-columns:1fr;}.dep-grid{grid-template-columns:1fr;}.contact-wrap{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.hero-btns{flex-direction:column;}.hero-btns a{justify-content:center;}.conq-grid{grid-template-columns:1fr 1fr;}.premios-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo"><span>Rocha</span> Advogados</div>
+      <ul class="nav-links">
+        <li><a href="#areas">Áreas</a></li>
+        <li><a href="#artigos">Artigos</a></li>
+        <li><a href="#premios">Conquistas</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="https://wa.me/5581999999999" class="nav-cta" target="_blank"><i class="ri-whatsapp-line"></i> Consulta gratuita</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mob" id="mob">
+  <a href="#areas" class="ml">Áreas</a>
+  <a href="#artigos" class="ml">Artigos</a>
+  <a href="#premios" class="ml">Conquistas</a>
+  <a href="#contato" class="ml">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag"><i class="ri-verified-badge-line"></i> Advocacia digital · Recife – PE</div>
+        <h1 class="hero-title">Defesa jurídica<br><span class="grad">moderna e</span><br>eficiente.</h1>
+        <p class="hero-sub">Combinamos expertise jurídica de alto nível com tecnologia e comunicação transparente. Atendimento ágil, resultados comprovados.</p>
+        <div class="hero-btns">
+          <a href="#contato" class="btn-indigo"><i class="ri-calendar-check-line"></i> Consulta gratuita</a>
+          <a href="#areas" class="btn-out">Nossas áreas <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="hero-stats">
+          <div class="hs-item"><span class="hs-n">18a</span><span class="hs-l">De experiência</span></div>
+          <div class="hs-item"><span class="hs-n">850+</span><span class="hs-l">Casos resolvidos</span></div>
+          <div class="hs-item"><span class="hs-n">4.9★</span><span class="hs-l">Avaliação média</span></div>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="pc-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=560&fit=crop&crop=face" alt="Dra. Amanda Rocha"></div>
+        <div class="pc-body">
+          <div class="pc-name">Dra. Amanda Rocha</div>
+          <div class="pc-role">Advogada Sócia-Fundadora</div>
+          <div class="pc-oab">OAB/PE 78.901 · Mestre em Direito Empresarial – UFPE</div>
+          <div class="pc-bio">18 anos de atuação em direito empresarial e tributário. Professora de pós-graduação e autora de 3 livros jurídicos. Referência em advocacia digital no Nordeste.</div>
+          <div class="pc-tags"><span class="pc-tag">Empresarial</span><span class="pc-tag">Tributário</span><span class="pc-tag">Digital</span></div>
+          <div class="pc-prems">
+            <div class="pc-prem"><i class="ri-award-line"></i> Advogada do Ano 2023</div>
+            <div class="pc-prem"><i class="ri-book-line"></i> 3 livros publicados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="section" id="areas">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Especialidades</div>
+      <h2 class="sec-title">Áreas de <span class="grad">atuação</span></h2>
+      <p class="sec-sub">Atuação estratégica nas principais frentes do direito, com abordagem moderna e foco em resultados eficientes.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-card"><div class="ac-ic"><i class="ri-building-2-line"></i></div><div class="ac-body"><div class="ac-name">Direito Empresarial</div><div class="ac-desc">Contratos, societário, fusões, aquisições, recuperação judicial e assessoria preventiva para empresas de todos os portes.</div><a href="#contato" class="ac-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-government-line"></i></div><div class="ac-body"><div class="ac-name">Direito Tributário</div><div class="ac-desc">Contencioso tributário, planejamento fiscal, CARF, recuperação de créditos e defesa em autos de infração.</div><a href="#contato" class="ac-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-team-line"></i></div><div class="ac-body"><div class="ac-name">Direito Trabalhista</div><div class="ac-desc">Defesa patronal e do empregado, gestão preventiva de riscos trabalhistas e compliance com a CLT reformada.</div><a href="#contato" class="ac-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-computer-line"></i></div><div class="ac-body"><div class="ac-name">Direito Digital & LGPD</div><div class="ac-desc">Conformidade com a LGPD, contratos digitais, propriedade intelectual, crimes cibernéticos e e-commerce.</div><a href="#contato" class="ac-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-home-4-line"></i></div><div class="ac-body"><div class="ac-name">Direito Civil & Família</div><div class="ac-desc">Contratos, responsabilidade civil, divórcio, guarda, alimentos, inventários, herança e testamentos.</div><a href="#contato" class="ac-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-bank-line"></i></div><div class="ac-body"><div class="ac-name">Direito Bancário & Financeiro</div><div class="ac-desc">Revisão de contratos bancários, superendividamento, execução fiscal e reestruturação de dívidas.</div><a href="#contato" class="ac-link">Saiba mais <i class="ri-arrow-right-line"></i></a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONQUISTAS -->
+<div class="conq-section">
+  <div class="container">
+    <div class="conq-grid">
+      <div><div class="conq-n">850+</div><div class="conq-l">Casos resolvidos</div></div>
+      <div><div class="conq-n">18a</div><div class="conq-l">No mercado</div></div>
+      <div><div class="conq-n">4.9★</div><div class="conq-l">Avaliação no Google</div></div>
+      <div><div class="conq-n">3</div><div class="conq-l">Livros jurídicos publicados</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTIGOS -->
+<section class="section" id="artigos" style="background:var(--white);">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div><div class="sec-eye">Conteúdo jurídico</div><h2 class="sec-title">Artigos e <span class="grad">publicações</span></h2></div>
+      <a href="#" class="btn-out" style="padding:.6rem 1.2rem;font-size:.8rem;">Ver todos <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="arts-grid">
+      <div class="art-card"><div class="art-img"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&h=352&fit=crop" alt="LGPD" loading="lazy"></div><div class="art-body"><span class="art-cat">LGPD</span><div class="art-title">LGPD 2026: o que muda para empresas com o novo decreto regulamentador</div><div class="art-desc">Análise das principais mudanças trazidas pelo decreto e como se adequar sem interromper as operações.</div><div class="art-meta"><i class="ri-time-line"></i> 9 min · 18 Mar 2026</div></div></div>
+      <div class="art-card"><div class="art-img"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&h=352&fit=crop" alt="Trabalhista" loading="lazy"></div><div class="art-body"><span class="art-cat">Trabalhista</span><div class="art-title">Teletrabalho: 5 cláusulas essenciais que todo contrato home office precisa ter</div><div class="art-desc">Guia prático para adequar os contratos de trabalho remoto e evitar passivos trabalhistas futuros.</div><div class="art-meta"><i class="ri-time-line"></i> 7 min · 10 Mar 2026</div></div></div>
+      <div class="art-card"><div class="art-img"><img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=600&h=352&fit=crop" alt="Empresarial" loading="lazy"></div><div class="art-body"><span class="art-cat">Empresarial</span><div class="art-title">Holding familiar: quando vale a pena criar e como estruturar corretamente</div><div class="art-desc">Entenda os critérios para avaliar se uma holding faz sentido para o seu patrimônio e como montar.</div><div class="art-meta"><i class="ri-time-line"></i> 8 min · 3 Mar 2026</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÊMIOS -->
+<section class="section" id="premios">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Reconhecimentos</div>
+      <h2 class="sec-title">Conquistas e <span class="grad">prêmios</span></h2>
+    </div>
+    <div class="premios-grid">
+      <div class="premio-card"><div class="p-ic"><i class="ri-award-fill"></i></div><div><div class="p-year">2023</div><div class="p-name">Advogada do Ano – Direito Digital</div><div class="p-org">Prêmio Jurídico Nordeste · OAB/PE</div></div></div>
+      <div class="premio-card"><div class="p-ic"><i class="ri-medal-fill"></i></div><div><div class="p-year">2022</div><div class="p-name">Top 10 Advogados – Tributário PE</div><div class="p-org">Análise Advocacia Regional</div></div></div>
+      <div class="premio-card"><div class="p-ic"><i class="ri-book-fill"></i></div><div><div class="p-year">2021</div><div class="p-name">Livro Destaque – Direito Empresarial</div><div class="p-org">Editora Forense · São Paulo</div></div></div>
+      <div class="premio-card"><div class="p-ic"><i class="ri-star-fill"></i></div><div><div class="p-year">2020</div><div class="p-name">Excelência em Advocacia Preventiva</div><div class="p-org">Conselho Federal OAB</div></div></div>
+      <div class="premio-card"><div class="p-ic"><i class="ri-graduation-cap-fill"></i></div><div><div class="p-year">2019</div><div class="p-name">Melhor Tese – Mestrado UFPE</div><div class="p-org">Universidade Federal de Pernambuco</div></div></div>
+      <div class="premio-card"><div class="p-ic"><i class="ri-trophy-fill"></i></div><div><div class="p-year">2018</div><div class="p-name">Escritório Inovador do Ano</div><div class="p-org">Forum Jurídico de Pernambuco</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section dep-section">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Avaliações</div>
+      <h2 class="sec-title">O que dizem <span class="grad">nossos clientes</span></h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"A Dra. Amanda resolveu nosso processo de LGPD de forma rápida e eficiente. A comunicação foi sempre clara e o resultado superou as expectativas da empresa."</p><div class="dep-author"><div class="dep-av">TC</div><div><div class="dep-name">Tiago Correia</div><div class="dep-role">CTO · StartupTech PE</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Ganhamos a causa trabalhista graças à estratégia impecável do escritório. Profissionalismo de alto nível com atendimento humano e transparente em todo o processo."</p><div class="dep-author"><div class="dep-av">VN</div><div><div class="dep-name">Vera Neves</div><div class="dep-role">Diretora · RH Nordeste</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"A holding que a Dra. Amanda estruturou para nossa família gerou uma economia tributária enorme e organizou nosso patrimônio de forma que todos aprovaram."</p><div class="dep-author"><div class="dep-av">AF</div><div><div class="dep-name">Alberto Ferraz</div><div class="dep-role">Empresário · Família Ferraz</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--bg);">
+  <div class="container">
+    <div class="center"><div class="sec-eye">Dúvidas</div><h2 class="sec-title">Perguntas <span class="grad">frequentes</span></h2></div>
+    <div class="faq-wrap">
+      <div class="faq-list">
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Como funciona a consulta jurídica online?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>A consulta online é realizada por videochamada (Google Meet, Zoom ou WhatsApp). Você recebe um link de agendamento, apresenta sua situação e recebe orientação jurídica detalhada — com a mesma qualidade do atendimento presencial.</p></div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Vocês atendem clientes de outros estados?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim. Com nosso modelo digital-first, atendemos clientes em todo o Brasil. Para processos em outras jurisdições, trabalhamos com correspondentes parceiros especializados em cada estado.</p></div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Qual o prazo para retorno após o contato inicial?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Respondemos todos os contatos em até 2 horas durante o horário comercial. Para urgências, temos WhatsApp dedicado com atendimento prioritário para clientes ativos.</p></div></div>
+        <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Como acompanho o andamento do meu processo?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Disponibilizamos relatórios mensais por e-mail e acesso a um painel exclusivo onde você acompanha todas as movimentações, prazos e documentos do seu processo em tempo real.</p></div></div>
+      </div>
+      <div class="faq-aside">
+        <div class="fa-title">Precisa de orientação jurídica?</div>
+        <p class="fa-sub">Fale agora com nossa equipe. Primeira consulta gratuita — sem compromisso.</p>
+        <a href="https://wa.me/5581999999999" target="_blank" class="fa-btn"><i class="ri-whatsapp-line"></i> Consulta gratuita</a>
+        <div class="fa-info">
+          <div class="fa-info-item"><i class="ri-time-line"></i> Seg a Sex · 8h às 19h</div>
+          <div class="fa-info-item"><i class="ri-video-line"></i> Atendimento presencial e online</div>
+          <div class="fa-info-item"><i class="ri-map-pin-line"></i> Recife – PE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact-section" id="contato">
+  <div class="container">
+    <div class="contact-wrap">
+      <div>
+        <h2 class="cl-title">Vamos resolver<br><span class="grad">seu caso</span> juntos.</h2>
+        <p class="cl-sub">Preencha o formulário e nossa equipe entra em contato em até 2 horas para agendar sua consulta gratuita.</p>
+        <div class="ci-list">
+          <div class="ci-item"><div class="ci-ic"><i class="ri-map-pin-line"></i></div><div><div class="ci-label">Endereço</div><div class="ci-val">R. do Bom Jesus, 197, 5º andar · Recife – PE</div></div></div>
+          <div class="ci-item"><div class="ci-ic"><i class="ri-whatsapp-line"></i></div><div><div class="ci-label">WhatsApp</div><div class="ci-val">(81) 9 9222-3344</div></div></div>
+          <div class="ci-item"><div class="ci-ic"><i class="ri-mail-line"></i></div><div><div class="ci-label">E-mail</div><div class="ci-val">amanda@rochaadvogados.com.br</div></div></div>
+        </div>
+      </div>
+      <div class="contact-form-d">
+        <div class="cfd-title"><i class="ri-calendar-check-line"></i> Agendar consulta gratuita</div>
+        <div class="cf-field"><i class="fi ri-user-3-line"></i><input type="text" class="cf-input-d" placeholder="Seu nome completo"></div>
+        <div class="cf-field"><i class="fi ri-whatsapp-line"></i><input type="tel" class="cf-input-d" placeholder="WhatsApp com DDD"></div>
+        <div class="cf-field"><i class="fi ri-mail-line"></i><input type="email" class="cf-input-d" placeholder="E-mail"></div>
+        <div class="cf-field"><i class="fi ri-scales-line"></i>
+          <select class="cf-input-d" style="padding-left:2.5rem;appearance:none;background:rgba(255,255,255,.05);">
+            <option value="" style="background:#0e0e14;">Área do seu caso</option>
+            <option style="background:#0e0e14;">Direito Empresarial</option>
+            <option style="background:#0e0e14;">Direito Tributário</option>
+            <option style="background:#0e0e14;">Direito Trabalhista</option>
+            <option style="background:#0e0e14;">LGPD / Direito Digital</option>
+            <option style="background:#0e0e14;">Direito Civil / Família</option>
+            <option style="background:#0e0e14;">Outro</option>
+          </select>
+        </div>
+        <div class="cf-field" style="position:relative;"><i class="fi ri-chat-3-line" style="position:absolute;left:.9rem;top:.9rem;"></i><textarea class="cf-input-d cf-ta-d" style="padding-left:2.5rem;" placeholder="Descreva brevemente sua situação jurídica"></textarea></div>
+        <button class="cf-btn-d" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-send-plane-line"></i> Agendar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:900;color:#eeecea;margin-bottom:.4rem;"><span style="background:linear-gradient(135deg,var(--indigo2),#7b8fd4);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Rocha</span> Advogados</div>
+        <p class="footer-about">Advocacia moderna, transparente e orientada a resultados para pessoas e empresas.</p>
+        <div class="soc-row" style="margin-top:1rem;"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a><a href="https://wa.me/5581999999999" target="_blank" class="soc"><i class="ri-whatsapp-fill"></i></a></div>
+      </div>
+      <div class="footer-col"><h4>Áreas</h4><ul><li><a href="#">Empresarial</a></li><li><a href="#">Tributário</a></li><li><a href="#">Trabalhista</a></li><li><a href="#">LGPD / Digital</a></li><li><a href="#">Civil & Família</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="#">(81) 9 9222-3344</a></li><li><a href="#">amanda@rochaadvogados.com.br</a></li><li><a href="#">R. do Bom Jesus, 197</a></li><li><a href="#">Seg–Sex · 8h–19h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Rocha Advogados. OAB/PE 78.901. Todos os direitos reservados.</p><div class="soc-row"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a></div></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+  if(ham&&mob){ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');document.body.style.overflow='';});});}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.toggleFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+})();
+</script>
+</body>
+</html>

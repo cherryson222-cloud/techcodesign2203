@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Alma Wellness | Yoga & Pilates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;800;900&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f9f7f2;--white:#ffffff;--dark:#1a1a1e;
+  --sage:#4a7c59;--sage2:#5e9870;--sage3:rgba(74,124,89,.1);
+  --sand:#c4a96a;--g1:#6a6878;--g2:#9896a8;--line:#e8e6f0;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+.grad{background:linear-gradient(135deg,var(--sage),var(--sage2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(249,247,242,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:.9rem 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.nav-logo{font-family:'Urbanist',sans-serif;font-size:1.05rem;font-weight:900;letter-spacing:.5px;color:var(--dark);}
+.nav-logo span{background:linear-gradient(135deg,var(--sage),var(--sage2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:.84rem;font-weight:500;color:var(--g1);transition:color .3s;}
+.nav-links a:hover{color:var(--sage);}
+.nav-cta{background:linear-gradient(135deg,var(--sage),var(--sage2));color:#fff;padding:.52rem 1.3rem;border-radius:50px;font-size:.82rem;font-weight:700;transition:var(--tr);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(74,124,89,.25);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:1px;}
+.mob{display:none;position:fixed;inset:0;background:rgba(249,247,242,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateY(-100%);transition:transform .5s;}
+.mob.open{transform:translateY(0);}
+.mob a{font-family:'Urbanist',sans-serif;font-size:1.5rem;font-weight:800;color:var(--dark);}
+.mob a:hover{color:var(--sage);}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:var(--white);}
+.hero-left{position:relative;overflow:hidden;}
+.hero-left img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.hero-left::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 70%,var(--white) 100%);}
+.hero-right{display:flex;flex-direction:column;justify-content:center;padding:8rem clamp(1rem,4vw,2rem) 4rem clamp(2rem,5vw,4rem);}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:var(--sage3);border:1px solid rgba(74,124,89,.2);border-radius:50px;padding:.35rem 1rem;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:1.5rem;}
+.hero-title{font-family:'Urbanist',sans-serif;font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:900;letter-spacing:-2px;line-height:1.06;margin-bottom:1.2rem;}
+.hero-title em{font-style:normal;background:linear-gradient(135deg,var(--sage),var(--sage2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:.98rem;color:var(--g1);line-height:1.9;max-width:420px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-sage{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--sage),var(--sage2));color:#fff;padding:.9rem 1.8rem;border-radius:50px;font-size:.88rem;font-weight:700;transition:var(--tr);}
+.btn-sage:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(74,124,89,.25);}
+.btn-ghost-s{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--dark);border:1.5px solid var(--line);padding:.88rem 1.7rem;border-radius:50px;font-size:.88rem;font-weight:600;transition:var(--tr);}
+.btn-ghost-s:hover{border-color:var(--sage);color:var(--sage);}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap;}
+.hs-n{font-family:'Urbanist',sans-serif;font-size:1.8rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--sage),var(--sage2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hs-l{font-size:.7rem;color:var(--g2);text-transform:uppercase;letter-spacing:1px;margin-top:.15rem;}
+
+.section{padding:clamp(4rem,7vw,6rem) 0;}
+.sec-eye{font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--sage);margin-bottom:.7rem;}
+.sec-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;color:var(--dark);}
+.sec-sub{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-top:.7rem;}
+.center{text-align:center;}
+.center .sec-sub{margin-left:auto;margin-right:auto;}
+
+/* MODALIDADES */
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.mod-card{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:var(--tr);}
+.mod-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(74,124,89,.1);border-color:rgba(74,124,89,.25);}
+.mod-img{height:180px;overflow:hidden;}
+.mod-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.mod-card:hover .mod-img img{transform:scale(1.06);}
+.mod-body{padding:1.4rem;}
+.mod-name{font-family:'Urbanist',sans-serif;font-size:.98rem;font-weight:800;color:var(--dark);margin-bottom:.4rem;}
+.mod-desc{font-size:.82rem;color:var(--g1);line-height:1.7;margin-bottom:.8rem;}
+.mod-tag{font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.2rem .6rem;border-radius:50px;background:var(--sage3);border:1px solid rgba(74,124,89,.18);color:var(--sage);display:inline-block;}
+
+/* INSTRUTORES */
+.inst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.inst-card{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:center;transition:var(--tr);}
+.inst-card:hover{transform:translateY(-4px);border-color:rgba(74,124,89,.2);}
+.inst-img{height:220px;overflow:hidden;}
+.inst-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:filter .4s,transform .5s;}
+.inst-card:hover .inst-img img{filter:saturate(1);transform:scale(1.04);}
+.inst-body{padding:1.4rem;}
+.inst-name{font-family:'Urbanist',sans-serif;font-size:.98rem;font-weight:800;color:var(--dark);}
+.inst-role{font-size:.75rem;color:var(--sage);margin-top:.15rem;font-weight:600;}
+.inst-cert{font-size:.7rem;color:var(--g2);margin-top:.1rem;}
+.inst-bio{font-size:.78rem;color:var(--g1);line-height:1.6;margin-top:.7rem;}
+
+/* GRADE */
+.grade-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;margin-top:3rem;}
+.grade-col{}
+.grade-day{font-family:'Urbanist',sans-serif;font-size:.72rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--sage);padding:.5rem 0;text-align:center;border-bottom:2px solid rgba(74,124,89,.2);margin-bottom:.6rem;}
+.grade-aula{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:.7rem;margin-bottom:.5rem;text-align:center;transition:var(--tr);}
+.grade-aula:hover{border-color:rgba(74,124,89,.25);background:var(--sage3);}
+.ga-hora{font-size:.65rem;font-weight:700;color:var(--sage);letter-spacing:.5px;}
+.ga-nome{font-size:.72rem;font-weight:700;color:var(--dark);margin-top:.15rem;}
+.ga-inst{font-size:.62rem;color:var(--g2);margin-top:.1rem;}
+
+/* ASSINATURA */
+.ass-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.ass-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:2rem;text-align:center;transition:var(--tr);position:relative;}
+.ass-card.feat{border-color:var(--sage);box-shadow:0 12px 40px rgba(74,124,89,.1);}
+.ass-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--sage),var(--sage2));color:#fff;font-size:.62rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:.28rem .85rem;border-radius:50px;white-space:nowrap;}
+.ass-name{font-family:'Urbanist',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:.5rem;}
+.ass-price{font-family:'Urbanist',sans-serif;font-size:2.2rem;font-weight:900;color:var(--dark);line-height:1;}
+.ass-price sup{font-size:1rem;vertical-align:super;}
+.ass-price sub{font-size:.82rem;font-weight:500;color:var(--g2);}
+.ass-desc{font-size:.78rem;color:var(--g2);margin:.4rem 0 1.5rem;}
+.ass-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;text-align:left;margin-bottom:1.8rem;}
+.ass-list li{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--g1);}
+.ass-list li i{color:var(--sage);flex-shrink:0;}
+.ass-btn{width:100%;padding:.85rem;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.84rem;font-weight:800;cursor:pointer;border:none;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.ass-btn.primary{background:linear-gradient(135deg,var(--sage),var(--sage2));color:#fff;}
+.ass-btn.primary:hover{box-shadow:0 8px 20px rgba(74,124,89,.25);}
+.ass-btn.out{background:transparent;color:var(--dark);border:1.5px solid var(--line);}
+.ass-btn.out:hover{border-color:var(--sage);color:var(--sage);}
+
+/* CONTATO */
+.contact-section{background:var(--white);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:3rem;}
+.contact-form{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2rem;}
+.cf-title{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:800;color:var(--dark);margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem;}
+.cf-title i{color:var(--sage);}
+.cf-field{margin-bottom:.8rem;position:relative;}
+.cf-field i.fi{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--g2);font-size:.88rem;pointer-events:none;}
+.cf-input{width:100%;padding:.8rem .9rem .8rem 2.5rem;background:var(--white);border:1.5px solid var(--line);color:var(--dark);font-family:'Figtree',sans-serif;font-size:.85rem;border-radius:12px;transition:border-color .3s;}
+.cf-input:focus{outline:none;border-color:var(--sage);}
+.cf-input::placeholder{color:var(--g2);}
+.cf-btn{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--sage),var(--sage2));color:#fff;border:none;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.cf-btn:hover{box-shadow:0 10px 28px rgba(74,124,89,.25);}
+.contact-info{display:flex;flex-direction:column;gap:1.2rem;}
+.ci-item{display:flex;gap:1rem;align-items:flex-start;}
+.ci-ic{width:42px;height:42px;border-radius:12px;background:var(--sage3);border:1px solid rgba(74,124,89,.18);display:flex;align-items:center;justify-content:center;font-size:.95rem;color:var(--sage);flex-shrink:0;}
+.ci-label{font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:.18rem;}
+.ci-val{font-size:.85rem;color:var(--dark);}
+
+/* DEP */
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.dep-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:1.8rem;transition:border-color .3s;}
+.dep-card:hover{border-color:rgba(74,124,89,.25);}
+.dep-stars{display:flex;gap:.2rem;margin-bottom:1rem;}
+.dep-stars i{font-size:.85rem;color:var(--sand);}
+.dep-text{font-size:.85rem;color:var(--g1);line-height:1.75;font-style:italic;margin-bottom:1.2rem;}
+.dep-author{display:flex;align-items:center;gap:.8rem;}
+.dep-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--sage2));display:flex;align-items:center;justify-content:center;font-family:'Urbanist',sans-serif;font-size:.85rem;font-weight:900;color:#fff;flex-shrink:0;}
+.dep-name{font-size:.85rem;font-weight:700;color:var(--dark);}
+.dep-role{font-size:.72rem;color:var(--g2);}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;margin-top:3rem;max-width:760px;margin-left:auto;margin-right:auto;}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .3s;}
+.faq-item.open{border-color:rgba(74,124,89,.3);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;user-select:none;}
+.faq-q-txt{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:700;color:var(--dark);}
+.faq-tog{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(74,124,89,.25);display:flex;align-items:center;justify-content:center;color:var(--sage);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.3rem;}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.3rem 1.1rem;}
+.faq-a p{font-size:.83rem;color:var(--g1);line-height:1.8;}
+
+footer{background:var(--dark);padding:3.5rem 0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.fb-name{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:900;color:#f0eee8;margin-bottom:.5rem;}
+.fb-about{font-size:.78rem;color:#4a4860;line-height:1.7;max-width:220px;}
+.footer-col h4{font-family:'Urbanist',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(240,238,232,.25);margin-bottom:.9rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.footer-col ul li a{font-size:.8rem;color:#4a4860;transition:color .3s;}
+.footer-col ul li a:hover{color:#f0eee8;}
+.footer-bottom{padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:.74rem;color:#4a4860;}
+.soc-row{display:flex;gap:.5rem;}
+.soc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#4a4860;font-size:.9rem;transition:var(--tr);}
+.soc:hover{background:var(--sage);color:#fff;border-color:var(--sage);}
+
+@media(max-width:1024px){.hero{grid-template-columns:1fr;}.hero-left{display:none;}.hero-right{padding:7rem clamp(1rem,4vw,2rem) 4rem;}.mod-grid{grid-template-columns:1fr 1fr;}.inst-grid{grid-template-columns:1fr 1fr;}.grade-grid{grid-template-columns:repeat(3,1fr);}.ass-grid{grid-template-columns:1fr;}.contact-wrap{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.ham{display:flex;}.mob{display:flex;}.mod-grid{grid-template-columns:1fr;}.inst-grid{grid-template-columns:1fr;}.dep-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}.grade-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.hero-btns{flex-direction:column;}.hero-btns a{justify-content:center;}.hero-stats{gap:1.2rem;}.grade-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo"><span>Alma</span> Wellness</div>
+      <ul class="nav-links">
+        <li><a href="#modalidades">Modalidades</a></li>
+        <li><a href="#grade">Grade de aulas</a></li>
+        <li><a href="#instrutores">Instrutores</a></li>
+        <li><a href="#assinatura">Planos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="https://wa.me/5581999999999" class="nav-cta" target="_blank">Primeira aula grátis</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mob" id="mob">
+  <a href="#modalidades" class="ml">Modalidades</a>
+  <a href="#grade" class="ml">Grade de aulas</a>
+  <a href="#assinatura" class="ml">Planos</a>
+  <a href="#contato" class="ml">Contato</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-left"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&h=900&fit=crop" alt="Yoga"></div>
+  <div class="hero-right">
+    <div class="hero-tag"><i class="ri-heart-line"></i> Yoga · Pilates · Bem-estar</div>
+    <h1 class="hero-title">Encontre equilíbrio.<br>Cultive sua <em>alma.</em></h1>
+    <p class="hero-sub">Um espaço acolhedor para transformar corpo e mente através do yoga, pilates e práticas integrativas. Sua jornada de bem-estar começa aqui.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-sage"><i class="ri-leaf-line"></i> Primeira aula grátis</a>
+      <a href="#modalidades" class="btn-ghost-s">Nossas práticas <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-n">380+</div><div class="hs-l">Alunos ativos</div></div>
+      <div><div class="hs-n">8a</div><div class="hs-l">De jornada</div></div>
+      <div><div class="hs-n">4.9★</div><div class="hs-l">Avaliação</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="modalidades" style="background:var(--white);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Práticas</div>
+      <h2 class="sec-title">Nossas <span class="grad">modalidades</span></h2>
+      <p class="sec-sub">Cada prática é cuidadosamente conduzida por instrutores certificados para proporcionar bem-estar integral.</p>
+    </div>
+    <div class="mod-grid">
+      <div class="mod-card"><div class="mod-img"><img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=600&h=360&fit=crop" alt="Yoga" loading="lazy"></div><div class="mod-body"><div class="mod-name">Yoga</div><div class="mod-desc">Práticas de Hatha, Vinyasa e Yin Yoga para todos os níveis. Fortalecimento, flexibilidade e equilíbrio mental.</div><span class="mod-tag">Todos os níveis</span></div></div>
+      <div class="mod-card"><div class="mod-img"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=360&fit=crop" alt="Pilates" loading="lazy"></div><div class="mod-body"><div class="mod-name">Pilates</div><div class="mod-desc">Solo e aparelhos para reabilitação, postura e força profunda. Turmas reduzidas para atenção individualizada.</div><span class="mod-tag">Turmas pequenas</span></div></div>
+      <div class="mod-card"><div class="mod-img"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&h=360&fit=crop" alt="Meditação" loading="lazy"></div><div class="mod-body"><div class="mod-name">Meditação</div><div class="mod-desc">Técnicas de mindfulness, respiração e meditação guiada para reduzir estresse e cultivar presença.</div><span class="mod-tag">Mente e alma</span></div></div>
+      <div class="mod-card"><div class="mod-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&h=360&fit=crop" alt="Nutrição" loading="lazy"></div><div class="mod-body"><div class="mod-name">Alimentação Consciente</div><div class="mod-desc">Workshops e consultorias de nutrição funcional integrada às práticas de bem-estar do estúdio.</div><span class="mod-tag">Nutrição holística</span></div></div>
+      <div class="mod-card"><div class="mod-img"><img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=600&h=360&fit=crop" alt="Dança" loading="lazy"></div><div class="mod-body"><div class="mod-name">Dança Circular</div><div class="mod-desc">Prática coletiva de dança meditatória para reconexão com o corpo e expressão criativa livre.</div><span class="mod-tag">Expressão corporal</span></div></div>
+      <div class="mod-card"><div class="mod-img"><img src="https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=600&h=360&fit=crop" alt="Retiro" loading="lazy"></div><div class="mod-body"><div class="mod-name">Retiros & Imersões</div><div class="mod-desc">Fins de semana de imersão em yoga, meditação e desconexão digital em espaços naturais.</div><span class="mod-tag">Fins de semana</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="grade">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Grade semanal</div>
+      <h2 class="sec-title">Aulas <span class="grad">toda semana</span></h2>
+    </div>
+    <div class="grade-grid">
+      <div class="grade-col"><div class="grade-day">Seg</div><div class="grade-aula"><div class="ga-hora">07h00</div><div class="ga-nome">Yoga Hatha</div><div class="ga-inst">Mariana</div></div><div class="grade-aula"><div class="ga-hora">09h00</div><div class="ga-nome">Pilates Solo</div><div class="ga-inst">Fernanda</div></div><div class="grade-aula"><div class="ga-hora">19h00</div><div class="ga-nome">Vinyasa</div><div class="ga-inst">Mariana</div></div></div>
+      <div class="grade-col"><div class="grade-day">Ter</div><div class="grade-aula"><div class="ga-hora">07h00</div><div class="ga-nome">Pilates Aparel.</div><div class="ga-inst">Fernanda</div></div><div class="grade-aula"><div class="ga-hora">10h00</div><div class="ga-nome">Meditação</div><div class="ga-inst">Carlos</div></div><div class="grade-aula"><div class="ga-hora">20h00</div><div class="ga-nome">Yin Yoga</div><div class="ga-inst">Mariana</div></div></div>
+      <div class="grade-col"><div class="grade-day">Qua</div><div class="grade-aula"><div class="ga-hora">07h00</div><div class="ga-nome">Yoga Hatha</div><div class="ga-inst">Mariana</div></div><div class="grade-aula"><div class="ga-hora">09h00</div><div class="ga-nome">Pilates Solo</div><div class="ga-inst">Fernanda</div></div><div class="grade-aula"><div class="ga-hora">19h00</div><div class="ga-nome">Dança Circular</div><div class="ga-inst">Carlos</div></div></div>
+      <div class="grade-col"><div class="grade-day">Qui</div><div class="grade-aula"><div class="ga-hora">07h00</div><div class="ga-nome">Vinyasa</div><div class="ga-inst">Mariana</div></div><div class="grade-aula"><div class="ga-hora">10h00</div><div class="ga-nome">Pilates Aparel.</div><div class="ga-inst">Fernanda</div></div><div class="grade-aula"><div class="ga-hora">20h00</div><div class="ga-nome">Meditação</div><div class="ga-inst">Carlos</div></div></div>
+      <div class="grade-col"><div class="grade-day">Sex</div><div class="grade-aula"><div class="ga-hora">07h00</div><div class="ga-nome">Yoga Hatha</div><div class="ga-inst">Mariana</div></div><div class="grade-aula"><div class="ga-hora">09h00</div><div class="ga-nome">Pilates Solo</div><div class="ga-inst">Fernanda</div></div><div class="grade-aula"><div class="ga-hora">19h00</div><div class="ga-nome">Yin Yoga</div><div class="ga-inst">Mariana</div></div></div>
+      <div class="grade-col"><div class="grade-day">Sáb</div><div class="grade-aula"><div class="ga-hora">08h00</div><div class="ga-nome">Yoga Flow</div><div class="ga-inst">Mariana</div></div><div class="grade-aula"><div class="ga-hora">09h30</div><div class="ga-nome">Pilates Mix</div><div class="ga-inst">Fernanda</div></div><div class="grade-aula"><div class="ga-hora">11h00</div><div class="ga-nome">Meditação</div><div class="ga-inst">Carlos</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="instrutores" style="background:var(--white);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Nossa equipe</div>
+      <h2 class="sec-title">Instrutores <span class="grad">certificados</span></h2>
+    </div>
+    <div class="inst-grid">
+      <div class="inst-card"><div class="inst-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=440&fit=crop&crop=face" alt="Mariana" loading="lazy"></div><div class="inst-body"><div class="inst-name">Mariana Silva</div><div class="inst-role">Instrutora de Yoga</div><div class="inst-cert">RYT-500 · Yoga Alliance</div><div class="inst-bio">12 anos de prática, formada na Índia. Especialista em Hatha, Vinyasa e Yin Yoga.</div></div></div>
+      <div class="inst-card"><div class="inst-img"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=440&fit=crop&crop=face" alt="Fernanda" loading="lazy"></div><div class="inst-body"><div class="inst-name">Fernanda Rocha</div><div class="inst-role">Instrutora de Pilates</div><div class="inst-cert">CREF 67890 · Polestar Pilates</div><div class="inst-bio">Fisioterapeuta e instrutora de pilates, especialista em reabilitação e postura corporal.</div></div></div>
+      <div class="inst-card"><div class="inst-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=440&fit=crop&crop=face" alt="Carlos" loading="lazy"></div><div class="inst-body"><div class="inst-name">Carlos Mendes</div><div class="inst-role">Facilitador de Meditação</div><div class="inst-cert">Certificado MBSR · Massachusetts</div><div class="inst-bio">8 anos facilitando práticas de mindfulness e meditação para redução de estresse.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="assinatura">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Assinatura mensal</div>
+      <h2 class="sec-title">Planos de <span class="grad">bem-estar</span></h2>
+    </div>
+    <div class="ass-grid">
+      <div class="ass-card"><div class="ass-name">Essencial</div><div class="ass-price"><sup>R$</sup>149<sub>/mês</sub></div><div class="ass-desc">2 aulas por semana</div><ul class="ass-list"><li><i class="ri-check-line"></i> 8 aulas mensais</li><li><i class="ri-check-line"></i> Escolha de modalidade</li><li><i class="ri-check-line"></i> App de acompanhamento</li><li><i class="ri-check-line"></i> Acesso à biblioteca de vídeos</li></ul><button class="ass-btn out" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Assinar</button></div>
+      <div class="ass-card feat"><div class="ass-badge">Mais completo</div><div class="ass-name">Pleno</div><div class="ass-price"><sup>R$</sup>229<sub>/mês</sub></div><div class="ass-desc">Aulas ilimitadas</div><ul class="ass-list"><li><i class="ri-check-line"></i> Todas as modalidades</li><li><i class="ri-check-line"></i> Aulas ilimitadas</li><li><i class="ri-check-line"></i> Consulta nutricional mensal</li><li><i class="ri-check-line"></i> Desconto em retiros</li></ul><button class="ass-btn primary" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-leaf-line"></i> Quero este plano</button></div>
+      <div class="ass-card"><div class="ass-name">Presença</div><div class="ass-price"><sup>R$</sup>349<sub>/mês</sub></div><div class="ass-desc">Completo + exclusividades</div><ul class="ass-list"><li><i class="ri-check-line"></i> Tudo do Pleno</li><li><i class="ri-check-line"></i> 1 sessão privada/mês</li><li><i class="ri-check-line"></i> Retiro semestral incluso</li><li><i class="ri-check-line"></i> Acesso prioritário</li></ul><button class="ass-btn out" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Assinar</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="center"><div class="sec-eye">Depoimentos</div><h2 class="sec-title">Experiências <span class="grad">transformadoras</span></h2></div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"O Alma Wellness mudou completamente minha relação com meu corpo. A Mariana é uma instrutora incrível que realmente entende cada aluno."</p><div class="dep-author"><div class="dep-av">LP</div><div><div class="dep-name">Letícia Prado</div><div class="dep-role">Aluna há 2 anos</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Fiz cirurgia na coluna e a Fernanda me ajudou a me recuperar com o pilates. Profissional excepcional, ambiente acolhedor e resultados surpreendentes."</p><div class="dep-author"><div class="dep-av">SB</div><div><div class="dep-name">Sandra Batista</div><div class="dep-role">Aluna há 1 ano</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"As sessões de meditação com o Carlos me ajudaram a controlar minha ansiedade de forma que nenhum outro tratamento conseguiu. Gratidão enorme."</p><div class="dep-author"><div class="dep-av">TC</div><div><div class="dep-name">Thais Carvalho</div><div class="dep-role">Aluna há 8 meses</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contato">
+  <div class="container">
+    <div class="sec-eye">Comece sua jornada</div>
+    <h2 class="sec-title" style="margin-bottom:2rem;">Agende sua <span class="grad">primeira aula gratuita</span></h2>
+    <div class="contact-wrap">
+      <div class="contact-form">
+        <div class="cf-title"><i class="ri-calendar-check-line"></i> Agendar primeira aula</div>
+        <div class="cf-field"><i class="fi ri-user-3-line"></i><input type="text" class="cf-input" placeholder="Seu nome completo"></div>
+        <div class="cf-field"><i class="fi ri-whatsapp-line"></i><input type="tel" class="cf-input" placeholder="WhatsApp com DDD"></div>
+        <div class="cf-field"><i class="fi ri-mail-line"></i><input type="email" class="cf-input" placeholder="E-mail (opcional)"></div>
+        <div class="cf-field"><i class="fi ri-leaf-line"></i>
+          <select class="cf-input" style="padding-left:2.5rem;appearance:none;">
+            <option value="">Modalidade de interesse</option>
+            <option>Yoga</option><option>Pilates Solo</option>
+            <option>Pilates Aparelhos</option><option>Meditação</option>
+            <option>Dança Circular</option><option>Não sei ainda</option>
+          </select>
+        </div>
+        <button class="cf-btn" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Agendar pelo WhatsApp</button>
+      </div>
+      <div class="contact-info">
+        <p style="font-size:.92rem;color:var(--g1);line-height:1.8;margin-bottom:.8rem;">Venha conhecer nosso espaço. A primeira aula é gratuita e sem compromisso.</p>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-map-pin-line"></i></div><div><div class="ci-label">Endereço</div><div class="ci-val">R. dos Navegantes, 770 · Boa Viagem · Recife – PE</div></div></div>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-whatsapp-line"></i></div><div><div class="ci-label">WhatsApp</div><div class="ci-val">(81) 9 9777-8899</div></div></div>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-mail-line"></i></div><div><div class="ci-label">E-mail</div><div class="ci-val">contato@almawellness.com.br</div></div></div>
+        <div class="ci-item"><div class="ci-ic"><i class="ri-time-line"></i></div><div><div class="ci-label">Horário</div><div class="ci-val">Seg a Sex · 7h às 21h<br>Sáb · 8h às 13h</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="faq-list" style="margin-top:0;">
+      <div style="text-align:center;margin-bottom:2rem;"><div class="sec-eye" style="justify-content:center;">Dúvidas</div><h2 class="sec-title">FAQ</h2></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Preciso ter experiência para começar?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Não. Todas as nossas turmas têm espaço para iniciantes. Os instrutores adaptam as práticas ao nível de cada aluno, garantindo segurança e aproveitamento desde a primeira aula.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">As turmas de pilates são pequenas mesmo?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim. Limitamos a 6 alunos por turma no pilates para garantir atenção individual. Isso é fundamental para a segurança e qualidade da prática.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Posso fazer mais de uma modalidade no mesmo plano?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>No plano Pleno e Presença sim — você pode combinar yoga, pilates e meditação livremente. No Essencial, você escolhe uma modalidade principal mas pode experimentar outras com desconto.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="fb-name" style="background:linear-gradient(135deg,var(--sage),var(--sage2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Alma Wellness</div><p class="fb-about">Yoga, pilates e bem-estar para quem busca equilíbrio entre corpo e mente.</p><div class="soc-row" style="margin-top:1rem;"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-youtube-fill"></i></a><a href="https://wa.me/5581999999999" target="_blank" class="soc"><i class="ri-whatsapp-fill"></i></a></div></div>
+      <div class="footer-col"><h4>Modalidades</h4><ul><li><a href="#">Yoga</a></li><li><a href="#">Pilates</a></li><li><a href="#">Meditação</a></li><li><a href="#">Dança Circular</a></li><li><a href="#">Retiros</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="#">(81) 9 9777-8899</a></li><li><a href="#">contato@almawellness.com.br</a></li><li><a href="#">R. dos Navegantes, 770</a></li><li><a href="#">Seg–Sex · 7h–21h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Alma Wellness. Todos os direitos reservados.</p><div class="soc-row"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-youtube-fill"></i></a></div></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+  if(ham&&mob){ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');document.body.style.overflow='';});});}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.toggleFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+})();
+</script>
+</body>
+</html>

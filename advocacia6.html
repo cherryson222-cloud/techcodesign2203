@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>360 Advocacia | Escritório Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080d;--s1:#0f0f16;--s2:#16161f;--card:#1c1c28;
+  --violet:#5b21b6;--violet2:#7c3aed;--violet3:rgba(91,33,182,.15);
+  --white:#edecf0;--g1:#9896aa;--g2:#4a4860;--line:rgba(237,236,240,.06);
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--violet2);border-radius:2px;}
+.grad{background:linear-gradient(135deg,var(--violet2),#a855f7);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,13,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--line);padding:.9rem 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.nav-logo{display:flex;align-items:center;gap:.6rem;}
+.nl-360{font-family:'Urbanist',sans-serif;font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,var(--violet2),#a855f7);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nl-sub{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g2);line-height:1;margin-top:.1rem;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:.82rem;font-weight:500;color:rgba(237,236,240,.5);transition:color .3s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;padding:.52rem 1.3rem;border-radius:50px;font-size:.8rem;font-weight:700;transition:var(--tr);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(91,33,182,.3);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:1.5px;background:var(--white);transition:var(--tr);}
+.mob{display:none;position:fixed;inset:0;background:rgba(8,8,13,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transform:translateY(-100%);transition:transform .5s;}
+.mob.open{transform:translateY(0);}
+.mob a{font-family:'Urbanist',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);}
+.mob a:hover{color:var(--violet2);}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding:8rem 0 5rem;position:relative;overflow:hidden;}
+.hero-orb-1{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(91,33,182,.18),transparent 70%);top:-100px;right:-100px;border-radius:50%;pointer-events:none;}
+.hero-orb-2{position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(168,85,247,.08),transparent 70%);bottom:-50px;left:20%;border-radius:50%;pointer-events:none;}
+.hero-inner{position:relative;z-index:1;max-width:820px;}
+.hero-tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem;}
+.h-tag{display:inline-flex;align-items:center;gap:.4rem;background:var(--violet3);border:1px solid rgba(124,58,237,.25);border-radius:50px;padding:.3rem .85rem;font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#a78bfa;}
+.hero-title{font-family:'Urbanist',sans-serif;font-size:clamp(3rem,6.5vw,5.5rem);font-weight:900;letter-spacing:-3px;line-height:1.01;margin-bottom:1.5rem;}
+.hero-sub{font-size:1rem;color:var(--g1);line-height:1.9;max-width:580px;margin-bottom:2.5rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem;}
+.btn-violet{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;padding:.9rem 2rem;border-radius:50px;font-size:.88rem;font-weight:700;transition:var(--tr);}
+.btn-violet:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(91,33,182,.3);}
+.btn-ghost-v{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--white);border:1px solid rgba(237,236,240,.15);padding:.88rem 1.8rem;border-radius:50px;font-size:.88rem;font-weight:600;transition:var(--tr);}
+.btn-ghost-v:hover{border-color:var(--violet2);color:#a78bfa;}
+.hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.hc-card{background:var(--s2);border:1px solid var(--line);padding:1.3rem;border-radius:16px;transition:var(--tr);}
+.hc-card:hover{border-color:rgba(124,58,237,.25);background:var(--card);}
+.hcc-n{font-family:'Urbanist',sans-serif;font-size:1.8rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--violet2),#a855f7);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hcc-l{font-size:.72rem;color:var(--g2);margin-top:.3rem;text-transform:uppercase;letter-spacing:1px;}
+
+/* SECTION */
+.section{padding:clamp(4rem,7vw,6rem) 0;}
+.sec-eye{font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#a78bfa;display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;}
+.sec-eye::before{content:'';width:20px;height:1px;background:var(--violet2);}
+.sec-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08;}
+.sec-sub{font-size:.95rem;color:var(--g1);line-height:1.85;max-width:560px;margin-top:.8rem;}
+.center{text-align:center;}
+.center .sec-eye{justify-content:center;}
+.center .sec-sub{margin-left:auto;margin-right:auto;}
+
+/* ÁREAS em tab */
+.tab-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin:2.5rem 0 2rem;border-bottom:1px solid var(--line);padding-bottom:1rem;}
+.tab-btn{padding:.5rem 1.1rem;border-radius:50px;font-size:.8rem;font-weight:600;cursor:pointer;border:1.5px solid var(--line);color:var(--g1);background:transparent;transition:var(--tr);}
+.tab-btn.active{background:var(--violet3);border-color:rgba(124,58,237,.3);color:#a78bfa;}
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.area-card{background:var(--s2);border:1px solid var(--line);border-radius:18px;padding:1.8rem;transition:var(--tr);position:relative;overflow:hidden;}
+.area-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--violet2));transform:scaleX(0);transition:transform .4s;}
+.area-card:hover{border-color:rgba(124,58,237,.2);background:var(--card);}
+.area-card:hover::before{transform:scaleX(1);}
+.ac-ic{width:46px;height:46px;border-radius:12px;background:var(--violet3);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#a78bfa;margin-bottom:1rem;}
+.ac-name{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:800;margin-bottom:.4rem;}
+.ac-desc{font-size:.8rem;color:var(--g1);line-height:1.7;}
+
+/* AGENDA */
+.agenda-section{background:var(--s1);}
+.agenda-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.agenda-img{height:480px;border-radius:20px;overflow:hidden;}
+.agenda-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.7);}
+.agenda-form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2.2rem;position:relative;}
+.agenda-form::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--violet2));border-radius:20px 20px 0 0;}
+.af-title{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:800;margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem;}
+.af-title i{color:#a78bfa;}
+.cf-field{margin-bottom:.8rem;position:relative;}
+.cf-field i.fi{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--g2);font-size:.88rem;pointer-events:none;}
+.cf-input{width:100%;padding:.8rem .9rem .8rem 2.5rem;background:rgba(237,236,240,.04);border:1.5px solid var(--line);color:var(--white);font-family:'Figtree',sans-serif;font-size:.85rem;border-radius:12px;transition:border-color .3s;}
+.cf-input:focus{outline:none;border-color:var(--violet2);}
+.cf-input::placeholder{color:var(--g2);}
+.cf-ta{resize:none;height:80px;padding-top:.8rem;}
+.cf-btn{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;border:none;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.cf-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(91,33,182,.3);}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.blog-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:var(--tr);}
+.blog-card:hover{border-color:rgba(124,58,237,.2);transform:translateY(-4px);}
+.blog-img{height:176px;overflow:hidden;}
+.blog-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:brightness(.8);}
+.blog-card:hover .blog-img img{transform:scale(1.06);filter:brightness(.9);}
+.blog-body{padding:1.3rem;}
+.blog-cat{font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#a78bfa;background:var(--violet3);padding:.2rem .6rem;border-radius:50px;display:inline-block;margin-bottom:.7rem;}
+.blog-title{font-family:'Urbanist',sans-serif;font-size:.93rem;font-weight:800;line-height:1.35;margin-bottom:.4rem;}
+.blog-desc{font-size:.77rem;color:var(--g1);line-height:1.6;}
+.blog-meta{font-size:.7rem;color:var(--g2);margin-top:.8rem;}
+
+/* PROCESSO */
+.processo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;}
+.proc-item{background:var(--s2);border:1px solid var(--line);border-radius:18px;padding:1.6rem;transition:var(--tr);}
+.proc-item:hover{border-color:rgba(124,58,237,.2);}
+.proc-num{font-family:'Urbanist',sans-serif;font-size:2.5rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--violet2),#a855f7);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.9rem;}
+.proc-name{font-family:'Urbanist',sans-serif;font-size:.92rem;font-weight:800;margin-bottom:.4rem;}
+.proc-desc{font-size:.78rem;color:var(--g1);line-height:1.6;}
+
+/* DEPOIMENTOS */
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:3rem;}
+.dep-card{background:var(--s1);padding:2rem;transition:background .3s;}
+.dep-card:hover{background:var(--s2);}
+.dep-stars{display:flex;gap:.2rem;margin-bottom:1rem;}
+.dep-stars i{font-size:.75rem;color:#f59e0b;}
+.dep-text{font-size:.84rem;color:var(--g1);line-height:1.8;font-style:italic;margin-bottom:1.2rem;}
+.dep-sep{width:20px;height:1px;background:var(--violet2);margin-bottom:.8rem;}
+.dep-name{font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:800;}
+.dep-role{font-size:.72rem;color:var(--g2);}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);margin-top:3rem;max-width:780px;margin-left:auto;margin-right:auto;}
+.faq-item{border-bottom:1px solid var(--line);cursor:pointer;}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.5rem;user-select:none;transition:background .3s;}
+.faq-item:hover .faq-q,.faq-item.open .faq-q{background:var(--s1);}
+.faq-q-txt{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:700;}
+.faq-tog{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#a78bfa;flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.5rem;}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.5rem 1.2rem;}
+.faq-a p{font-size:.83rem;color:var(--g1);line-height:1.85;}
+
+/* CONTATO FINAL */
+.contact-section{background:var(--s1);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;padding:clamp(3rem,6vw,5rem) 0;}
+.cw-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-bottom:.8rem;}
+.cw-sub{font-size:.93rem;color:var(--g1);line-height:1.8;margin-bottom:2rem;}
+.ci-list{display:flex;flex-direction:column;gap:1.1rem;}
+.ci-item{display:flex;gap:.9rem;align-items:flex-start;}
+.ci-ic{width:40px;height:40px;border-radius:10px;background:var(--violet3);border:1px solid rgba(124,58,237,.2);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#a78bfa;flex-shrink:0;}
+.ci-label{font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:.18rem;}
+.ci-val{font-size:.84rem;color:var(--white);}
+.contact-form-d{background:rgba(237,236,240,.03);border:1px solid var(--line);border-radius:20px;padding:2rem;position:relative;}
+.contact-form-d::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--violet2));border-radius:20px 20px 0 0;}
+.cfd-title{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:800;margin-bottom:1.3rem;display:flex;align-items:center;gap:.5rem;}
+.cfd-title i{color:#a78bfa;}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--line);padding:3.5rem 0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.fb-name{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:900;margin-bottom:.5rem;}
+.fb-about{font-size:.78rem;color:var(--g2);line-height:1.7;max-width:220px;}
+.footer-col h4{font-family:'Urbanist',sans-serif;font-size:.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(167,139,250,.5);margin-bottom:.9rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.footer-col ul li a{font-size:.8rem;color:var(--g2);transition:color .3s;}
+.footer-col ul li a:hover{color:var(--white);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--line);}
+.footer-bottom p{font-size:.74rem;color:var(--g2);}
+.soc-row{display:flex;gap:.5rem;}
+.soc{width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--g2);font-size:.9rem;border-radius:50%;transition:var(--tr);}
+.soc:hover{background:var(--violet2);color:#fff;border-color:var(--violet2);}
+
+@media(max-width:1024px){.hero-cards{grid-template-columns:1fr 1fr 1fr;}.areas-grid{grid-template-columns:1fr 1fr;}.processo-grid{grid-template-columns:1fr 1fr;}.agenda-grid{grid-template-columns:1fr;}.agenda-img{display:none;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.ham{display:flex;}.mob{display:flex;}.areas-grid{grid-template-columns:1fr;}.blog-grid{grid-template-columns:1fr;}.dep-grid{grid-template-columns:1fr;}.contact-wrap{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.hero-btns{flex-direction:column;}.hero-btns a{justify-content:center;}.hero-cards{grid-template-columns:1fr 1fr;}.processo-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo"><div><div class="nl-360">360°</div><div class="nl-sub">Advocacia</div></div></div>
+      <ul class="nav-links">
+        <li><a href="#areas">Áreas</a></li>
+        <li><a href="#processo">Como funciona</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="https://wa.me/5581999999999" class="nav-cta" target="_blank"><i class="ri-calendar-check-line"></i> Agendar consulta</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mob" id="mob">
+  <a href="#areas" class="ml">Áreas</a>
+  <a href="#processo" class="ml">Como funciona</a>
+  <a href="#blog" class="ml">Blog</a>
+  <a href="#contato" class="ml">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-tags">
+        <span class="h-tag"><i class="ri-verified-badge-line"></i> Advocacia completa</span>
+        <span class="h-tag"><i class="ri-map-pin-line"></i> Recife – PE</span>
+      </div>
+      <h1 class="hero-title">Advocacia <span class="grad">360°</span><br>para cada fase<br>da sua vida.</h1>
+      <p class="hero-sub">Um único escritório para todas as suas necessidades jurídicas. Assessoria preventiva, contencioso especializado e atendimento digital 100% integrado.</p>
+      <div class="hero-btns">
+        <a href="#agenda" class="btn-violet"><i class="ri-calendar-check-line"></i> Agendar consulta</a>
+        <a href="#areas" class="btn-ghost-v">Nossas áreas <i class="ri-arrow-right-line"></i></a>
+      </div>
+      <div class="hero-cards">
+        <div class="hc-card"><div class="hcc-n">12+</div><div class="hcc-l">Anos de mercado</div></div>
+        <div class="hc-card"><div class="hcc-n">600+</div><div class="hcc-l">Casos resolvidos</div></div>
+        <div class="hc-card"><div class="hcc-n">4.8★</div><div class="hcc-l">Avaliação Google</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁREAS -->
+<section class="section" id="areas" style="background:var(--s1);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Especialidades</div>
+      <h2 class="sec-title">Cobertura <span class="grad">jurídica total</span></h2>
+      <p class="sec-sub">Do preventivo ao contencioso, atuamos em todas as frentes do direito com equipes especializadas por área.</p>
+    </div>
+    <div class="tab-nav">
+      <button class="tab-btn active">Todos</button>
+      <button class="tab-btn">Empresas</button>
+      <button class="tab-btn">Pessoas físicas</button>
+    </div>
+    <div class="areas-grid">
+      <div class="area-card"><div class="ac-ic"><i class="ri-building-2-line"></i></div><div class="ac-name">Direito Empresarial</div><div class="ac-desc">Contratos, societário, M&A, recuperação judicial e assessoria jurídica preventiva para empresas.</div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-government-line"></i></div><div class="ac-name">Direito Tributário</div><div class="ac-desc">Planejamento fiscal, contencioso, CARF e recuperação de créditos tributários administrativos e judiciais.</div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-team-line"></i></div><div class="ac-name">Direito Trabalhista</div><div class="ac-desc">Defesa patronal e de empregados, gestão preventiva e compliance trabalhista completo.</div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-home-4-line"></i></div><div class="ac-name">Direito Civil & Família</div><div class="ac-desc">Contratos, responsabilidade civil, divórcio, guarda, pensão, herança e inventários.</div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-map-pin-2-line"></i></div><div class="ac-name">Direito Imobiliário</div><div class="ac-desc">Compra, venda, locação, incorporação imobiliária, regularização e condomínios.</div></div>
+      <div class="area-card"><div class="ac-ic"><i class="ri-computer-line"></i></div><div class="ac-name">Direito Digital & LGPD</div><div class="ac-desc">Adequação à LGPD, contratos digitais, propriedade intelectual e crimes cibernéticos.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="section" id="processo">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Como trabalhamos</div>
+      <h2 class="sec-title">Seu caso em <span class="grad">boas mãos</span></h2>
+      <p class="sec-sub">Processo transparente, do primeiro contato à resolução final do seu caso.</p>
+    </div>
+    <div class="processo-grid">
+      <div class="proc-item"><div class="proc-num">01</div><div class="proc-name">Consulta gratuita</div><div class="proc-desc">Primeira conversa para entender sua situação e indicar o melhor caminho jurídico.</div></div>
+      <div class="proc-item"><div class="proc-num">02</div><div class="proc-name">Análise do caso</div><div class="proc-desc">Estudo aprofundado, levantamento de documentos e definição da estratégia jurídica.</div></div>
+      <div class="proc-item"><div class="proc-num">03</div><div class="proc-name">Proposta clara</div><div class="proc-desc">Apresentamos honorários, prazo estimado e expectativas de resultado com transparência.</div></div>
+      <div class="proc-item"><div class="proc-num">04</div><div class="proc-name">Acompanhamento total</div><div class="proc-desc">Relatórios periódicos, acesso ao painel do cliente e comunicação direta com seu advogado.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="section agenda-section" id="agenda">
+  <div class="container">
+    <div class="agenda-grid">
+      <div class="agenda-img"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&h=960&fit=crop" alt="Advocacia 360"></div>
+      <div>
+        <div class="sec-eye">Agende agora</div>
+        <h2 class="sec-title" style="margin-bottom:1.8rem;">Consulta <span class="grad">gratuita</span></h2>
+        <div class="agenda-form">
+          <div class="af-title"><i class="ri-calendar-check-line"></i> Preencha seus dados</div>
+          <div class="cf-field"><i class="fi ri-user-3-line"></i><input type="text" class="cf-input" placeholder="Nome completo"></div>
+          <div class="cf-field"><i class="fi ri-whatsapp-line"></i><input type="tel" class="cf-input" placeholder="WhatsApp com DDD"></div>
+          <div class="cf-field"><i class="fi ri-mail-line"></i><input type="email" class="cf-input" placeholder="E-mail"></div>
+          <div class="cf-field"><i class="fi ri-scales-line"></i>
+            <select class="cf-input" style="padding-left:2.5rem;appearance:none;background:rgba(237,236,240,.04);">
+              <option value="" style="background:#1c1c28;">Área do seu caso</option>
+              <option style="background:#1c1c28;">Empresarial</option>
+              <option style="background:#1c1c28;">Tributário</option>
+              <option style="background:#1c1c28;">Trabalhista</option>
+              <option style="background:#1c1c28;">Civil & Família</option>
+              <option style="background:#1c1c28;">Imobiliário</option>
+              <option style="background:#1c1c28;">LGPD / Digital</option>
+              <option style="background:#1c1c28;">Outro</option>
+            </select>
+          </div>
+          <div class="cf-field"><i class="fi ri-video-line"></i>
+            <select class="cf-input" style="padding-left:2.5rem;appearance:none;background:rgba(237,236,240,.04);">
+              <option value="" style="background:#1c1c28;">Preferência de atendimento</option>
+              <option style="background:#1c1c28;">Presencial – Recife/PE</option>
+              <option style="background:#1c1c28;">Videochamada (Meet/Zoom)</option>
+              <option style="background:#1c1c28;">WhatsApp</option>
+            </select>
+          </div>
+          <div class="cf-field" style="position:relative;"><i class="fi ri-chat-3-line" style="position:absolute;left:.9rem;top:.9rem;color:var(--g2);"></i><textarea class="cf-input cf-ta" style="padding-left:2.5rem;" placeholder="Descreva brevemente seu caso (opcional)"></textarea></div>
+          <button class="cf-btn" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Agendar pelo WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section" id="blog">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div><div class="sec-eye">Conteúdo jurídico</div><h2 class="sec-title">Blog <span class="grad">360°</span></h2></div>
+      <a href="#" style="font-size:.8rem;color:var(--g1);display:inline-flex;align-items:center;gap:.4rem;transition:color .3s;" onmouseover="this.style.color='#a78bfa'" onmouseout="this.style.color='var(--g1)'">Ver todos os artigos <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&h=352&fit=crop" alt="Blog 1" loading="lazy"></div><div class="blog-body"><span class="blog-cat">Empresarial</span><div class="blog-title">Recuperação judicial: quando é o momento certo e como funciona o processo</div><div class="blog-desc">Guia completo sobre o processo de recuperação judicial, prazos, requisitos e diferenças para a falência.</div><div class="blog-meta"><i class="ri-time-line"></i> 10 min · 15 Mar 2026</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&h=352&fit=crop" alt="Blog 2" loading="lazy"></div><div class="blog-body"><span class="blog-cat">Família</span><div class="blog-title">Divórcio consensual x litigioso: diferenças e como escolher o melhor caminho</div><div class="blog-desc">Entenda as diferenças, custos e prazos de cada modalidade para tomar a decisão mais assertiva.</div><div class="blog-meta"><i class="ri-time-line"></i> 7 min · 8 Mar 2026</div></div></div>
+      <div class="blog-card"><div class="blog-img"><img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=600&h=352&fit=crop" alt="Blog 3" loading="lazy"></div><div class="blog-body"><span class="blog-cat">Trabalhista</span><div class="blog-title">5 erros que empresas cometem na gestão de funcionários e como evitar</div><div class="blog-desc">Os principais pontos de risco trabalhista e as medidas preventivas mais eficazes para reduzir passivos.</div><div class="blog-meta"><i class="ri-time-line"></i> 6 min · 1 Mar 2026</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section" style="background:var(--s1);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Depoimentos</div>
+      <h2 class="sec-title">Clientes que <span class="grad">confiam</span></h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"O escritório 360 resolveu todas as questões jurídicas da minha empresa em um único contrato. Trabalhista, tributário e empresarial — tudo integrado e com excelência."</p><div class="dep-sep"></div><div class="dep-name">Rodrigo Almeida</div><div class="dep-role">CEO · Grupo Almeida</div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Meu divórcio foi conduzido com muita sensibilidade e agilidade. Em 4 meses tudo estava resolvido, com acordo justo para ambos os lados. Gratidão enorme."</p><div class="dep-sep"></div><div class="dep-name">Claudia Santos</div><div class="dep-role">Professora</div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Contratei para fazer a adequação LGPD da empresa e ficamos impressionados com a profundidade do trabalho. Muito além do que esperávamos."</p><div class="dep-sep"></div><div class="dep-name">Diego Fonseca</div><div class="dep-role">CTO · Fintech DF</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="center"><div class="sec-eye">Dúvidas</div><h2 class="sec-title">Perguntas <span class="grad">frequentes</span></h2></div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">O que é o acompanhamento 360°?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>É nossa abordagem de assessoria jurídica integrada: um único escritório cuida de todas as frentes jurídicas da sua empresa ou vida pessoal. Isso garante alinhamento estratégico, comunicação unificada e visão completa dos riscos.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Como funciona o painel do cliente?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Disponibilizamos acesso a um portal exclusivo onde você acompanha o andamento de todos os casos, visualiza documentos, recebe notificações de prazos e se comunica diretamente com o advogado responsável.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Atendem urgências fora do horário comercial?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim, para clientes ativos em casos urgentes. Mantemos um plantão jurídico para situações que não podem aguardar — prisões em flagrante, liminares urgentes e medidas cautelares.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Têm experiência em startups e empresas de tecnologia?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim. Temos equipe especializada em direito digital, LGPD, contratos SaaS, vesting, stock options e todas as particularidades jurídicas do ecossistema de startups e fintechs.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact-section" id="contato">
+  <div class="container">
+    <div class="contact-wrap">
+      <div>
+        <h2 class="cw-title">Resolva seu caso com quem <span class="grad">entende tudo.</span></h2>
+        <p class="cw-sub">Entre em contato e agende sua consulta gratuita. Nossa equipe responde em até 2h durante o horário comercial.</p>
+        <div class="ci-list">
+          <div class="ci-item"><div class="ci-ic"><i class="ri-map-pin-line"></i></div><div><div class="ci-label">Endereço</div><div class="ci-val">Av. Dantas Barreto, 341, 7º andar · Recife – PE</div></div></div>
+          <div class="ci-item"><div class="ci-ic"><i class="ri-whatsapp-line"></i></div><div><div class="ci-label">WhatsApp</div><div class="ci-val">(81) 9 9444-5566</div></div></div>
+          <div class="ci-item"><div class="ci-ic"><i class="ri-mail-line"></i></div><div><div class="ci-label">E-mail</div><div class="ci-val">contato@360advocacia.com.br</div></div></div>
+          <div class="ci-item"><div class="ci-ic"><i class="ri-time-line"></i></div><div><div class="ci-label">Horário</div><div class="ci-val">Segunda a Sexta · 8h às 19h</div></div></div>
+        </div>
+      </div>
+      <div class="contact-form-d">
+        <div class="cfd-title"><i class="ri-calendar-check-line"></i> Agendar consulta gratuita</div>
+        <div class="cf-field"><i class="fi ri-user-3-line"></i><input type="text" class="cf-input" placeholder="Seu nome completo"></div>
+        <div class="cf-field"><i class="fi ri-whatsapp-line"></i><input type="tel" class="cf-input" placeholder="WhatsApp com DDD"></div>
+        <div class="cf-field"><i class="fi ri-mail-line"></i><input type="email" class="cf-input" placeholder="E-mail"></div>
+        <div class="cf-field"><i class="fi ri-scales-line"></i>
+          <select class="cf-input" style="padding-left:2.5rem;appearance:none;background:rgba(237,236,240,.04);">
+            <option value="" style="background:#1c1c28;">Área do seu caso</option>
+            <option style="background:#1c1c28;">Empresarial</option>
+            <option style="background:#1c1c28;">Tributário</option>
+            <option style="background:#1c1c28;">Trabalhista</option>
+            <option style="background:#1c1c28;">Civil & Família</option>
+            <option style="background:#1c1c28;">Imobiliário</option>
+            <option style="background:#1c1c28;">LGPD / Digital</option>
+          </select>
+        </div>
+        <div class="cf-field" style="position:relative;"><i class="fi ri-chat-3-line" style="position:absolute;left:.9rem;top:.9rem;color:var(--g2);"></i><textarea class="cf-input cf-ta" style="padding-left:2.5rem;" placeholder="Descreva brevemente seu caso"></textarea></div>
+        <button class="cf-btn" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-send-plane-line"></i> Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="fb-name"><span style="background:linear-gradient(135deg,var(--violet2),#a855f7);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">360°</span> Advocacia</div><p class="fb-about">Cobertura jurídica completa para pessoas e empresas em todas as fases.</p><div class="soc-row" style="margin-top:1rem;"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a><a href="https://wa.me/5581999999999" target="_blank" class="soc"><i class="ri-whatsapp-fill"></i></a></div></div>
+      <div class="footer-col"><h4>Áreas</h4><ul><li><a href="#">Empresarial</a></li><li><a href="#">Tributário</a></li><li><a href="#">Trabalhista</a></li><li><a href="#">Civil & Família</a></li><li><a href="#">LGPD / Digital</a></li></ul></div>
+      <div class="footer-col"><h4>Escritório</h4><ul><li><a href="#">Quem somos</a></li><li><a href="#">Como funciona</a></li><li><a href="#">Blog</a></li><li><a href="#">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="#">(81) 9 9444-5566</a></li><li><a href="#">contato@360advocacia.com.br</a></li><li><a href="#">Av. Dantas Barreto, 341</a></li><li><a href="#">Seg–Sex · 8h–19h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 360° Advocacia. OAB/PE 22.333. Todos os direitos reservados.</p><div class="soc-row"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-linkedin-fill"></i></a></div></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+  if(ham&&mob){ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');document.body.style.overflow='';});});}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.toggleFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+  document.querySelectorAll('.tab-btn').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');});});
+})();
+</script>
+</body>
+</html>

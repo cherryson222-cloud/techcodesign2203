@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechCoDesign | Desenvolvimento de Sites & Identidade Visual</title>
+<meta name="description" content="Agência digital especializada em Desenvolvimento de Sites e Identidade Visual em Recife-PE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+
+
+:root{
+  --black:#0a040c;
+  --card:#130816;
+  --card2:#1a0a20;
+  --line:rgba(248,246,242,.07);
+  --magenta:#EE44FD;
+  --cyan:#84F1F3;
+  --purple:#A101AF;
+  --lavender:#B837F8;
+  --offwhite:#F8F6F2;
+  --white:#F8F6F2;
+  --g1:#c9c4d4;
+  --g2:#6e6878;
+  --glass:rgba(248,246,242,.04);
+  --radius:16px;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--magenta),var(--cyan));border-radius:3px;}
+
+/* ── TIPOGRAFIA ── */
+.font-title{
+  font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;
+  font-weight:900;
+}
+.grad{background:linear-gradient(135deg,var(--magenta),var(--cyan));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.grad2{background:linear-gradient(135deg,var(--lavender),var(--magenta));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.t-display{font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:clamp(2.4rem,5vw,4.5rem);font-weight:900;letter-spacing:-2px;line-height:1.05;}
+.t-headline{font-family:'Golos Text',system-ui,sans-serif;font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-1px;line-height:1.15;}
+.t-title{font-family:'Golos Text',system-ui,sans-serif;font-size:clamp(1rem,2vw,1.4rem);font-weight:700;line-height:1.3;}
+.t-label{font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);}
+.t-body{font-size:.95rem;color:var(--g1);line-height:1.8;}
+.t-body-sm{font-size:.85rem;color:var(--g1);line-height:1.7;}
+
+.container{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+.section{padding:clamp(4rem,8vw,7rem) 0;}
+.section-header{margin-bottom:clamp(2rem,5vw,4rem);}
+.section-header.center{text-align:center;}
+.section-header.center .t-body{max-width:560px;margin:.75rem auto 0;}
+
+/* ── BG ORBS ── */
+.bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(130px);opacity:.2;animation:drift 30s infinite ease-in-out;}
+.orb-1{width:min(500px,80vw);height:min(500px,80vw);background:var(--purple);top:-10%;right:-10%;}
+.orb-2{width:min(420px,70vw);height:min(420px,70vw);background:var(--cyan);bottom:-10%;left:-10%;animation-delay:7s;opacity:.12;}
+.orb-3{width:min(340px,60vw);height:min(340px,60vw);background:var(--lavender);top:42%;left:42%;animation-delay:14s;}
+@keyframes drift{0%,100%{transform:translate(0,0);}33%{transform:translate(40px,-50px);}66%{transform:translate(-30px,60px);}}
+
+/* ── CURSOR ── */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:9999;display:none;}
+.cursor-dot{width:6px;height:6px;background:var(--cyan);}
+.cursor-ring{width:34px;height:34px;border:1.5px solid rgba(132,241,243,.45);transition:width .2s,height .2s;}
+.cursor-ring.big{width:50px;height:50px;}
+
+/* ── NAVBAR ── */
+.navbar{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  width:calc(100% - clamp(1rem,4vw,4rem));max-width:1200px;
+  background:rgba(10,4,12,.78);backdrop-filter:blur(24px);
+  border:1px solid rgba(184,55,248,.18);border-radius:50px;
+  padding:.75rem clamp(1rem,2.5vw,1.8rem);z-index:1000;transition:var(--tr);
+}
+.navbar.scrolled{background:rgba(10,4,12,.95);box-shadow:0 8px 40px rgba(161,1,175,.2);}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.nav-logo{
+  font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;
+  font-size:clamp(.85rem,2vw,1rem);font-weight:900;letter-spacing:1px;
+  background:linear-gradient(135deg,var(--magenta),var(--cyan));
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  white-space:nowrap;flex-shrink:0;
+}
+.nav-links{display:flex;gap:clamp(1rem,2vw,2rem);list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:500;color:rgba(248,246,242,.65);position:relative;transition:color .3s;white-space:nowrap;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:linear-gradient(90deg,var(--magenta),var(--cyan));transition:width .3s;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+.nav-btn{
+  background:linear-gradient(135deg,var(--purple),var(--magenta));
+  color:var(--offwhite);border:none;cursor:pointer;
+  padding:.55rem 1.2rem;border-radius:50px;
+  font-family:'Golos Text',system-ui,sans-serif;font-size:.82rem;font-weight:700;
+  transition:var(--tr);white-space:nowrap;flex-shrink:0;
+}
+.nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(238,68,253,.3);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;flex-shrink:0;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:1px;transition:var(--tr);}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mobile-menu{
+  display:none;position:fixed;inset:0;
+  background:rgba(10,4,12,.98);backdrop-filter:blur(24px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  z-index:999;transform:translateY(-100%);transition:transform .5s cubic-bezier(.77,0,.175,1);
+}
+.mobile-menu.open{transform:translateY(0);}
+.mobile-menu a{font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:clamp(1.4rem,5vw,1.8rem);font-weight:900;color:var(--white);}
+.mobile-menu a:hover{color:var(--cyan);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;display:flex;align-items:center;
+  padding:clamp(6rem,12vw,9rem) clamp(1rem,4vw,2rem) clamp(3rem,6vw,5rem);
+  position:relative;overflow:hidden;
+  background:#0a040c;
+}
+.hero-grid-bg{display:none;}
+.hero-inner{max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 400px;gap:clamp(2rem,5vw,5rem);align-items:center;}
+.hero-left{position:relative;z-index:2;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(132,241,243,.07);border:1px solid rgba(132,241,243,.2);
+  border-radius:50px;padding:.4rem 1.1rem;
+  font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:clamp(1rem,3vw,2rem);
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex-shrink:0;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(132,241,243,.5);}50%{box-shadow:0 0 0 6px rgba(132,241,243,0);}}
+.hero-title{
+  font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;
+  font-size:clamp(2.4rem,6vw,5rem);font-weight:900;
+  letter-spacing:-3px;line-height:1.02;
+  margin-bottom:clamp(1rem,2.5vw,1.6rem);
+  color:var(--offwhite);
+}
+.hero-sub{font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--g1);max-width:500px;line-height:1.85;margin-bottom:clamp(1.5rem,3vw,2.5rem);}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:clamp(1.5rem,3vw,3rem);}
+.hero-stats{display:flex;gap:clamp(1.2rem,3vw,2.5rem);flex-wrap:wrap;}
+.hero-stat-n{
+  font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;
+  font-size:clamp(1.4rem,3vw,1.8rem);font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--magenta),var(--cyan));
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-stat-l{font-size:.72rem;color:var(--g2);margin-top:.2rem;text-transform:uppercase;letter-spacing:1px;}
+.hero-right{position:relative;z-index:2;display:flex;flex-direction:column;gap:1rem;}
+.hcard{border-radius:20px;padding:1.4rem 1.6rem;transition:transform .3s;}
+.hcard:hover{transform:translateX(-6px);}
+.hcard-1{background:rgba(161,1,175,.12);border:1px solid rgba(238,68,253,.2);}
+.hcard-2{background:rgba(132,241,243,.06);border:1px solid rgba(132,241,243,.18);margin-left:1.5rem;}
+.hcard-3{background:rgba(184,55,248,.1);border:1px solid rgba(184,55,248,.2);margin-left:3rem;}
+.hcard-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.9rem;}
+.hcard-1 .hcard-icon{background:rgba(238,68,253,.18);color:var(--magenta);}
+.hcard-2 .hcard-icon{background:rgba(132,241,243,.14);color:var(--cyan);}
+.hcard-3 .hcard-icon{background:rgba(184,55,248,.15);color:var(--lavender);}
+.hcard-title{font-family:'Golos Text',system-ui,sans-serif;font-size:.95rem;font-weight:800;margin-bottom:.3rem;color:var(--offwhite);}
+.hcard-desc{font-size:.78rem;color:var(--g1);line-height:1.5;}
+.hcard-tag{display:inline-block;margin-top:.8rem;font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.25rem .7rem;border-radius:50px;}
+.hcard-1 .hcard-tag{background:rgba(238,68,253,.12);color:var(--magenta);border:1px solid rgba(238,68,253,.22);}
+.hcard-2 .hcard-tag{background:rgba(132,241,243,.1);color:var(--cyan);border:1px solid rgba(132,241,243,.2);}
+.hcard-3 .hcard-tag{background:rgba(184,55,248,.12);color:var(--lavender);border:1px solid rgba(184,55,248,.22);}
+.hero-floater{position:absolute;border-radius:50%;pointer-events:none;animation:floatY 8s ease-in-out infinite;}
+.hf-1{width:180px;height:180px;background:radial-gradient(circle,rgba(238,68,253,.12),transparent 70%);right:-60px;top:10%;}
+.hf-2{width:120px;height:120px;background:radial-gradient(circle,rgba(132,241,243,.1),transparent 70%);right:20px;bottom:15%;animation-delay:3s;}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+
+/* ── TICKER ── */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.9rem 0;-webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);}
+.ticker-track{display:flex;width:max-content;animation:tick 32s linear infinite;}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.ticker-item{display:inline-flex;align-items:center;gap:.5rem;padding:0 2rem;font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:rgba(248,246,242,.55);white-space:nowrap;}
+.ticker-dot{color:var(--magenta);font-size:.7rem;}
+.ticker-item:nth-child(even) .ticker-dot{color:var(--cyan);}
+
+/* ── SERVIÇOS ── */
+.tech-section{padding:clamp(4rem,8vw,8rem) 0;position:relative;overflow:hidden;}
+.tech-section::before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,rgba(161,1,175,.05) 0%,transparent 50%,rgba(132,241,243,.04) 100%);pointer-events:none;}
+.tech-hero-wrap{display:grid;grid-template-columns:560px 1fr;gap:0;align-items:stretch;max-width:1400px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);position:relative;z-index:1;}
+.tech-mascot-col{display:flex;flex-direction:column;align-items:center;position:relative;margin-left:-2rem;}
+.tech-mascot-img{width:100%;height:100%;min-height:580px;object-fit:contain;object-position:bottom center;animation:techFloat 6s ease-in-out infinite;filter:drop-shadow(0 40px 80px rgba(238,68,253,.35));transform-origin:bottom center;}
+@keyframes techFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.mascot-bubble{position:absolute;top:40px;right:-10px;background:rgba(10,4,12,.9);border:1px solid rgba(132,241,243,.3);backdrop-filter:blur(16px);border-radius:16px 16px 16px 0;padding:.9rem 1.2rem;max-width:190px;}
+.bubble-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);display:inline-block;margin-right:.4rem;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.bubble-text{font-size:.76rem;color:var(--g1);line-height:1.4;}
+.bubble-text strong{color:var(--cyan);}
+.tech-content-col{padding:3rem 0 3rem clamp(1.5rem,4vw,4rem);display:flex;flex-direction:column;justify-content:center;}
+.tech-eyebrow{display:inline-flex;align-items:center;gap:.6rem;background:rgba(238,68,253,.1);border:1px solid rgba(238,68,253,.25);border-radius:50px;padding:.35rem 1rem;font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--magenta);margin-bottom:1.5rem;}
+.tech-title{font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:clamp(1.8rem,3.5vw,3.2rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08;margin-bottom:1.2rem;color:var(--offwhite);}
+.tech-subtitle{font-size:clamp(.88rem,1.5vw,1rem);color:var(--g1);line-height:1.8;max-width:520px;margin-bottom:2.5rem;}
+.tech-subtitle em{color:var(--offwhite);font-style:normal;font-weight:600;}
+.tech-svc-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.5rem;}
+.tech-svc-card{background:rgba(248,246,242,.03);border:1px solid rgba(248,246,242,.07);border-radius:20px;padding:1.6rem;transition:var(--tr);position:relative;overflow:hidden;}
+.tech-svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(238,68,253,.07),rgba(132,241,243,.04));opacity:0;transition:opacity .4s;}
+.tech-svc-card:hover{border-color:rgba(132,241,243,.3);transform:translateY(-4px);}
+.tech-svc-card:hover::before{opacity:1;}
+.tsc-icon-wrap{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;font-size:1.3rem;}
+.tsc-icon-wrap.sites{background:linear-gradient(135deg,rgba(238,68,253,.2),rgba(238,68,253,.05));color:var(--magenta);}
+.tsc-icon-wrap.id{background:linear-gradient(135deg,rgba(132,241,243,.18),rgba(132,241,243,.05));color:var(--cyan);}
+.tsc-name{font-family:'Golos Text',system-ui,sans-serif;font-size:.92rem;font-weight:800;margin-bottom:.5rem;color:var(--offwhite);}
+.tsc-desc{font-size:.78rem;color:var(--g1);line-height:1.6;margin-bottom:.9rem;}
+.tsc-items{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+.tsc-items li{font-size:.74rem;color:var(--g2);display:flex;align-items:center;gap:.5rem;}
+.tsc-items li::before{content:'';width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,var(--magenta),var(--cyan));flex-shrink:0;}
+.tsc-tag{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.2rem .6rem;border-radius:50px;margin-top:.8rem;}
+.tsc-tag{background:rgba(132,241,243,.1);border:1px solid rgba(132,241,243,.2);color:var(--cyan);}
+.tsc-tag.mag{background:rgba(238,68,253,.1);border-color:rgba(238,68,253,.2);color:var(--magenta);}
+.tech-diffs{display:flex;gap:1rem;flex-wrap:wrap;}
+.diff-pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--glass);border:1px solid var(--line);border-radius:50px;padding:.45rem .9rem;font-size:.78rem;color:var(--g1);transition:var(--tr);}
+.diff-pill:hover{border-color:rgba(132,241,243,.3);color:var(--white);}
+
+/* ── MODELOS ── */
+.models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+
+.model-card{
+  background:var(--card2);
+  border:1px solid rgba(184,55,248,.15);
+  border-radius:24px;overflow:hidden;cursor:pointer;
+  transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s,border-color .35s;
+  position:relative;display:flex;flex-direction:column;
+  will-change:transform;
+}
+.model-card:hover{
+  transform:translateY(-10px);
+  border-color:rgba(132,241,243,.4);
+  box-shadow:0 28px 64px rgba(132,241,243,.1),0 0 0 1px rgba(132,241,243,.08);
+}
+
+/* estrela */
+.model-star{
+  position:absolute;top:12px;left:12px;z-index:4;
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(10,4,12,.75);backdrop-filter:blur(8px);
+  border:1px solid rgba(238,68,253,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;color:var(--magenta);
+  transition:var(--tr);
+}
+.model-card:hover .model-star{background:var(--magenta);color:var(--black);border-color:var(--magenta);}
+
+/* badge segmento */
+.model-badge{
+  position:absolute;top:12px;right:12px;z-index:4;
+  background:rgba(10,4,12,.72);border:1px solid rgba(184,55,248,.35);
+  backdrop-filter:blur(10px);border-radius:50px;
+  padding:.28rem .7rem;font-size:.6rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--lavender);
+}
+
+.model-cover{height:200px;overflow:hidden;position:relative;flex-shrink:0;}
+.model-cover img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease,filter .4s;filter:saturate(.8) brightness(.9);}
+.model-card:hover .model-cover img{transform:scale(1.08);filter:saturate(1.1) brightness(1);}
+.model-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,4,12,.9) 100%);}
+
+.model-body{padding:1.4rem 1.5rem 1rem;flex:1;display:flex;flex-direction:column;gap:.35rem;}
+.model-body .t-title{font-size:1rem;color:var(--offwhite);font-family:'Golos Text',system-ui,sans-serif;font-weight:800;}
+.model-body .t-body-sm{font-size:.77rem;color:var(--g1);}
+
+/* botão */
+.model-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:0 1.4rem 1.4rem;padding:.82rem 1.1rem;
+  background:rgba(248,246,242,.04);
+  border:1px solid rgba(184,55,248,.2);border-radius:14px;
+  color:var(--g1);
+  font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;
+  font-size:.72rem;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;
+  transition:var(--tr);cursor:pointer;
+}
+.model-btn i{font-size:.95rem;transition:transform .3s;}
+.model-card:hover .model-btn{
+  background:linear-gradient(135deg,var(--purple),var(--magenta));
+  border-color:transparent;color:var(--offwhite);
+  box-shadow:0 8px 24px rgba(238,68,253,.25);
+}
+.model-card:hover .model-btn i{transform:translateX(4px);}
+
+/* ── CALCULADORA ── */
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.calc-panel{background:var(--card);border:1px solid rgba(238,68,253,.15);border-radius:24px;overflow:hidden;position:relative;}
+.calc-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--magenta),var(--cyan));}
+.calc-panel-hd{padding:1.4rem 1.6rem 0;display:flex;align-items:center;gap:.55rem;font-family:'Golos Text',system-ui,sans-serif;font-size:.92rem;font-weight:800;color:var(--offwhite);}
+.calc-panel-hd i{color:var(--cyan);}
+.calc-panel-body{padding:1.2rem 1.6rem 1.6rem;}
+.grp{margin-bottom:1.4rem;}
+.grp-label{font-size:.62rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--g2);display:flex;align-items:center;gap:.4rem;margin-bottom:.75rem;}
+.grp-label i{color:var(--cyan);font-size:.72rem;}
+.svc-btns{display:flex;flex-direction:column;gap:.55rem;}
+.svc-btn{display:flex;align-items:center;gap:.85rem;padding:.85rem 1rem;background:rgba(248,246,242,.03);border:1.5px solid rgba(248,246,242,.08);border-radius:14px;cursor:pointer;color:var(--white);text-align:left;width:100%;font-family:'Golos Text',system-ui,sans-serif;transition:var(--tr);}
+.svc-btn:hover{border-color:rgba(132,241,243,.3);background:rgba(132,241,243,.04);}
+.svc-btn.sel{border-color:var(--cyan);background:rgba(132,241,243,.07);}
+.svc-btn i.ic{font-size:.95rem;color:var(--cyan);flex-shrink:0;}
+.svc-text{flex:1;min-width:0;}
+.svc-name{font-size:.84rem;font-weight:700;display:block;color:var(--offwhite);}
+.svc-desc{font-size:.7rem;color:var(--g1);margin-top:.1rem;display:block;}
+.chk{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(248,246,242,.2);flex-shrink:0;position:relative;transition:var(--tr);}
+.svc-btn.sel .chk{background:var(--cyan);border-color:var(--cyan);}
+.svc-btn.sel .chk::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.55rem;font-weight:900;color:var(--black);}
+.num-row{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;background:rgba(248,246,242,.03);border:1.5px solid rgba(248,246,242,.08);border-radius:14px;margin-bottom:.55rem;}
+.num-row i.ic{font-size:.95rem;color:var(--cyan);flex-shrink:0;}
+.num-txt{flex:1;min-width:0;}
+.num-name{font-size:.83rem;font-weight:600;display:block;color:var(--offwhite);}
+.num-desc{font-size:.68rem;color:var(--g1);margin-top:.1rem;display:block;}
+.num-ctrl{display:flex;align-items:center;gap:.4rem;flex-shrink:0;}
+.nbtn{width:26px;height:26px;border-radius:8px;background:rgba(132,241,243,.1);border:1px solid rgba(132,241,243,.2);color:var(--cyan);font-size:1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr);line-height:1;user-select:none;}
+.nbtn:hover{background:rgba(132,241,243,.2);}
+.nval{font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:.92rem;font-weight:900;min-width:24px;text-align:center;color:var(--offwhite);}
+.nicho-sel{width:100%;padding:.78rem .9rem;background:rgba(248,246,242,.04);border:1.5px solid rgba(248,246,242,.08);border-radius:12px;color:var(--white);font-family:'Golos Text',system-ui,sans-serif;font-size:.85rem;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2384F1F3' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;}
+.nicho-sel option{background:#130816;}
+.nicho-sel:focus{outline:none;border-color:var(--cyan);}
+.nota-edu-inline{display:flex;align-items:flex-start;gap:.5rem;background:rgba(132,241,243,.06);border:1px solid rgba(132,241,243,.18);border-radius:12px;padding:.65rem .9rem;font-size:.74rem;color:var(--cyan);margin-top:.4rem;line-height:1.5;}
+.nota-edu-inline i{flex-shrink:0;margin-top:.05rem;}
+.tooltip-wrap{position:relative;display:inline-flex;align-items:center;gap:.3rem;cursor:help;}
+.tooltip-icon{width:14px;height:14px;border-radius:50%;background:rgba(132,241,243,.15);border:1px solid rgba(132,241,243,.3);display:inline-flex;align-items:center;justify-content:center;font-size:.55rem;color:var(--cyan);font-weight:700;flex-shrink:0;}
+.tooltip-box{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#1a0a20;border:1px solid rgba(132,241,243,.25);border-radius:10px;padding:.65rem .85rem;width:210px;font-size:.71rem;color:var(--g1);line-height:1.5;z-index:100;pointer-events:none;opacity:0;transition:opacity .2s;}
+.tooltip-wrap:hover .tooltip-box,.tooltip-wrap:focus .tooltip-box{opacity:1;}
+.result-inner{display:flex;flex-direction:column;gap:.9rem;}
+.disp{background:rgba(0,0,0,.5);border:1px solid rgba(248,246,242,.06);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column;gap:.45rem;}
+.disp-lbl{font-size:.6rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--g2);}
+.disp-empty{color:var(--g2);font-size:.8rem;display:flex;align-items:center;gap:.5rem;padding:.3rem 0;}
+.disp-empty i{opacity:.3;font-size:1rem;}
+.line-item{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;animation:sIn .2s ease;}
+@keyframes sIn{from{opacity:0;transform:translateX(-6px);}to{opacity:1;transform:translateX(0);}}
+.line-nm{color:var(--g1);display:flex;align-items:center;gap:.4rem;}
+.line-nm::before{content:'';width:4px;height:4px;border-radius:50%;background:linear-gradient(135deg,var(--magenta),var(--cyan));flex-shrink:0;}
+.line-vl{font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-weight:900;font-size:.78rem;white-space:nowrap;margin-left:.5rem;color:var(--offwhite);}
+.cdiv{height:1px;background:rgba(248,246,242,.06);margin:.3rem 0;}
+.total-row{display:flex;align-items:baseline;justify-content:space-between;}
+.total-lbl{font-size:.66rem;color:var(--g2);text-transform:uppercase;letter-spacing:1px;}
+.total-val{font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:clamp(1.8rem,3.5vw,2.4rem);font-weight:900;background:linear-gradient(135deg,var(--magenta),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.parcel{font-size:.66rem;color:var(--g2);text-align:right;margin-top:.2rem;}
+.cpill{display:flex;align-items:flex-start;gap:.5rem;border-radius:12px;padding:.65rem .9rem;font-size:.75rem;line-height:1.5;}
+.cpill i{flex-shrink:0;margin-top:.05rem;}
+.cpill.info{background:rgba(132,241,243,.07);border:1px solid rgba(132,241,243,.15);color:var(--cyan);}
+.cpill.warn{background:rgba(132,241,243,.06);border:1px solid rgba(132,241,243,.18);color:var(--cyan);}
+.cpill.combo{background:rgba(238,68,253,.07);border:1px solid rgba(238,68,253,.2);color:var(--magenta);}
+.cpill strong{font-weight:700;}
+.cpill .cw{color:var(--offwhite);}
+.nota-bot-calc{background:rgba(248,246,242,.03);border:1px solid rgba(248,246,242,.07);border-radius:14px;padding:.9rem 1.1rem;font-size:.77rem;color:var(--g1);line-height:1.7;}
+.nota-bot-calc i{color:var(--cyan);margin-right:.3rem;}
+.btn-wa{width:100%;padding:.95rem;background:linear-gradient(135deg,var(--purple),var(--magenta));color:var(--offwhite);border:none;border-radius:14px;font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:.88rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.btn-wa:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 32px rgba(238,68,253,.3);}
+.btn-wa:disabled{opacity:.35;cursor:not-allowed;}
+.btn-acordo{width:100%;padding:.82rem;background:transparent;border:1.5px solid rgba(248,246,242,.12);border-radius:14px;color:var(--g1);font-family:'Golos Text',system-ui,sans-serif;font-size:.83rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.btn-acordo:hover{border-color:rgba(238,68,253,.4);color:var(--magenta);background:rgba(238,68,253,.05);}
+.btn-hint-calc{text-align:center;font-size:.68rem;color:var(--g2);margin-top:.4rem;}
+.btn-hint-calc i{color:var(--cyan);}
+.calc-hidden{display:none!important;}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,4,12,.8);backdrop-filter:blur(10px);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#1a0a20;border:1px solid rgba(238,68,253,.22);border-radius:24px;padding:clamp(1.5rem,4vw,2.5rem);max-width:500px;width:100%;position:relative;max-height:90svh;overflow-y:auto;}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--magenta),var(--cyan));border-radius:24px 24px 0 0;}
+.modal-close{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:50%;background:rgba(248,246,242,.06);border:none;color:var(--g1);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
+.modal-close:hover{background:rgba(248,246,242,.12);color:var(--white);}
+.modal-title{font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:1.1rem;font-weight:900;margin-bottom:.4rem;display:flex;align-items:center;gap:.6rem;color:var(--offwhite);}
+.modal-title i{color:var(--magenta);}
+.modal-sub{font-size:.8rem;color:var(--g1);line-height:1.6;margin-bottom:1.2rem;}
+.modal-sub strong{color:var(--offwhite);}
+.modal-nota{background:rgba(238,68,253,.07);border:1px solid rgba(238,68,253,.18);border-radius:10px;padding:.7rem .95rem;font-size:.74rem;color:var(--magenta);line-height:1.5;margin-bottom:1.1rem;display:flex;align-items:flex-start;gap:.5rem;}
+.modal-nota i{flex-shrink:0;margin-top:.05rem;}
+.m-field{position:relative;margin-bottom:.85rem;}
+.m-field i.fi{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--g2);font-size:.88rem;pointer-events:none;}
+.m-input{width:100%;padding:.82rem 1rem .82rem 2.5rem;background:rgba(248,246,242,.04);border:1.5px solid rgba(248,246,242,.08);border-radius:12px;color:var(--white);font-family:'Golos Text',system-ui,sans-serif;font-size:.85rem;transition:border-color .3s;}
+.m-input:focus{outline:none;border-color:var(--cyan);}
+.m-input::placeholder{color:rgba(248,246,242,.2);}
+.m-textarea{resize:none;height:70px;padding-top:.82rem;}
+.modal-btns{display:flex;gap:.75rem;margin-top:1.1rem;flex-wrap:wrap;}
+.modal-btn-send{flex:1;min-width:140px;padding:.88rem;background:linear-gradient(135deg,var(--purple),var(--magenta));color:var(--offwhite);border:none;border-radius:12px;font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:.86rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.modal-btn-send:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(238,68,253,.3);}
+.modal-btn-send:disabled{opacity:.4;cursor:not-allowed;}
+.modal-btn-cancel{padding:.88rem 1.1rem;background:rgba(248,246,242,.04);border:1.5px solid rgba(248,246,242,.1);border-radius:12px;color:var(--g1);font-family:'Golos Text',system-ui,sans-serif;font-size:.84rem;font-weight:700;cursor:pointer;transition:var(--tr);}
+.modal-btn-cancel:hover{border-color:rgba(248,246,242,.2);color:var(--white);}
+
+/* ── FAQ ── */
+.faq-grid{display:grid;grid-template-columns:1fr 340px;gap:2.5rem;align-items:start;}
+.faq-list{display:flex;flex-direction:column;gap:.85rem;}
+.faq-card{background:var(--glass);border:1px solid rgba(238,68,253,.14);border-radius:16px;overflow:hidden;transition:border-color .3s;cursor:pointer;}
+.faq-card.open{border-color:rgba(132,241,243,.35);box-shadow:0 6px 28px rgba(132,241,243,.07);}
+.faq-q{display:flex;align-items:center;gap:.8rem;padding:1.1rem 1.3rem;user-select:none;}
+.faq-q-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.ic-1{background:rgba(238,68,253,.12);color:var(--magenta);}
+.ic-2{background:rgba(132,241,243,.1);color:var(--cyan);}
+.ic-3{background:rgba(184,55,248,.12);color:var(--lavender);}
+.ic-4{background:rgba(238,68,253,.08);color:var(--magenta);}
+.ic-5{background:rgba(132,241,243,.08);color:var(--cyan);}
+.ic-6{background:rgba(184,55,248,.1);color:var(--lavender);}
+.faq-q-txt{flex:1;font-family:'Golos Text',system-ui,sans-serif;font-size:.88rem;font-weight:700;line-height:1.4;color:var(--offwhite);}
+.faq-tog{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(132,241,243,.3);display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:.88rem;flex-shrink:0;transition:transform .35s cubic-bezier(.34,1.56,.64,1);}
+.faq-card.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.3rem 0 4.1rem;}
+.faq-card.open .faq-a{max-height:300px;padding:0 1.3rem 1.1rem 4.1rem;}
+.faq-a p{font-size:.84rem;color:var(--g1);line-height:1.8;}
+.faq-a strong{color:var(--offwhite);font-weight:600;}
+.faq-contact-aside{display:flex;flex-direction:column;gap:1.4rem;}
+.faq-aside-card{background:var(--card);border:1px solid rgba(238,68,253,.18);border-radius:20px;padding:1.8rem;text-align:center;position:relative;overflow:hidden;}
+.faq-aside-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--magenta));}
+.faq-aside-icon{width:56px;height:56px;background:linear-gradient(135deg,rgba(37,211,102,.15),rgba(18,140,126,.15));border:1px solid rgba(37,211,102,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#25d366;margin:0 auto 1rem;}
+.faq-aside-info{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem;}
+.faq-info-item{display:flex;align-items:center;gap:.9rem;}
+.faq-info-icon{width:36px;height:36px;flex-shrink:0;background:rgba(132,241,243,.08);border:1px solid rgba(132,241,243,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:.9rem;}
+.faq-info-label{display:block;font-size:.66rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:.12rem;}
+.faq-info-text{display:block;font-size:.82rem;color:var(--g1);}
+
+/* ── FOOTER ── */
+.footer{padding:clamp(3rem,6vw,4.5rem) 0 2rem;border-top:1px solid var(--line);}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem;}
+.footer-about{font-size:.84rem;color:var(--g1);line-height:1.7;margin-bottom:1.2rem;max-width:160px;}
+.footer-socials{display:flex;gap:.75rem;}
+.social-link{width:38px;height:38px;border-radius:50%;background:rgba(132,241,243,.07);border:1px solid rgba(132,241,243,.18);display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:1rem;transition:var(--tr);}
+.social-link:hover{background:var(--cyan);color:var(--black);transform:translateY(-3px);}
+.footer-col h4{font-family:'AktivGrotesk','Golos Text',system-ui,sans-serif;font-size:.85rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--offwhite);margin-bottom:1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+.footer-col ul li a{font-size:.83rem;color:var(--g1);transition:color .3s;}
+.footer-col ul li a:hover{color:var(--cyan);}
+.footer-bottom{padding-top:1.8rem;border-top:1px solid var(--line);text-align:center;font-size:.78rem;color:var(--g2);}
+
+/* ── BOTÕES GERAIS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.8rem;border-radius:50px;font-family:'Golos Text',system-ui,sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;border:none;transition:var(--tr);text-decoration:none;white-space:nowrap;}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--magenta));color:var(--offwhite);box-shadow:0 8px 24px rgba(238,68,253,.2);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(238,68,253,.35);}
+.btn-ghost{background:transparent;color:var(--offwhite);border:1.5px solid rgba(248,246,242,.2);}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+
+/* ── RESPONSIVO ── */
+@media(max-width:1100px){
+  .hero-inner{grid-template-columns:1fr 340px;gap:2.5rem;}
+  .tech-hero-wrap{grid-template-columns:420px 1fr;}
+  .tech-mascot-col{margin-left:-1rem;}
+  .tech-mascot-img{min-height:480px;}
+}
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .tech-hero-wrap{grid-template-columns:1fr;}
+  .tech-mascot-col{display:none;}
+  .tech-content-col{padding:0;}
+  .tech-svc-cards{grid-template-columns:1fr 1fr;}
+  .models-grid{grid-template-columns:repeat(2,1fr);}
+  .faq-grid{grid-template-columns:1fr;}
+  .faq-contact-aside{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-btn{display:none;}
+  .hamburger{display:flex;}
+  .mobile-menu{display:flex;}
+  .navbar{top:12px;}
+  .calc-wrap{grid-template-columns:1fr;}
+  .tech-svc-cards{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .models-grid{grid-template-columns:1fr;}
+  .faq-contact-aside{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-cta{flex-direction:column;}
+  .hero-cta .btn{width:100%;justify-content:center;}
+  .hero-stats{gap:1.2rem;}
+  .modal-btns{flex-direction:column;}
+  .modal-btn-cancel{text-align:center;}
+}
+@media(max-width:400px){
+  .calc-panel-body{padding:1rem 1.1rem 1.2rem;}
+  .svc-btn{padding:.75rem .85rem;}
+  .num-row{padding:.7rem .85rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+</div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">TECHCODESIGN</a>
+      <ul class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#modelos">Modelos</a></li>
+        <li><a href="#orcamento">Orçamento</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <button class="nav-btn" onclick="navScrollTo('#orcamento')">Solicitar Orçamento</button>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#servicos" class="mob-link">Serviços</a>
+  <a href="#modelos" class="mob-link">Modelos</a>
+  <a href="#orcamento" class="mob-link">Orçamento</a>
+  <a href="#faq" class="mob-link">FAQ</a>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>Agência Digital · Recife – PE</div>
+      <h1 class="hero-title">Sua marca vai ser<br><span class="grad">vista. lembrada.<br>admirada. encontrada.</span></h1>
+      <p class="hero-sub">Criamos sites e identidades visuais que transformam visitantes em clientes. Do briefing à entrega, com dedicação total e resultado garantido.</p>
+      <div class="hero-cta">
+        <a href="#orcamento" class="btn btn-primary"><i class="ri-calculator-line"></i> Calcular Orçamento</a>
+        <a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="btn btn-ghost"><i class="ri-whatsapp-line"></i> Falar no WhatsApp</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-n">150+</span><span class="hero-stat-l">Projetos entregues</span></div>
+        <div class="hero-stat"><span class="hero-stat-n">120+</span><span class="hero-stat-l">Clientes satisfeitos</span></div>
+        <div class="hero-stat"><span class="hero-stat-n">100%</span><span class="hero-stat-l">Dedicação total</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-floater hf-1"></div><div class="hero-floater hf-2"></div>
+      <div class="hcard hcard-1"><div class="hcard-icon"><i class="ri-code-box-line"></i></div><div class="hcard-title">Sites que convertem</div><div class="hcard-desc">Design exclusivo, responsivo e pensado para o seu público desde a primeira dobra.</div><span class="hcard-tag">Personalizado · A partir de 5 seções</span></div>
+      <div class="hcard hcard-2"><div class="hcard-icon"><i class="ri-brush-4-line"></i></div><div class="hcard-title">Identidade que comunica</div><div class="hcard-desc">Logo, manual de marca e paleta criados para diferenciar e construir reconhecimento.</div><span class="hcard-tag">Completo · Entrega em 10–15 dias</span></div>
+      <div class="hcard hcard-3"><div class="hcard-icon"><i class="ri-layout-grid-line"></i></div><div class="hcard-title">Templates prontos</div><div class="hcard-desc">Site modelo adaptado ao seu negócio com entrega em apenas 7 dias úteis.</div><span class="hcard-tag">Rápido · R$ 397 fixo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item">Sites Personalizados <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Identidade Visual <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Sites Modelo <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Logotipos Profissionais <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Manual de Marca <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">UI / UX Design <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Landing Pages <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Branding Completo <span class="ticker-dot">◆</span></span>
+    <span class="ticker-item">Entrega Rápida <span class="ticker-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="tech-section">
+  <div class="tech-hero-wrap">
+    <div class="tech-mascot-col">
+      <div class="mascot-bubble"><span class="bubble-dot"></span><p class="bubble-text">Pronta para transformar sua <strong>presença digital</strong>! 🚀</p></div>
+      <img src="https://drive.google.com/thumbnail?id=18WvKOveBjdcubynzYjcdGiF8k4wDK7MX&sz=w1000" alt="Tech — Assistente da TechCoDesign" class="tech-mascot-img" loading="lazy">
+    </div>
+    <div class="tech-content-col">
+      <div class="tech-eyebrow"><i class="ri-robot-line"></i> Sua parceira digital</div>
+      <h2 class="tech-title">Olá, eu sou a <span class="grad">Tech!</span><br>Sua marca merece <span class="grad">brilhar</span>.</h2>
+      <p class="tech-subtitle">Cuidamos de tudo que faz seu negócio ser encontrado, admirado e lembrado online. De um <em>site que converte</em> a uma <em>identidade que comunica</em> — entregamos com precisão, agilidade e dedicação total.</p>
+      <div class="tech-svc-cards">
+        <div class="tech-svc-card">
+          <div class="tsc-icon-wrap sites"><i class="ri-layout-masonry-line"></i></div>
+          <div class="tsc-name">Desenvolvimento de Sites</div>
+          <div class="tsc-desc">Sites que vendem, engajam e representam sua marca com excelência.</div>
+          <ul class="tsc-items"><li>Sites Modelo — template adaptado</li><li>Sites Personalizados — do zero</li><li>Landing Pages de alta conversão</li><li>WhatsApp, formulários integrados</li><li>Responsivo para todos os devices</li><li>Revisões ilimitadas até aprovação</li></ul>
+          <span class="tsc-tag mag">A partir de 7 dias</span>
+        </div>
+        <div class="tech-svc-card">
+          <div class="tsc-icon-wrap id"><i class="ri-brush-4-line"></i></div>
+          <div class="tsc-name">Identidade Visual</div>
+          <div class="tsc-desc">Uma marca forte começa pelo visual. Criamos identidades que diferenciam.</div>
+          <ul class="tsc-items"><li>Logotipo profissional vetorizado</li><li>Paleta de cores e tipografia</li><li>Manual da Marca completo</li><li>Papelaria empresarial</li><li>Arquivos em todos os formatos</li><li>Revisões ilimitadas até aprovação</li></ul>
+          <span class="tsc-tag">Entrega em 10–15 dias</span>
+        </div>
+      </div>
+      <div class="tech-diffs">
+        <span class="diff-pill"><i class="ri-shield-check-line" style="color:var(--cyan);"></i> Sem custo por revisões</span>
+        <span class="diff-pill"><i class="ri-rocket-line" style="color:var(--magenta);"></i> Entrega ágil e pontual</span>
+        <span class="diff-pill"><i class="ri-whatsapp-line" style="color:#25d366;"></i> Suporte no WhatsApp</span>
+        <span class="diff-pill"><i class="ri-star-smile-line" style="color:var(--cyan);"></i> 150+ projetos entregues</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELOS -->
+<section id="modelos" class="section">
+  <div class="container">
+    <div class="section-header center">
+      <span class="t-label">Templates prontos</span>
+      <h2 class="t-display" style="margin-top:.6rem;">Modelos de <span class="grad">sites</span></h2>
+      <p class="t-body">Templates profissionais por segmento — adaptados com as informações do seu negócio.</p>
+    </div>
+    <div class="models-grid">
+
+      <a href="modelos-contabilidade.html" class="model-card">
+        <span class="model-star"><i class="ri-star-fill"></i></span>
+        <span class="model-badge">Contabilidade</span>
+        <div class="model-cover"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&h=400&fit=crop" alt="Contabilidade" loading="lazy"></div>
+        <div class="model-body"><h3 class="t-title">Contabilidade</h3><p class="t-body-sm">Sites sérios e estratégicos para escritórios contábeis.</p></div>
+        <div class="model-btn"><span>Ver modelos</span><i class="ri-arrow-right-line"></i></div>
+      </a>
+
+      <a href="modelos-advocacia.html" class="model-card">
+        <span class="model-star"><i class="ri-star-fill"></i></span>
+        <span class="model-badge">Advocacia</span>
+        <div class="model-cover"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&h=400&fit=crop" alt="Advocacia" loading="lazy"></div>
+        <div class="model-body"><h3 class="t-title">Advocacia</h3><p class="t-body-sm">Layouts elegantes para escritórios de advocacia.</p></div>
+        <div class="model-btn"><span>Ver modelos</span><i class="ri-arrow-right-line"></i></div>
+      </a>
+
+      <a href="modelos-academia.html" class="model-card">
+        <span class="model-star"><i class="ri-star-fill"></i></span>
+        <span class="model-badge">Academia</span>
+        <div class="model-cover"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=400&fit=crop" alt="Academia" loading="lazy"></div>
+        <div class="model-body"><h3 class="t-title">Academia &amp; Personal</h3><p class="t-body-sm">Designs modernos para academias e personal trainers.</p></div>
+        <div class="model-btn"><span>Ver modelos</span><i class="ri-arrow-right-line"></i></div>
+      </a>
+
+      <a href="modelos-psicologia.html" class="model-card">
+        <span class="model-star"><i class="ri-star-fill"></i></span>
+        <span class="model-badge">Psicologia</span>
+        <div class="model-cover"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&h=400&fit=crop" alt="Psicologia" loading="lazy"></div>
+        <div class="model-body"><h3 class="t-title">Psicologia</h3><p class="t-body-sm">Sites acolhedores e profissionais para psicólogos(as).</p></div>
+        <div class="model-btn"><span>Ver modelos</span><i class="ri-arrow-right-line"></i></div>
+      </a>
+
+      <a href="modelos-nutricionistas.html" class="model-card">
+        <span class="model-star"><i class="ri-star-fill"></i></span>
+        <span class="model-badge">Nutricionista</span>
+        <div class="model-cover"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&h=400&fit=crop" alt="Nutricionista" loading="lazy"></div>
+        <div class="model-body"><h3 class="t-title">Nutricionista</h3><p class="t-body-sm">Modelos frescos e profissionais para nutricionistas.</p></div>
+        <div class="model-btn"><span>Ver modelos</span><i class="ri-arrow-right-line"></i></div>
+      </a>
+
+      <a href="modelos-clinicas.html" class="model-card">
+        <span class="model-star"><i class="ri-star-fill"></i></span>
+        <span class="model-badge">Clínicas</span>
+        <div class="model-cover"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=900&h=400&fit=crop" alt="Clínicas" loading="lazy"></div>
+        <div class="model-body"><h3 class="t-title">Clínicas &amp; Saúde</h3><p class="t-body-sm">Layouts confiáveis para clínicas médicas e odontológicas.</p></div>
+        <div class="model-btn"><span>Ver modelos</span><i class="ri-arrow-right-line"></i></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="orcamento" class="section">
+  <div class="container">
+    <div class="section-header center">
+      <span class="t-label">Precificação instantânea</span>
+      <h2 class="t-display" style="margin-top:.6rem;">Calcule seu <span class="grad">orçamento</span></h2>
+      <p class="t-body">Configure os serviços desejados e veja o total calculado em tempo real.</p>
+    </div>
+    <div class="calc-wrap">
+      <div class="calc-panel">
+        <div class="calc-panel-hd"><i class="ri-cursor-line"></i> Configure seu projeto</div>
+        <div class="calc-panel-body">
+          <div class="grp">
+            <div class="grp-label"><i class="ri-layout-line"></i> Tipo de site</div>
+            <div class="svc-btns">
+              <button class="svc-btn" id="btn-modelo" onclick="selSite('modelo')"><i class="ic ri-layout-grid-line"></i><div class="svc-text"><span class="svc-name">Site Modelo</span><span class="svc-desc">Template profissional adaptado · R$ 397,00 fixo</span></div><span class="chk"></span></button>
+              <button class="svc-btn" id="btn-personalizado" onclick="selSite('personalizado')"><i class="ic ri-code-box-line"></i><div class="svc-text"><span class="svc-name">Site Personalizado</span><span class="svc-desc">Design exclusivo · Mínimo de 5 seções</span></div><span class="chk"></span></button>
+            </div>
+          </div>
+          <div class="grp calc-hidden" id="grp-secoes">
+            <div class="grp-label"><i class="ri-stack-line"></i> Seções da home</div>
+            <div class="num-row"><i class="ic ri-layout-masonry-line"></i><div class="num-txt"><span class="num-name">Quantidade de seções</span><span class="num-desc">Mínimo 5 · R$ 111,00 por seção</span></div><div class="num-ctrl"><button class="nbtn" onclick="adjSec(-1)" aria-label="Diminuir">−</button><span class="nval" id="val-sec">5</span><button class="nbtn" onclick="adjSec(1)" aria-label="Aumentar">+</button></div></div>
+            <div class="num-row"><i class="ic ri-pages-line"></i><div class="num-txt"><span class="num-name"><span class="tooltip-wrap" tabindex="0">Páginas internas<span class="tooltip-icon">?</span><span class="tooltip-box">Página que fica <strong>por trás de um botão</strong> — detalhe de post, ficha de serviço, "Sobre Nós" separada etc.</span></span></span><span class="num-desc">Cada página interna + R$ 30,00</span></div><div class="num-ctrl"><button class="nbtn" onclick="adjSub(-1)" aria-label="Diminuir">−</button><span class="nval" id="val-sub">0</span><button class="nbtn" onclick="adjSub(1)" aria-label="Aumentar">+</button></div></div>
+            <div class="nota-edu-inline calc-hidden" id="nota-edu"><i class="ri-information-line"></i><span>Segmento educacional: <strong>+ R$ 50,00 por seção extra</strong> (acima das 5 mínimas).</span></div>
+          </div>
+          <div class="grp calc-hidden" id="grp-sub-modelo">
+            <div class="grp-label"><i class="ri-pages-line"></i> Páginas internas</div>
+            <div class="num-row"><i class="ic ri-pages-line"></i><div class="num-txt"><span class="num-name"><span class="tooltip-wrap" tabindex="0">Páginas internas<span class="tooltip-icon">?</span><span class="tooltip-box">Página que fica <strong>por trás de um botão</strong> — detalhe de post, ficha de serviço etc.</span></span></span><span class="num-desc">Cada página interna + R$ 30,00</span></div><div class="num-ctrl"><button class="nbtn" onclick="adjSubMod(-1)" aria-label="Diminuir">−</button><span class="nval" id="val-sub-mod">0</span><button class="nbtn" onclick="adjSubMod(1)" aria-label="Aumentar">+</button></div></div>
+          </div>
+          <div class="grp">
+            <div class="grp-label"><i class="ri-palette-line"></i> Identidade Visual (opcional)</div>
+            <div class="svc-btns"><button class="svc-btn" id="btn-id" onclick="toggleId()"><i class="ic ri-brush-4-line"></i><div class="svc-text"><span class="svc-name">Identidade Visual</span><span class="svc-desc">Logo + Paleta + Manual + Papelaria · R$ 157,00 fixo</span></div><span class="chk"></span></button></div>
+          </div>
+          <div class="grp">
+            <div class="grp-label"><i class="ri-building-line"></i> Segmento do negócio</div>
+            <select id="nicho-sel" class="nicho-sel" onchange="recalc()">
+              <option value="">Selecione seu segmento…</option>
+              <option value="edu">Educação / Cursos</option><option value="edu">Institucional / ONG</option>
+              <option value="std">Contabilidade</option><option value="std">Advocacia</option>
+              <option value="std">Academia / Personal Trainer</option><option value="std">Psicologia</option>
+              <option value="std">Nutricionista</option><option value="std">Clínica Médica / Odontológica</option>
+              <option value="std">Estética / Beleza</option><option value="std">Restaurante / Alimentação</option>
+              <option value="std">Imobiliária / Corretor</option><option value="std">Tecnologia / Startup</option>
+              <option value="std">Varejo / E-commerce</option><option value="std">Outro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="calc-panel">
+        <div class="calc-panel-hd"><i class="ri-calculator-line"></i> Resultado do orçamento</div>
+        <div class="calc-panel-body">
+          <div class="result-inner">
+            <div class="disp">
+              <div class="disp-lbl">Composição do valor</div>
+              <div id="disp-items"><div class="disp-empty" id="disp-empty"><i class="ri-hand-coin-line"></i> Selecione um serviço ao lado.</div></div>
+              <div id="disp-total-wrap" class="calc-hidden"><div class="cdiv"></div><div class="total-row"><span class="total-lbl">Total estimado</span><span class="total-val" id="total-val">R$ 0</span></div><div class="parcel">Parcelável em até 12× no cartão</div></div>
+            </div>
+            <div class="cpill info calc-hidden" id="pill-prazo"><i class="ri-timer-flash-line"></i><span>Prazo estimado: <strong id="prazo-txt"></strong></span></div>
+            <div class="cpill combo calc-hidden" id="pill-combo"><i class="ri-gift-line"></i><span><strong>Combo Site + Identidade!</strong> Valores somados automaticamente.</span></div>
+            <div class="cpill warn calc-hidden" id="pill-edu"><i class="ri-information-line"></i><span><strong>Segmento educacional:</strong> <span class="cw">+ R$ 50,00 por seção extra aplicado.</span></span></div>
+            <div class="cpill warn calc-hidden" id="pill-sub"><i class="ri-pages-line"></i><span><strong>Páginas internas:</strong> <span class="cw">+ R$ 30,00 cada.</span></span></div>
+            <div class="nota-bot-calc"><i class="ri-information-line"></i>Valores são <strong style="color:var(--offwhite);">estimativas de referência</strong>. Orçamento final confirmado em até 24h.</div>
+            <button class="btn-wa" id="btn-wa-calc" onclick="enviarWA()" disabled><i class="ri-whatsapp-line"></i> Enviar orçamento pelo WhatsApp</button>
+            <a href="politica-reembolso.html" target="_blank" class="btn-acordo" style="text-decoration:none;"><i class="ri-file-list-3-line"></i> Política de Reembolso e Cancelamento</a>
+            <button class="btn-acordo" onclick="abrirModal()"><i class="ri-file-text-line"></i> Tenho um orçamento em mente — fazer proposta</button>
+            <p class="btn-hint-calc"><i class="ri-shield-check-line"></i> Sem compromisso · Resposta rápida</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL PROPOSTA -->
+<div class="modal-overlay" id="modalAcordo">
+  <div class="modal-box">
+    <button class="modal-close" onclick="fecharModal()" aria-label="Fechar"><i class="ri-close-line"></i></button>
+    <div class="modal-title"><i class="ri-file-text-line"></i> Proposta de orçamento</div>
+    <p class="modal-sub">Já tem um valor em mente? Envie sua proposta — entraremos em acordo juntos. <strong>O valor final será combinado com a equipe.</strong></p>
+    <div class="modal-nota"><i class="ri-information-line"></i><span>O valor indicado é apenas sua referência. A proposta sai com <strong>R$ 0,00</strong> — ajustado conforme alinhamento.</span></div>
+    <div class="m-field"><i class="fi ri-user-3-line"></i><input type="text" id="mNome" class="m-input" placeholder="Seu nome completo"></div>
+    <div class="m-field"><i class="fi ri-whatsapp-line"></i><input type="tel" id="mTel" class="m-input" placeholder="WhatsApp com DDD"></div>
+    <div class="m-field"><i class="fi ri-service-line"></i><select id="mServico" class="m-input" style="padding-left:2.5rem;appearance:none;"><option value="">Qual serviço você precisa?</option><option>Site Modelo</option><option>Site Personalizado</option><option>Identidade Visual</option><option>Site + Identidade Visual</option><option>Ainda não sei — quero conversar</option></select></div>
+    <div class="m-field"><i class="fi ri-money-dollar-circle-line"></i><input type="text" id="mValor" class="m-input" placeholder="Valor que você tem em mente (ex: R$ 500)"></div>
+    <div class="m-field" style="position:relative;"><i class="fi ri-chat-3-line" style="top:1rem;transform:none;"></i><textarea id="mMsg" class="m-input m-textarea" placeholder="Conte um pouco sobre o projeto (opcional)"></textarea></div>
+    <div class="modal-btns">
+      <button class="modal-btn-cancel" onclick="fecharModal()">Cancelar</button>
+      <button class="modal-btn-send" id="modal-btn-send" onclick="enviarProposta()" disabled><i class="ri-whatsapp-line"></i> Enviar proposta</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="section-header center">
+      <span class="t-label">Dúvidas</span>
+      <h2 class="t-display" style="margin-top:.6rem;">Perguntas <span class="grad">frequentes</span></h2>
+      <p class="t-body">Tudo que você precisa saber antes de solicitar seu orçamento.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-list">
+        <div class="faq-card" onclick="toggleFaq(this)"><div class="faq-q"><div class="faq-q-ic ic-1"><i class="ri-price-tag-3-line"></i></div><span class="faq-q-txt">Os valores da calculadora são definitivos?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Os valores mostrados são <strong>preços de referência</strong>. O orçamento final pode variar conforme complexidade. Nossa equipe confirma em até <strong>24h</strong>.</p></div></div>
+        <div class="faq-card" onclick="toggleFaq(this)"><div class="faq-q"><div class="faq-q-ic ic-2"><i class="ri-timer-flash-line"></i></div><span class="faq-q-txt">Qual o prazo de entrega?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sites Modelo em <strong>7 dias</strong>. Identidade Visual em <strong>10–15 dias</strong>. Sites Personalizados entre <strong>20 e 45 dias</strong>. Prazos após aprovação do briefing e pagamento inicial.</p></div></div>
+        <div class="faq-card" onclick="toggleFaq(this)"><div class="faq-q"><div class="faq-q-ic ic-3"><i class="ri-bank-card-line"></i></div><span class="faq-q-txt">Como funciona o pagamento?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Aceitamos <strong>PIX, transferência e cartão em até 12×</strong>. Dividimos em duas partes: <strong>50% na aprovação</strong> e <strong>50% na entrega final</strong>.</p></div></div>
+        <div class="faq-card" onclick="toggleFaq(this)"><div class="faq-q"><div class="faq-q-ic ic-4"><i class="ri-refresh-line"></i></div><span class="faq-q-txt">Posso pedir alterações durante o projeto?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim! Oferecemos <strong>revisões ilimitadas</strong> dentro do escopo acordado, sem custo adicional, até você aprovar com 100% de satisfação.</p></div></div>
+        <div class="faq-card" onclick="toggleFaq(this)"><div class="faq-q"><div class="faq-q-ic ic-5"><i class="ri-customer-service-2-line"></i></div><span class="faq-q-txt">Há suporte após a entrega?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim! Todo projeto inclui <strong>suporte pós-entrega</strong> para ajustes técnicos. Também oferecemos planos de manutenção mensal.</p></div></div>
+        <div class="faq-card" onclick="toggleFaq(this)"><div class="faq-q"><div class="faq-q-ic ic-6"><i class="ri-image-line"></i></div><span class="faq-q-txt">Preciso fornecer imagens e textos?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Para Sites Modelo usamos banco de imagens gratuito. Para Sites Personalizados orientamos sobre o material — e podemos criar os textos se precisar.</p></div></div>
+      </div>
+      <div class="faq-contact-aside">
+        <div class="faq-aside-card">
+          <div class="faq-aside-icon"><i class="ri-whatsapp-line"></i></div>
+          <h3 class="t-title">Ainda tem dúvidas?</h3>
+          <p class="t-body-sm">Fale diretamente com nossa equipe. Respondemos rápido e sem enrolação.</p>
+          <a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1.2rem;"><i class="ri-whatsapp-line"></i> Chamar no WhatsApp</a>
+        </div>
+        <div class="faq-aside-info">
+          <div class="faq-info-item"><div class="faq-info-icon"><i class="ri-time-line"></i></div><div><span class="faq-info-label">Horário</span><span class="faq-info-text">Segunda a Sexta · 9h às 18h</span></div></div>
+          <div class="faq-info-item"><div class="faq-info-icon"><i class="ri-map-pin-line"></i></div><div><span class="faq-info-label">Localização</span><span class="faq-info-text">Recife – PE · Atendimento online</span></div></div>
+          <div class="faq-info-item"><div class="faq-info-icon"><i class="ri-mail-line"></i></div><div><span class="faq-info-label">E-mail</span><span class="faq-info-text">contato@techcodesign.com</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="https://drive.google.com/thumbnail?id=1gahc9gkIUbYUXFwGSFskGRKuX6B1rId0&sz=w1000" alt="TechCoDesign" style="max-width:150px;margin-bottom:.5rem;" loading="lazy">
+        <p class="footer-about">Programamos experiências<br>&amp; pixelamos soluções.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><i class="ri-instagram-fill"></i></a>
+          <a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp"><i class="ri-whatsapp-fill"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Navegação</h4><ul><li><a href="#servicos">Serviços</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#orcamento">Orçamento</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Serviços</h4><ul><li><a href="#servicos">Sites Modelo</a></li><li><a href="#servicos">Sites Personalizados</a></li><li><a href="#servicos">Identidade Visual</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="mailto:contato@techcodesign.com">contato@techcodesign.com</a></li><li><a href="tel:+5581996273630">(81) 9 9627-3630</a></li><li><a href="#">Recife – PE</a></li><li><a href="#">Seg–Sex · 9h–18h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 TechCoDesign. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  /* TICKER */
+  var track=document.getElementById('tickerTrack');
+  if(track) track.innerHTML+=track.innerHTML;
+
+  /* CURSOR */
+  var dot=document.querySelector('.cursor-dot'),ring=document.querySelector('.cursor-ring');
+  if(dot&&ring&&window.matchMedia('(pointer:fine)').matches){
+    var mx=0,my=0,rx=0,ry=0,started=false;
+    document.addEventListener('mousemove',function(e){
+      if(!started){dot.style.display='block';ring.style.display='block';started=true;}
+      mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';
+    });
+    (function anim(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+    document.querySelectorAll('a,button,.model-card,.svc-btn').forEach(function(el){
+      el.addEventListener('mouseenter',function(){ring.classList.add('big');});
+      el.addEventListener('mouseleave',function(){ring.classList.remove('big');});
+    });
+  }
+
+  /* NAVBAR */
+  var navbar=document.getElementById('navbar');
+  window.addEventListener('scroll',function(){navbar.classList.toggle('scrolled',window.scrollY>60);},{passive:true});
+
+  /* HAMBURGER */
+  var ham=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+  if(ham&&mm){
+    ham.addEventListener('click',function(){
+      var open=mm.classList.toggle('open');
+      ham.classList.toggle('open',open);
+      ham.setAttribute('aria-expanded',String(open));
+      document.body.style.overflow=open?'hidden':'';
+    });
+    mm.querySelectorAll('a.mob-link').forEach(function(a){
+      a.addEventListener('click',function(){mm.classList.remove('open');ham.classList.remove('open');ham.setAttribute('aria-expanded','false');document.body.style.overflow='';});
+    });
+  }
+
+  /* SMOOTH SCROLL */
+  function navScrollTo(sel){var el=document.querySelector(sel);if(el){el.scrollIntoView({behavior:'smooth'});}}
+  window.navScrollTo=navScrollTo;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;e.preventDefault();navScrollTo(h);});
+  });
+
+  /* MODEL CARDS — teclado */
+  document.querySelectorAll('.model-card[tabindex]').forEach(function(c){
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});
+  });
+
+  /* FAQ */
+  window.toggleFaq=function(card){
+    var o=card.classList.contains('open');
+    document.querySelectorAll('.faq-card.open').forEach(function(c){c.classList.remove('open');});
+    if(!o)card.classList.add('open');
+  };
+
+  /* CALCULADORA */
+  var PREC_SEC=111,PREC_SUB=30,PREC_EDU=50,PREC_MOD=397,PREC_ID=157,MIN_SEC=5;
+  var siteType=null,secoes=5,subPag=0,subMod=0,idVisual=false;
+
+  function fmt(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function isEdu(){var s=document.getElementById('nicho-sel');return s?s.value==='edu':false;}
+  function show(id){var e=document.getElementById(id);if(e)e.classList.remove('calc-hidden');}
+  function hide(id){var e=document.getElementById(id);if(e)e.classList.add('calc-hidden');}
+  function cond(id,c){c?show(id):hide(id);}
+
+  window.selSite=function(t){
+    siteType=(siteType===t)?null:t;
+    document.getElementById('btn-modelo').classList.toggle('sel',siteType==='modelo');
+    document.getElementById('btn-personalizado').classList.toggle('sel',siteType==='personalizado');
+    cond('grp-secoes',siteType==='personalizado');
+    cond('grp-sub-modelo',siteType==='modelo');
+    if(siteType!=='personalizado'){secoes=5;subPag=0;document.getElementById('val-sec').textContent=5;document.getElementById('val-sub').textContent=0;}
+    if(siteType!=='modelo'){subMod=0;document.getElementById('val-sub-mod').textContent=0;}
+    recalc();
+  };
+  window.toggleId=function(){idVisual=!idVisual;document.getElementById('btn-id').classList.toggle('sel',idVisual);recalc();};
+  window.adjSec=function(d){secoes=Math.max(MIN_SEC,secoes+d);document.getElementById('val-sec').textContent=secoes;recalc();};
+  window.adjSub=function(d){subPag=Math.max(0,subPag+d);document.getElementById('val-sub').textContent=subPag;recalc();};
+  window.adjSubMod=function(d){subMod=Math.max(0,subMod+d);document.getElementById('val-sub-mod').textContent=subMod;recalc();};
+
+  function buildItems(){
+    var edu=isEdu(),secExtra=siteType==='personalizado'?Math.max(0,secoes-MIN_SEC):0;
+    var items=[],total=0,prazos=[];
+    if(siteType==='modelo'){
+      items.push({nm:'Site Modelo (fixo)',vl:PREC_MOD});total+=PREC_MOD;
+      if(subMod>0){var vSM=subMod*PREC_SUB;items.push({nm:'Páginas internas (×'+subMod+')',vl:vSM});total+=vSM;}
+      prazos.push('7 dias úteis');
+    }
+    if(siteType==='personalizado'){
+      var vS=secoes*PREC_SEC;items.push({nm:'Site Personalizado ('+secoes+' seções × R$ 111)',vl:vS});total+=vS;
+      if(edu&&secExtra>0){var vE=secExtra*PREC_EDU;items.push({nm:'Adicional educacional (×'+secExtra+' seções)',vl:vE});total+=vE;}
+      if(subPag>0){var vSP=subPag*PREC_SUB;items.push({nm:'Páginas internas (×'+subPag+')',vl:vSP});total+=vSP;}
+      prazos.push('20–45 dias úteis');
+    }
+    if(idVisual){items.push({nm:'Identidade Visual (fixo)',vl:PREC_ID});total+=PREC_ID;prazos.push('10–15 dias (ID)');}
+    return{items:items,total:total,prazos:prazos,secExtra:secExtra,edu:edu};
+  }
+
+  function recalc(){
+    var d=buildItems();
+    var hasSub=(siteType==='personalizado'&&subPag>0)||(siteType==='modelo'&&subMod>0);
+    cond('nota-edu',siteType==='personalizado'&&d.edu);
+    cond('pill-edu',siteType==='personalizado'&&d.edu&&d.secExtra>0);
+    var di=document.getElementById('disp-items');
+    di.querySelectorAll('.line-item').forEach(function(e){e.remove();});
+    if(d.items.length===0){
+      show('disp-empty');hide('disp-total-wrap');hide('pill-prazo');hide('pill-combo');hide('pill-sub');
+      document.getElementById('btn-wa-calc').disabled=true;return;
+    }
+    hide('disp-empty');
+    d.items.forEach(function(it){
+      var r=document.createElement('div');r.className='line-item';
+      r.innerHTML='<span class="line-nm">'+it.nm+'</span><span class="line-vl">'+fmt(it.vl)+'</span>';
+      di.appendChild(r);
+    });
+    show('disp-total-wrap');
+    document.getElementById('total-val').textContent=fmt(d.total);
+    show('pill-prazo');document.getElementById('prazo-txt').textContent=d.prazos.join(' / ');
+    cond('pill-combo',siteType!==null&&idVisual);
+    cond('pill-sub',hasSub);
+    document.getElementById('btn-wa-calc').disabled=false;
+  }
+
+  window.enviarWA=function(){
+    var d=buildItems();
+    var nichoEl=document.getElementById('nicho-sel');
+    var nicho=(nichoEl&&nichoEl.selectedIndex>0)?nichoEl.options[nichoEl.selectedIndex].text:'';
+    var lines=d.items.map(function(it){return '• '+it.nm+': '+fmt(it.vl);});
+    var msg='*💻 Orçamento — TechCoDesign*'
+      +(nicho?'%0A*Segmento:* '+encodeURIComponent(nicho):'')
+      +'%0A%0A*Composição:%0A'+lines.map(function(l){return encodeURIComponent(l);}).join('%0A')
+      +'%0A%0A*Total estimado: '+encodeURIComponent(fmt(d.total))+'*'
+      +'%0A%0A_Aguardo confirmação da equipe. Obrigado!_';
+    window.open('https://wa.me/5581996273630?text='+msg,'_blank');
+  };
+
+  /* MODAL */
+  window.abrirModal=function(){document.getElementById('modalAcordo').classList.add('open');document.body.style.overflow='hidden';};
+  window.fecharModal=function(){document.getElementById('modalAcordo').classList.remove('open');document.body.style.overflow='';};
+  document.getElementById('modalAcordo').addEventListener('click',function(e){if(e.target===this)fecharModal();});
+
+  ['mNome','mTel'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.addEventListener('input',function(){
+      var n=document.getElementById('mNome').value.trim();
+      var t=document.getElementById('mTel').value.trim();
+      document.getElementById('modal-btn-send').disabled=!(n&&t);
+    });
+  });
+
+  window.enviarProposta=function(){
+    var nome=document.getElementById('mNome').value.trim();
+    var tel=document.getElementById('mTel').value.trim();
+    var svcEl=document.getElementById('mServico');
+    var servico=svcEl&&svcEl.selectedIndex>0?svcEl.options[svcEl.selectedIndex].text:'A definir';
+    var valor=document.getElementById('mValor').value.trim();
+    var msg=document.getElementById('mMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var texto='*💼 Proposta de Orçamento — TechCoDesign*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +'%0A*Serviço:* '+encodeURIComponent(servico)
+      +(valor?'%0A*Valor em mente:* '+encodeURIComponent(valor):'')
+      +'%0A%0A*Valor na proposta:* R$ 0,00 — a definir em acordo'
+      +(msg?'%0A%0A*Sobre o projeto:* '+encodeURIComponent(msg):'')
+      +'%0A%0A_Aguardo contato para alinharmos os detalhes. Obrigado!_';
+    window.open('https://wa.me/5581996273630?text='+texto,'_blank');
+    fecharModal();
+  };
+
+})();
+</script>
+</body>
+</html>

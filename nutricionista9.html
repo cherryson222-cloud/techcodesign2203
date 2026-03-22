@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Beatriz Alves | Nutricionista — NutriLeveza · Recife PE</title>
+<meta name="description" content="Nutricionista especialista em emagrecimento saudável e reeducação alimentar. Sem dietas restritivas. Presencial em Recife e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --green:#2d8a4e;
+  --green-light:#e8f5ec;
+  --green-mid:#4aab6a;
+  --lime:#a8d5b5;
+  --cream:#f7faf8;
+  --dark:#1a2e22;
+  --gray:#5a7a65;
+  --border:#c8e0d0;
+  --white:#fff;
+  --shadow:0 8px 40px rgba(26,46,34,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+
+.btn-voltar{position:fixed;top:20px;left:20px;z-index:9999;background:var(--green);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(45,138,78,.35);transition:background .3s;}
+.btn-voltar:hover{background:#236b3c;}
+
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;transition:.4s;}
+nav.scrolled{background:rgba(247,250,248,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(26,46,34,.07);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;}
+.nav-logo-text{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:500;color:var(--dark);}
+.nav-logo-text span{color:var(--green);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:.87rem;font-weight:500;color:var(--gray);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--green);}
+.nav-btn{background:var(--green);color:#fff;padding:11px 26px;border-radius:50px;font-size:.85rem;font-weight:600;text-decoration:none;transition:.3s;}
+.nav-btn:hover{background:#236b3c;}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.ham span{width:22px;height:2.5px;background:var(--dark);border-radius:2px;display:block;transition:.3s;}
+.mob{display:none;position:fixed;inset:0;background:var(--cream);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mob.open{display:flex;}
+.mob a{font-family:'Fraunces',serif;font-size:1.8rem;color:var(--dark);text-decoration:none;transition:color .3s;}
+.mob a:hover{color:var(--green);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark);}
+
+/* TICKER */
+.ticker-wrap{background:var(--green);overflow:hidden;padding:12px 0;}
+.ticker-track{display:flex;gap:0;animation:tick 28s linear infinite;width:max-content;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker-item{white-space:nowrap;padding:0 32px;font-size:.82rem;font-weight:600;color:#fff;letter-spacing:.06em;text-transform:uppercase;}
+.ticker-sep{color:var(--lime);margin-left:32px;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 6% 80px;gap:60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:var(--green-light);filter:blur(60px);opacity:.8;pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);border:1px solid var(--border);padding:7px 16px;border-radius:50px;font-size:.78rem;font-weight:600;color:var(--green);letter-spacing:.08em;margin-bottom:24px;}
+.hero-title{font-family:'Fraunces',serif;font-size:clamp(2.6rem,5vw,4rem);font-weight:500;line-height:1.1;color:var(--dark);margin-bottom:20px;}
+.hero-title em{font-style:italic;color:var(--green);}
+.hero-sub{font-size:1rem;font-weight:300;color:var(--gray);line-height:1.85;max-width:440px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+.btn-green{background:var(--green);color:#fff;padding:15px 32px;border-radius:50px;font-size:.92rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-green:hover{background:#236b3c;transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--green);border:2px solid var(--green);padding:15px 32px;border-radius:50px;font-size:.92rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:.3s;}
+.btn-outline:hover{background:var(--green);color:#fff;}
+.hero-trust{display:flex;gap:24px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--gray);font-weight:500;}
+.trust-item i{color:var(--green);}
+.hero-img{position:relative;display:flex;justify-content:center;}
+.hero-img-main{width:100%;max-width:440px;border-radius:40px 8px 40px 8px;overflow:hidden;box-shadow:var(--shadow);}
+.hero-img-main img{width:100%;height:560px;object-fit:cover;display:block;}
+.hero-float{position:absolute;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 8px 30px rgba(26,46,34,.12);}
+.hero-float-1{bottom:40px;left:-24px;display:flex;align-items:center;gap:12px;}
+.hero-float-1 i{font-size:1.4rem;color:var(--green);}
+.hero-float-1 strong{display:block;font-size:.9rem;color:var(--dark);}
+.hero-float-1 span{font-size:.75rem;color:var(--gray);}
+.hero-float-2{top:60px;right:-16px;text-align:center;}
+.hero-float-2 strong{display:block;font-family:'Fraunces',serif;font-size:1.8rem;color:var(--green);}
+.hero-float-2 span{font-size:.75rem;color:var(--gray);}
+
+/* COMO TRABALHO */
+.como{background:var(--dark);padding:80px 6%;}
+.como-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.como-item{text-align:center;padding:0 12px;}
+.como-icon{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(168,213,181,.3);display:flex;align-items:center;justify-content:center;color:var(--lime);font-size:1.3rem;margin:0 auto 16px;}
+.como-item h4{font-family:'Fraunces',serif;font-size:1rem;color:#fff;margin-bottom:8px;}
+.como-item p{font-size:.84rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.7;}
+
+/* SEÇÕES GENÉRICAS */
+section{padding:100px 6%;}
+.sec-inner{max-width:1100px;margin:0 auto;}
+.sec-tag{font-size:.72rem;font-weight:700;color:var(--green);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;}
+.sec-h{font-family:'Fraunces',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:500;line-height:1.2;color:var(--dark);margin-bottom:16px;}
+.sec-h em{font-style:italic;color:var(--green);}
+.sec-sub{font-size:.97rem;font-weight:300;color:var(--gray);line-height:1.8;}
+.center{text-align:center;}
+.center .sec-sub{max-width:560px;margin:0 auto 56px;}
+.bg-white{background:var(--white);}
+.bg-light{background:var(--cream);}
+
+/* SOBRE */
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.sobre-img-wrap{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);}
+.sobre-img-wrap img{width:100%;height:520px;object-fit:cover;display:block;}
+.creds{margin:24px 0;display:flex;flex-direction:column;gap:12px;}
+.cred{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--gray);}
+.cred i{color:var(--green);font-size:1rem;flex-shrink:0;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+.chip{background:var(--green-light);color:var(--green);border:1px solid var(--border);border-radius:50px;padding:.3rem .9rem;font-size:.78rem;font-weight:600;}
+
+/* ESPECIALIDADES */
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:56px;}
+.spec-card{background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:28px;transition:.3s;}
+.spec-card:hover{border-color:var(--green);box-shadow:0 12px 40px rgba(45,138,78,.1);transform:translateY(-4px);}
+.spec-icon{width:48px;height:48px;background:var(--green-light);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1.2rem;margin-bottom:16px;}
+.spec-card h4{font-size:.95rem;font-weight:700;margin-bottom:8px;}
+.spec-card p{font-size:.84rem;color:var(--gray);line-height:1.6;}
+
+/* PLANOS */
+.planos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.plano{border:1.5px solid var(--border);border-radius:20px;padding:36px 28px;transition:.3s;position:relative;}
+.plano.destaque{border-color:var(--green);background:var(--green);color:#fff;}
+.plano-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;font-size:.72rem;font-weight:700;padding:5px 16px;border-radius:50px;letter-spacing:.1em;white-space:nowrap;}
+.plano-nome{font-size:.8rem;font-weight:700;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;}
+.plano.destaque .plano-nome{color:var(--lime);}
+.plano-preco{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:500;color:var(--dark);margin-bottom:4px;}
+.plano.destaque .plano-preco{color:#fff;}
+.plano-per{font-size:.82rem;color:var(--gray);margin-bottom:24px;}
+.plano.destaque .plano-per{color:rgba(255,255,255,.7);}
+.plano-feats{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.plano-feats li{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--gray);}
+.plano.destaque .plano-feats li{color:rgba(255,255,255,.85);}
+.plano-feats i{color:var(--green);flex-shrink:0;}
+.plano.destaque .plano-feats i{color:var(--lime);}
+.btn-plano{display:block;text-align:center;padding:13px 20px;border-radius:50px;font-size:.88rem;font-weight:600;text-decoration:none;transition:.3s;background:var(--green-light);color:var(--green);}
+.btn-plano:hover{background:var(--green);color:#fff;}
+.plano.destaque .btn-plano{background:#fff;color:var(--green);}
+.plano.destaque .btn-plano:hover{background:var(--dark);color:#fff;}
+
+/* DEPOIMENTOS */
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.dcard{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:28px;}
+.dcard-stars{color:var(--green);font-size:.82rem;margin-bottom:14px;}
+.dcard-text{font-size:.9rem;color:var(--gray);line-height:1.8;font-style:italic;margin-bottom:18px;}
+.dcard-name{font-size:.88rem;font-weight:700;color:var(--dark);}
+.dcard-info{font-size:.75rem;color:var(--gray);}
+
+/* FAQ */
+.faq-list{max-width:740px;margin:48px auto 0;display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);}
+.faq-q{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;font-size:.93rem;color:var(--dark);user-select:none;}
+.faq-q:hover{background:var(--green-light);}
+.faq-q i{color:var(--green);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 24px 20px;font-size:.9rem;color:var(--gray);line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+
+/* CONTATO */
+.contato-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start;margin-top:56px;}
+.ci-item{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.ci-icon{width:40px;height:40px;background:var(--green-light);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--green);flex-shrink:0;}
+.ci-label{font-size:.75rem;font-weight:700;color:var(--dark);display:block;letter-spacing:.05em;text-transform:uppercase;}
+.ci-text{font-size:.88rem;color:var(--gray);}
+.form-box{background:var(--white);border-radius:20px;padding:40px;box-shadow:var(--shadow);}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.fg label{font-size:.75rem;font-weight:700;color:var(--dark);letter-spacing:.06em;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:'Outfit',sans-serif;font-size:.93rem;color:var(--dark);background:var(--cream);transition:border .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--green);}
+.fg textarea{resize:vertical;min-height:90px;}
+.btn-wpp{width:100%;background:#25d366;color:#fff;padding:15px;border-radius:50px;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.3s;margin-top:8px;}
+.btn-wpp:hover{background:#1da851;}
+
+footer{background:var(--dark);padding:64px 6% 28px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.foot-brand p{font-size:.88rem;color:rgba(255,255,255,.4);line-height:1.8;margin-top:14px;max-width:240px;}
+.foot-col h5{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col ul a{font-size:.88rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s;}
+.foot-col ul a:hover{color:var(--green-mid);}
+.foot-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-bot p{font-size:.78rem;color:rgba(255,255,255,.3);}
+.soc-row{display:flex;gap:10px;}
+.soc-a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);text-decoration:none;transition:.3s;}
+.soc-a:hover{background:var(--green);border-color:var(--green);color:#fff;}
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;text-align:center;}
+  .hero-sub{max-width:100%;}
+  .hero-btns{justify-content:center;}
+  .hero-trust{justify-content:center;}
+  .hero-img{display:none;}
+  .sobre-grid{grid-template-columns:1fr;}
+  .sobre-img-wrap{display:none;}
+  .como-inner{grid-template-columns:1fr 1fr;}
+  .planos-grid{grid-template-columns:1fr 1fr;}
+  .contato-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-btn{display:none;}
+  .ham{display:flex;}
+  .depoi-grid{grid-template-columns:1fr;}
+  .planos-grid{grid-template-columns:1fr;}
+  .como-inner{grid-template-columns:1fr;}
+  .spec-grid{grid-template-columns:1fr 1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .foot-bot{flex-direction:column;text-align:center;}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column;align-items:center;}
+  .spec-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<a href="javascript:history.back()" class="btn-voltar" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+<nav id="nav" aria-label="Navegação principal">
+  <a href="#" class="nav-logo"><div class="nav-logo-icon"><i class="ri-leaf-line"></i></div><div class="nav-logo-text">Nutri<span>Leveza</span></div></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-btn">Agendar Consulta</a>
+  <button class="ham" id="ham" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob" id="mob" role="dialog" aria-label="Menu mobile">
+  <button class="mob-close" id="mob-close" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#sobre" onclick="cM()">Sobre</a>
+  <a href="#especialidades" onclick="cM()">Especialidades</a>
+  <a href="#planos" onclick="cM()">Planos</a>
+  <a href="#depoimentos" onclick="cM()">Depoimentos</a>
+  <a href="#contato" onclick="cM()">Agendar</a>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item">Emagrecimento Saudável <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Reeducação Alimentar <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Sem Dietas Restritivas <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Atendimento Online <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Saúde Feminina <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Nutrição Funcional <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Resultados Reais <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Emagrecimento Saudável <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Reeducação Alimentar <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Sem Dietas Restritivas <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Atendimento Online <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Saúde Feminina <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Nutrição Funcional <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Resultados Reais <span class="ticker-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <div class="hero-content">
+    <div class="hero-tag"><i class="ri-leaf-line"></i> Nutricionista · CRN 1/23456 · Recife – PE</div>
+    <h1 class="hero-title">Emagreça com<br><em>leveza e ciência</em>,<br>sem abrir mão do prazer.</h1>
+    <p class="hero-sub">Consultoria nutricional personalizada para quem quer resultados reais sem dietas restritivas. Presencial em Recife ou online para todo o Brasil.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-green"><i class="ri-calendar-line"></i> Agendar Consulta</a>
+      <a href="#sobre" class="btn-outline"><i class="ri-arrow-down-line"></i> Conheça meu trabalho</a>
+    </div>
+    <div class="hero-trust">
+      <span class="trust-item"><i class="ri-check-line"></i> CRN Ativo</span>
+      <span class="trust-item"><i class="ri-check-line"></i> Online e presencial</span>
+      <span class="trust-item"><i class="ri-check-line"></i> +500 pacientes</span>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-main">
+      <img src="https://images.unsplash.com/photo-1559181567-c3190ca9d5db?w=800&h=1000&fit=crop&auto=format" alt="Dra. Beatriz Alves — Nutricionista" loading="eager">
+    </div>
+    <div class="hero-float hero-float-1"><i class="ri-award-line"></i><div><strong>CRN 1/23456</strong><span>Registro ativo</span></div></div>
+    <div class="hero-float hero-float-2"><strong>500+</strong><span>Pacientes<br>atendidos</span></div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<div class="como">
+  <div class="como-inner">
+    <div class="como-item"><div class="como-icon"><i class="ri-calendar-check-line"></i></div><h4>Consulta Inicial</h4><p>Avaliação completa do seu histórico e objetivos alimentares.</p></div>
+    <div class="como-item"><div class="como-icon"><i class="ri-file-list-3-line"></i></div><h4>Plano Personalizado</h4><p>Cardápio e estratégias adaptados ao seu ritmo de vida.</p></div>
+    <div class="como-item"><div class="como-icon"><i class="ri-line-chart-line"></i></div><h4>Acompanhamento</h4><p>Retornos regulares para ajustes e evolução contínua.</p></div>
+    <div class="como-item"><div class="como-icon"><i class="ri-trophy-line"></i></div><h4>Resultado Real</h4><p>Mudanças sustentáveis que se mantêm a longo prazo.</p></div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre" class="bg-white">
+  <div class="sec-inner">
+    <div class="sobre-grid">
+      <div class="sobre-img-wrap">
+        <img src="https://images.unsplash.com/photo-1494390248081-4e521a5940db?w=700&h=900&fit=crop&auto=format" alt="Consultório da Dra. Beatriz" loading="lazy">
+      </div>
+      <div>
+        <div class="sec-tag">Sobre mim</div>
+        <h2 class="sec-h">Olá, sou a <em>Dra. Beatriz!</em></h2>
+        <p style="font-size:.97rem;color:var(--gray);line-height:1.9;margin-bottom:14px;">Sou nutricionista clínica com 8 anos de experiência, apaixonada por ajudar pessoas a reconectar com o alimento de forma saudável e prazerosa. Minha abordagem é individualizada, sem regras rígidas e sem culpa.</p>
+        <p style="font-size:.97rem;color:var(--gray);line-height:1.9;">Acredito que a nutrição é um caminho de descoberta — de preferências, de equilíbrio e de respeito ao próprio corpo.</p>
+        <div class="creds">
+          <div class="cred"><i class="ri-graduation-cap-line"></i> Nutrição — UFPE (2016)</div>
+          <div class="cred"><i class="ri-award-line"></i> Especialização em Nutrição Clínica Funcional</div>
+          <div class="cred"><i class="ri-heart-pulse-line"></i> Formação em Nutrição Comportamental</div>
+          <div class="cred"><i class="ri-id-card-line"></i> CRN 1/23456 — Ativo</div>
+        </div>
+        <div class="chips">
+          <span class="chip">Emagrecimento</span><span class="chip">Nutrição Funcional</span>
+          <span class="chip">Saúde Feminina</span><span class="chip">Online</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Especialidades</div><h2 class="sec-h">Como posso <em>te ajudar</em></h2><p class="sec-sub">Atendimento especializado para diversas necessidades nutricionais.</p></div>
+    <div class="spec-grid">
+      <div class="spec-card"><div class="spec-icon"><i class="ri-scales-3-line"></i></div><h4>Emagrecimento Saudável</h4><p>Estratégias sustentáveis para perda de peso sem dietas restritivas ou restrição de grupos alimentares.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-women-line"></i></div><h4>Saúde Feminina</h4><p>Nutrição voltada às fases do ciclo menstrual, gestação, pós-parto e menopausa.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-heart-pulse-line"></i></div><h4>Nutrição Funcional</h4><p>Abordagem integrativa que vai além das calorias — foco em micronutrientes, inflamação e saúde intestinal.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-mental-health-line"></i></div><h4>Nutrição Comportamental</h4><p>Trabalho com a relação emocional com o alimento, comer compulsivo e mindful eating.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-run-line"></i></div><h4>Performance Esportiva</h4><p>Nutrição para atletas amadores e praticantes de atividade física regular em busca de mais energia e resultados.</p></div>
+      <div class="spec-card"><div class="spec-icon"><i class="ri-restaurant-line"></i></div><h4>Reeducação Alimentar</h4><p>Transformação dos hábitos alimentares de forma gradual, prazerosa e sustentável para toda a vida.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" class="bg-white">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Planos</div><h2 class="sec-h">Escolha seu <em>plano</em></h2><p class="sec-sub">Opções para diferentes objetivos e momentos. Todos com acompanhamento personalizado.</p></div>
+    <div class="planos-grid">
+      <div class="plano">
+        <div class="plano-nome">Essencial</div>
+        <div class="plano-preco">R$ 280</div>
+        <div class="plano-per">por consulta avulsa</div>
+        <ul class="plano-feats">
+          <li><i class="ri-check-line"></i> Consulta de 60 min</li>
+          <li><i class="ri-check-line"></i> Avaliação nutricional</li>
+          <li><i class="ri-check-line"></i> Plano alimentar inicial</li>
+          <li><i class="ri-check-line"></i> Retorno em 30 dias</li>
+        </ul>
+        <a href="#contato" class="btn-plano">Começar</a>
+      </div>
+      <div class="plano destaque">
+        <div class="plano-badge">Mais escolhido</div>
+        <div class="plano-nome">Acompanhamento</div>
+        <div class="plano-preco">R$ 480</div>
+        <div class="plano-per">por mês · 3 meses mínimo</div>
+        <ul class="plano-feats">
+          <li><i class="ri-check-line"></i> 2 consultas/mês</li>
+          <li><i class="ri-check-line"></i> Plano alimentar mensal</li>
+          <li><i class="ri-check-line"></i> Suporte por WhatsApp</li>
+          <li><i class="ri-check-line"></i> Ajustes semanais</li>
+          <li><i class="ri-check-line"></i> Receitas personalizadas</li>
+        </ul>
+        <a href="#contato" class="btn-plano">Começar</a>
+      </div>
+      <div class="plano">
+        <div class="plano-nome">Intensivo</div>
+        <div class="plano-preco">R$ 780</div>
+        <div class="plano-per">por mês · acesso total</div>
+        <ul class="plano-feats">
+          <li><i class="ri-check-line"></i> Consultas ilimitadas</li>
+          <li><i class="ri-check-line"></i> Suporte diário</li>
+          <li><i class="ri-check-line"></i> Bioimpedância inclusa</li>
+          <li><i class="ri-check-line"></i> Análise de exames</li>
+          <li><i class="ri-check-line"></i> Indicação de suplementos</li>
+        </ul>
+        <a href="#contato" class="btn-plano">Começar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Depoimentos</div><h2 class="sec-h">Histórias de <em>transformação</em></h2></div>
+    <div class="depoi-grid">
+      <div class="dcard"><div class="dcard-stars">★★★★★</div><p class="dcard-text">"Perdi 12kg em 4 meses sem passar fome e sem abrir mão da minha vida social. A abordagem da Dra. Beatriz é completamente diferente."</p><div class="dcard-name">Camila R., 31 anos</div><div class="dcard-info">Paciente há 5 meses</div></div>
+      <div class="dcard"><div class="dcard-stars">★★★★★</div><p class="dcard-text">"Aprendi a comer de verdade. Não é dieta, é reeducação. Minha relação com a comida mudou completamente para melhor."</p><div class="dcard-name">Fernanda S., 28 anos</div><div class="dcard-info">Paciente há 8 meses</div></div>
+      <div class="dcard"><div class="dcard-stars">★★★★★</div><p class="dcard-text">"O acompanhamento online é incrível. Tenho suporte constante e o cardápio é prático para o meu dia a dia corrido."</p><div class="dcard-name">Marcelo A., 38 anos</div><div class="dcard-info">Paciente há 3 meses</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-white">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Dúvidas</div><h2 class="sec-h">Perguntas <em>frequentes</em></h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Como funciona a consulta online?</span><i class="ri-add-line"></i></div><div class="faq-a">As consultas online são realizadas por videochamada com a mesma qualidade do presencial. Você recebe o plano alimentar digital e pode tirar dúvidas por WhatsApp entre as sessões.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Vou precisar fazer exames?</span><i class="ri-add-line"></i></div><div class="faq-a">Não é obrigatório, mas pode ser solicitado dependendo dos seus objetivos. No plano Intensivo, a análise de exames está inclusa para uma abordagem ainda mais personalizada.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>O cardápio é muito restritivo?</span><i class="ri-add-line"></i></div><div class="faq-a">Não. Minha abordagem é baseada em nutrição comportamental e reeducação alimentar — não em proibições. O plano é adaptado aos seus alimentos favoritos e rotina.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Atende gestantes e lactantes?</span><i class="ri-add-line"></i></div><div class="faq-a">Sim, tenho formação específica em nutrição materno-infantil. O acompanhamento durante a gestação e amamentação é personalizado e seguro.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Contato</div><h2 class="sec-h">Vamos <em>começar sua jornada?</em></h2></div>
+    <div class="contato-grid">
+      <div>
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.8;margin-bottom:28px;">Primeira consulta com avaliação completa e plano alimentar inicial. Atendo presencialmente em Recife e online para todo o Brasil.</p>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-whatsapp-line"></i></div><div><span class="ci-label">WhatsApp</span><span class="ci-text">(81) 9 9627-3630</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-mail-line"></i></div><div><span class="ci-label">E-mail</span><span class="ci-text">beatriz@nutrileveza.com.br</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-map-pin-line"></i></div><div><span class="ci-label">Consultório</span><span class="ci-text">Av. Boa Viagem, 500 · Recife – PE</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-time-line"></i></div><div><span class="ci-label">Horários</span><span class="ci-text">Seg–Sex: 8h–19h · Sáb: 8h–13h</span></div></div>
+      </div>
+      <div class="form-box">
+        <div class="fg"><label>Nome Completo</label><input type="text" id="cNome" placeholder="Seu nome"></div>
+        <div class="fg"><label>WhatsApp</label><input type="tel" id="cTel" placeholder="(81) 9 9999-9999"></div>
+        <div class="fg"><label>Objetivo</label>
+          <select id="cObj"><option value="">Selecione...</option><option>Emagrecimento</option><option>Reeducação Alimentar</option><option>Saúde Feminina</option><option>Performance Esportiva</option><option>Gestação / Amamentação</option><option>Nutrição Funcional</option><option>Outro</option></select>
+        </div>
+        <div class="fg"><label>Modalidade</label>
+          <select id="cMod"><option value="">Selecione...</option><option>Presencial – Recife</option><option>Online</option></select>
+        </div>
+        <div class="fg"><label>Mensagem (opcional)</label><textarea id="cMsg" placeholder="O que te motivou a buscar acompanhamento nutricional?"></textarea></div>
+        <button class="btn-wpp" onclick="enviarWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;"><div class="nav-logo-icon"><i class="ri-leaf-line"></i></div><div class="nav-logo-text" style="color:#fff">Nutri<span style="color:var(--green-mid)">Leveza</span></div></a>
+      <p>Nutrição com ciência e humanidade. Resultados reais sem dietas restritivas.</p>
+    </div>
+    <div class="foot-col"><h5>Navegação</h5><ul><li><a href="#sobre">Sobre</a></li><li><a href="#especialidades">Especialidades</a></li><li><a href="#planos">Planos</a></li><li><a href="#depoimentos">Depoimentos</a></li></ul></div>
+    <div class="foot-col"><h5>Contato</h5><ul><li><a href="https://wa.me/5581996273630">(81) 9 9627-3630</a></li><li><a href="mailto:beatriz@nutrileveza.com.br">beatriz@nutrileveza.com.br</a></li><li><a href="#">Recife – PE</a></li><li><a href="#">CRN 1/23456</a></li></ul></div>
+  </div>
+  <div class="foot-bot">
+    <p>&copy; 2026 NutriLeveza · Dra. Beatriz Alves CRN 1/23456 · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</p>
+    <div class="soc-row">
+      <a href="#" class="soc-a" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+      <a href="https://wa.me/5581996273630" class="soc-a" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var ham=document.getElementById('ham');
+  var mob=document.getElementById('mob');
+  var mobClose=document.getElementById('mob-close');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);});
+  function openM(){mob.classList.add('open');document.body.style.overflow='hidden';ham.setAttribute('aria-expanded','true');}
+  function closeM(){mob.classList.remove('open');document.body.style.overflow='';ham.setAttribute('aria-expanded','false');}
+  ham.addEventListener('click',openM);
+  mobClose.addEventListener('click',closeM);
+  window.cM=closeM;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.tFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+  window.enviarWpp=function(){
+    var nome=document.getElementById('cNome').value.trim();
+    var tel=document.getElementById('cTel').value.trim();
+    var obj=document.getElementById('cObj').value;
+    var mod=document.getElementById('cMod').value;
+    var msg=document.getElementById('cMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var texto='*🥗 Agendamento — NutriLeveza*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(obj?'%0A*Objetivo:* '+encodeURIComponent(obj):'')
+      +(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')
+      +(msg?'%0A%0A*Mensagem:* '+encodeURIComponent(msg):'')
+      +'%0A%0A_Gostaria de agendar minha consulta. Aguardo contato!_';
+    window.open('https://wa.me/5581996273630?text='+texto,'_blank');
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Reembolso e Cancelamento — TechCoDesign</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #333;
+      background: #fff;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* CABEÇALHO */
+    .header {
+      border-bottom: 3px solid #1A3C6E;
+      padding-bottom: 32px;
+      margin-bottom: 48px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      color: #1A3C6E;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      font-size: 15px;
+      color: #777;
+    }
+
+    .updated {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #999;
+      background: #f5f5f5;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    /* INTRO */
+    .intro {
+      background: #EEF3FA;
+      border-left: 4px solid #1A3C6E;
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+      color: #1A3C6E;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* SEÇÕES */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: #1A3C6E;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: #444;
+      font-size: 15px;
+    }
+
+    /* CARTÕES DE SERVIÇO */
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .service-card {
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 18px;
+      background: #fafafa;
+    }
+
+    .service-card .service-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1A3C6E;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: #555;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ALERTA — SEM REEMBOLSO */
+    .no-refund {
+      background: #FFF3F3;
+      border: 1px solid #FFCDD2;
+      border-left: 4px solid #E53935;
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+
+    .no-refund .alert-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #C62828;
+      margin-bottom: 8px;
+    }
+
+    .no-refund ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .no-refund ul li {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    /* AVISO POSITIVO */
+    .yes-refund {
+      background: #F1F8F1;
+      border: 1px solid #C8E6C9;
+      border-left: 4px solid #2E7D32;
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+
+    .yes-refund .alert-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1B5E20;
+      margin-bottom: 8px;
+    }
+
+    .yes-refund ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .yes-refund ul li {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    /* TABELA DE CENÁRIOS */
+    .scenario-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    .scenario-table th {
+      background: #1A3C6E;
+      color: #fff;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .scenario-table th:first-child { border-radius: 8px 0 0 0; }
+    .scenario-table th:last-child { border-radius: 0 8px 0 0; }
+
+    .scenario-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+      color: #444;
+      vertical-align: top;
+    }
+
+    .scenario-table tr:last-child td { border-bottom: none; }
+    .scenario-table tr:nth-child(even) td { background: #fafafa; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .tag-red { background: #FFEBEE; color: #C62828; }
+    .tag-green { background: #E8F5E9; color: #2E7D32; }
+    .tag-yellow { background: #FFFDE7; color: #F57F17; }
+
+    /* PROCESSO DE CANCELAMENTO */
+    .steps {
+      counter-reset: step;
+      margin: 20px 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      counter-increment: step;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1A3C6E;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 13px;
+      color: #555;
+      margin: 0;
+    }
+
+    /* CONTATO */
+    .contact-box {
+      background: #EEF3FA;
+      border-radius: 10px;
+      padding: 24px;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .contact-box .contact-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1A3C6E;
+      margin-bottom: 8px;
+    }
+
+    .contact-box p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    .contact-box a {
+      display: inline-block;
+      background: #1A3C6E;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .contact-box a:hover { background: #142e54; }
+
+    /* RODAPÉ */
+    .footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid #eee;
+      font-size: 12px;
+      color: #aaa;
+      text-align: center;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 600px) {
+      .page { padding: 32px 16px 60px; }
+      .page-title { font-size: 24px; }
+      .scenario-table { font-size: 12px; }
+      .scenario-table td, .scenario-table th { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- CABEÇALHO -->
+  <div class="header">
+    <div class="brand">TechCoDesign</div>
+    <h1 class="page-title">Política de Reembolso<br>e Cancelamento</h1>
+    <p class="page-subtitle">Transparência em cada etapa do nosso trabalho juntos.</p>
+    <span class="updated">Última atualização: março de 2026</span>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    Aqui na TechCoDesign, trabalhamos com dedicação em cada projeto — e acreditamos que uma relação clara desde o início é a base de um bom trabalho. Esta página explica, de forma simples, como funciona nossa política de reembolso e cancelamento para cada serviço que oferecemos.
+  </div>
+
+  <!-- AVISO DE CONTRATO — TOPO -->
+  <div style="background:#111827; border-radius:10px; padding:20px 24px; margin-bottom:40px; display:flex; align-items:flex-start; gap:16px;">
+    <div style="font-size:24px; flex-shrink:0; margin-top:2px;">📄</div>
+    <div>
+      <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:6px;">Todo serviço exige assinatura de contrato</div>
+      <p style="font-size:13px; color:#ccc; margin:0; line-height:1.7;">Antes de iniciar qualquer projeto, a TechCoDesign envia um contrato formal para leitura e assinatura. O pagamento da entrada só é realizado <strong style="color:#fff;">após o aceite do contrato</strong>. Ao assinar, o cliente confirma que leu e concordou com o escopo, os prazos, os valores e esta política de reembolso e cancelamento.</p>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 1 — COMO FUNCIONA O PAGAMENTO -->
+  <div class="section">
+    <div class="section-number">01</div>
+    <h2 class="section-title">Como funciona o pagamento</h2>
+    <p>Trabalhamos com pagamento dividido em duas etapas para a maioria dos serviços:</p>
+
+    <div class="service-cards">
+      <div class="service-card" style="border-top: 3px solid #1A3C6E;">
+        <div class="service-name">50% — Taxa de agendamento</div>
+        <p>Pago antes do início. Este valor <strong>reserva sua vaga na nossa agenda</strong> e cobre o planejamento e estruturação do projeto. Não é apenas um sinal — é uma taxa de agendamento.</p>
+      </div>
+      <div class="service-card" style="border-top: 3px solid #1A3C6E;">
+        <div class="service-name">50% na entrega</div>
+        <p>Pago após a aprovação final, antes de receber os arquivos ou publicar o projeto.</p>
+      </div>
+      <div class="service-card" style="border-top: 3px solid #1A3C6E;">
+        <div class="service-name">100% antecipado</div>
+        <p>Para sites por modelo (R$ 397,00). Serviço de entrega rápida com escopo fechado.</p>
+      </div>
+      <div class="service-card" style="border-top: 3px solid #1A3C6E;">
+        <div class="service-name">Manutenção mensal</div>
+        <p>Cobrado até o dia 5 de cada mês. Cancelável com 30 dias de aviso prévio.</p>
+      </div>
+    </div>
+
+    <div class="intro" style="margin-top: 20px; margin-bottom: 0;">
+      <strong>Por que cobramos 50% de agendamento?</strong><br>
+      Quando você fecha um projeto conosco, bloqueamos um espaço exclusivo na nossa agenda para dedicar ao seu trabalho. Isso significa que outros clientes são recusados ou adiados nesse período. A taxa de agendamento existe para compensar esse comprometimento — independentemente do que aconteça depois.
+    </div>
+  </div>
+
+  <!-- SEÇÃO 2 — POLÍTICA DE CANCELAMENTO E REEMBOLSO -->
+  <div class="section">
+    <div class="section-number">02</div>
+    <h2 class="section-title">Cancelamento e reembolso — entenda cada situação</h2>
+
+    <p>A política é clara e igual para todos os cenários de cancelamento por parte do cliente. Leia com atenção antes de contratar.</p>
+
+    <!-- SITUAÇÃO A — ANTES DO INÍCIO -->
+    <div style="margin: 28px 0 8px;">
+      <div style="display:inline-block; background:#1A3C6E; color:#fff; font-size:12px; font-weight:700; padding:4px 14px; border-radius:99px; margin-bottom:12px; letter-spacing:.04em;">SITUAÇÃO A — Cancelamento antes do início do trabalho</div>
+    </div>
+    <div class="no-refund">
+      <div class="alert-title">Sem reembolso dos 50% de agendamento</div>
+      <ul>
+        <li>Os 50% pagos na entrada são uma <strong>taxa de agendamento</strong> — reservam sua vaga exclusiva na nossa agenda e bloqueiam esse período para outros clientes.</li>
+        <li>Mesmo que o trabalho ainda não tenha sido iniciado, o agendamento já aconteceu. Por isso, <strong>os 50% não são reembolsados</strong> em caso de cancelamento.</li>
+        <li>Esses 50% continuam fazendo parte do valor total do projeto — não são uma taxa separada. A diferença é que, por serem agendamento, não há devolução caso o cliente desista.</li>
+      </ul>
+    </div>
+
+    <!-- SITUAÇÃO B — APÓS INÍCIO -->
+    <div style="margin: 28px 0 8px;">
+      <div style="display:inline-block; background:#C62828; color:#fff; font-size:12px; font-weight:700; padding:4px 14px; border-radius:99px; margin-bottom:12px; letter-spacing:.04em;">SITUAÇÃO B — Cancelamento após início do trabalho</div>
+    </div>
+    <div class="no-refund">
+      <div class="alert-title">Sem reembolso</div>
+      <ul>
+        <li>Uma vez iniciado o trabalho — mesmo que parcialmente — <strong>não há reembolso de nenhum valor pago</strong>.</li>
+        <li>Considera-se início do trabalho: briefing respondido, início de pesquisa, criação de rascunhos, wireframes, moodboard ou qualquer entregável gerado.</li>
+        <li>Cancelamento por mudança de ideia, insatisfação pessoal ou qualquer outro motivo do cliente não gera direito a reembolso após o início.</li>
+        <li>Projeto parado por falta de materiais por mais de 15 dias também é considerado iniciado — a vaga foi reservada e dedicada ao seu projeto.</li>
+      </ul>
+    </div>
+
+    <!-- SITUAÇÃO C — SITE POR MODELO -->
+    <div style="margin: 28px 0 8px;">
+      <div style="display:inline-block; background:#5F5E5A; color:#fff; font-size:12px; font-weight:700; padding:4px 14px; border-radius:99px; margin-bottom:12px; letter-spacing:.04em;">SITUAÇÃO C — Site por modelo (R$ 397,00 — pagamento 100% antecipado)</div>
+    </div>
+    <div class="no-refund">
+      <div class="alert-title">Sem reembolso — com uma única exceção</div>
+      <ul>
+        <li>O pagamento integral de R$ 397,00 é <strong>não reembolsável</strong> em qualquer situação de desistência, cancelamento ou mudança de ideia do cliente.</li>
+        <li>Não há reembolso por insatisfação com as limitações do modelo escolhido, desde que o cliente tenha visualizado a demonstração antes de contratar.</li>
+        <li><strong>Única exceção:</strong> se a TechCoDesign não cumprir o prazo acordado por motivo exclusivamente nosso, o cliente poderá cancelar e receber o reembolso integral de R$ 397,00.</li>
+      </ul>
+    </div>
+
+    <!-- AVISO -->
+    <div style="background:#FFFDE7; border:1px solid #FFF176; border-left:4px solid #F9A825; border-radius:0 8px 8px 0; padding:18px 22px; margin-top:24px;">
+      <div style="font-size:14px; font-weight:700; color:#E65100; margin-bottom:8px;">Contrate sabendo disso</div>
+      <p style="font-size:14px; color:#555; margin:0; line-height:1.7;">
+        Ao contratar qualquer serviço da TechCoDesign, o cliente declara estar ciente desta política. O pagamento confirma a ciência e aceitação integral destas condições. <strong>Não feche um projeto se ainda tiver dúvidas sobre o serviço, o escopo ou o investimento.</strong> Estamos sempre disponíveis para esclarecer tudo antes do fechamento.
+      </p>
+    </div>
+
+    <p style="font-size:13px; color:#aaa; margin-top:16px;">Base legal: Art. 49, parágrafo único do CDC (serviços sob encomenda) · Art. 51 do CDC (vedação ao enriquecimento ilícito) · Princípio da boa-fé contratual — Código Civil Brasileiro.</p>
+  </div>
+
+  <!-- SEÇÃO 3 — EXCEÇÕES COM REEMBOLSO TOTAL -->
+  <div class="section">
+    <div class="section-number">03</div>
+    <h2 class="section-title">Quando há reembolso total</h2>
+
+    <div class="yes-refund">
+      <div class="alert-title">Reembolso de 100% apenas nestes casos:</div>
+      <ul>
+        <li>Cobrança duplicada ou erro no valor cobrado por parte da TechCoDesign</li>
+        <li>A TechCoDesign não conseguir cumprir o prazo acordado por motivo exclusivamente nosso — válido para todos os serviços, incluindo site por modelo</li>
+      </ul>
+    </div>
+
+    <p>Nesses casos, o reembolso é processado em até <strong>5 dias úteis</strong> via PIX para a chave informada pelo cliente.</p>
+  </div>
+
+  <!-- SEÇÃO 4 — TABELA DE CENÁRIOS -->
+  <div class="section">
+    <div class="section-number">04</div>
+    <h2 class="section-title">Resumo por situação</h2>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+      <span class="tag tag-green" style="font-size:12px;">Verde = reembolso total</span>
+      <span class="tag tag-red" style="font-size:12px;">Vermelho = sem reembolso</span>
+    </div>
+
+    <table class="scenario-table">
+      <thead>
+        <tr>
+          <th>Situação</th>
+          <th>Reembolso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cancelamento antes do início</strong> — sites personalizados, ID visual, landing page</td>
+          <td><span class="tag tag-red">Não — 50% de agendamento retido</span></td>
+        </tr>
+        <tr>
+          <td>Cancelamento após envio do briefing (trabalho iniciado)</td>
+          <td><span class="tag tag-red">Não — sem reembolso</span></td>
+        </tr>
+        <tr>
+          <td>Cancelamento durante a criação (qualquer etapa)</td>
+          <td><span class="tag tag-red">Não — sem reembolso</span></td>
+        </tr>
+        <tr>
+          <td>Cancelamento após envio do link de teste / prévia</td>
+          <td><span class="tag tag-red">Não — sem reembolso</span></td>
+        </tr>
+        <tr>
+          <td>Cancelamento após entrega dos arquivos finais</td>
+          <td><span class="tag tag-red">Não — serviço concluído</span></td>
+        </tr>
+        <tr>
+          <td>Mudança de ideia ou de planos após qualquer início</td>
+          <td><span class="tag tag-red">Não — sem reembolso</span></td>
+        </tr>
+        <tr>
+          <td>Projeto parado por falta de materiais por mais de 15 dias</td>
+          <td><span class="tag tag-red">Não — vaga foi reservada</span></td>
+        </tr>
+        <tr>
+          <td>Cancelamento de site por modelo — qualquer motivo do cliente</td>
+          <td><span class="tag tag-red">Não — 100% antecipado e não reembolsável</span></td>
+        </tr>
+        <tr>
+          <td>Cancelamento de site por modelo — TechCoDesign atrasa o prazo</td>
+          <td><span class="tag tag-green">Sim — 100% (R$ 397) devolvido</span></td>
+        </tr>
+        <tr>
+          <td>Erro de cobrança ou duplicidade de pagamento</td>
+          <td><span class="tag tag-green">Sim — 100% em 5 dias úteis</span></td>
+        </tr>
+        <tr>
+          <td>TechCoDesign não inicia no prazo por motivo próprio</td>
+          <td><span class="tag tag-green">Sim — 100% em 5 dias úteis</span></td>
+        </tr>
+        <tr>
+          <td>Cancelamento do plano de manutenção com 30 dias de aviso</td>
+          <td><span class="tag tag-green">Sim — mês seguinte não cobrado</span></td>
+        </tr>
+        <tr>
+          <td>Cancelamento do plano de manutenção sem aviso prévio</td>
+          <td><span class="tag tag-red">Não — mês em curso não reembolsado</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SEÇÃO 5 — COMO CANCELAR -->
+  <div class="section">
+    <div class="section-number">05</div>
+    <h2 class="section-title">Como solicitar o cancelamento</h2>
+
+    <p>O processo é simples e sem burocracia:</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Entre em contato por escrito</div>
+          <p>Envie uma mensagem pelo WhatsApp ou e-mail informando que deseja cancelar e o motivo. O contato por escrito é importante para registrar a data oficial do pedido.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Aguarde a confirmação</div>
+          <p>Retornaremos em até 1 dia útil confirmando o cancelamento e informando se há direito a reembolso conforme a situação.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Receba o reembolso (se aplicável)</div>
+          <p>Caso haja reembolso, ele será processado em até 5 dias úteis via PIX para a chave informada pelo cliente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 6 — CONTRATO -->
+  <div class="section">
+    <div class="section-number">06</div>
+    <h2 class="section-title">Contrato e formalização</h2>
+
+    <p>Todo serviço da TechCoDesign é formalizado por meio de um contrato antes do início de qualquer trabalho. Veja como funciona:</p>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin:20px 0;">
+      <div style="border:1px solid #e5e5e5; border-top:3px solid #1A3C6E; border-radius:8px; padding:16px;">
+        <div style="font-size:13px; font-weight:700; color:#1A3C6E; margin-bottom:8px;">1. Envio do contrato</div>
+        <p style="font-size:13px; color:#555; margin:0; line-height:1.6;">Após o alinhamento do projeto, enviamos o contrato por e-mail ou WhatsApp para leitura.</p>
+      </div>
+      <div style="border:1px solid #e5e5e5; border-top:3px solid #1A3C6E; border-radius:8px; padding:16px;">
+        <div style="font-size:13px; font-weight:700; color:#1A3C6E; margin-bottom:8px;">2. Assinatura digital</div>
+        <p style="font-size:13px; color:#555; margin:0; line-height:1.6;">O cliente assina digitalmente via plataforma (Clicksign) ou confirma por escrito no WhatsApp ou e-mail — ambos têm validade jurídica.</p>
+      </div>
+      <div style="border:1px solid #e5e5e5; border-top:3px solid #1A3C6E; border-radius:8px; padding:16px;">
+        <div style="font-size:13px; font-weight:700; color:#1A3C6E; margin-bottom:8px;">3. Pagamento e início</div>
+        <p style="font-size:13px; color:#555; margin:0; line-height:1.6;">Somente após o aceite do contrato o pagamento da entrada é realizado e o projeto é agendado.</p>
+      </div>
+    </div>
+
+    <div style="background:#EEF3FA; border-left:4px solid #1A3C6E; border-radius:0 8px 8px 0; padding:16px 20px; margin-top:8px;">
+      <p style="font-size:14px; color:#1A3C6E; margin:0; line-height:1.7;">
+        <strong>O contrato inclui:</strong> escopo detalhado do serviço, prazo de entrega, condições de pagamento, política de revisões, direitos sobre os arquivos entregues e esta política de reembolso e cancelamento. Ao assinar, o cliente declara ter lido e concordado com tudo.
+      </p>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 7 — REVISÕES E AJUSTES -->
+  <div class="section">
+    <div class="section-number">07</div>
+    <h2 class="section-title">Revisões e ajustes</h2>
+    <p>Todos os projetos incluem <strong>2 rodadas de revisão</strong> dentro do escopo contratado. Revisões são ajustes pontuais — alteração de texto, cor, imagem ou pequenos reposicionamentos.</p>
+    <p>Mudanças de conceito, estilo ou direção criativa após aprovação da proposta inicial são tratadas como novo escopo e orçadas separadamente. Isso garante que o projeto avance com qualidade e dentro do prazo combinado.</p>
+    <p>Insatisfação com o resultado não gera direito a reembolso quando o trabalho foi executado conforme o briefing e as revisões foram utilizadas.</p>
+  </div>
+
+  <!-- RODAPÉ -->
+  <div class="footer">
+    <p>TechCoDesign.</p>
+    <p style="margin-top:6px;">Esta política está em conformidade com o Código de Defesa do Consumidor (Lei nº 8.078/1990) e a Lei de Assinaturas Eletrônicas (Lei nº 14.063/2020).</p>
+  </div>
+
+</div>
+</body>
+</html>

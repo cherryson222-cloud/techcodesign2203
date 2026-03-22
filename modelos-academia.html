@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos de Site para Academia | TechCoDesign</title>
+  <meta name="description" content="Modelos de sites para academias e personal trainers. Templates prontos e adaptáveis pela TechCoDesign.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root{--black:#090909;--magenta:#b515bf;--cyan:#33c5e8;--purple:#400f7d;--white:#fff;--gray:#a0a0a0;--glass:rgba(255,255,255,.05);}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6;}
+    .gradient-text{background:linear-gradient(135deg,var(--magenta),var(--cyan));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .animated-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;overflow:hidden;}
+    .gradient-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.2;}
+    .orb-1{width:500px;height:500px;background:var(--magenta);top:-10%;right:-10%;}
+    .orb-2{width:400px;height:400px;background:var(--cyan);bottom:-10%;left:-10%;}
+    header{padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto;}
+    .logo{font-family:'Urbanist',sans-serif;font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,var(--magenta),var(--cyan));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;}
+    .btn-back{color:var(--white);text-decoration:none;display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.95rem;transition:color .3s;border:1.5px solid rgba(255,255,255,.15);padding:.6rem 1.2rem;border-radius:50px;}
+    .btn-back:hover{color:var(--cyan);border-color:var(--cyan);}
+    .page-hero{text-align:center;padding:4rem 5% 0;max-width:1400px;margin:0 auto;}
+    .page-hero .badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(51,197,232,.1);border:1px solid rgba(51,197,232,.3);border-radius:50px;padding:.4rem 1.2rem;font-size:.8rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:1.5rem;}
+    .page-hero h1{font-family:'Urbanist',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-1.5px;margin-bottom:1rem;}
+    .page-hero p{color:var(--gray);max-width:600px;margin:0 auto 1.5rem;font-size:1.05rem;}
+    .model-count-badge{display:inline-block;background:rgba(181,21,191,.15);border:1px solid rgba(181,21,191,.3);border-radius:50px;padding:.4rem 1.2rem;font-size:.8rem;color:var(--magenta);font-weight:700;}
+    .notice-bar{max-width:1400px;margin:2rem auto 0;padding:0 5%;display:flex;justify-content:center;}
+    .notice-box{background:rgba(51,197,232,.04);border:1px solid rgba(51,197,232,.12);border-radius:100px;padding:0.7rem 1.5rem;display:flex;align-items:center;gap:1rem;text-align:left;}
+    .notice-icon{display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:rgba(51,197,232,.1);color:var(--cyan);border-radius:50%;font-size:1rem;flex-shrink:0;}
+    .notice-box p{color:var(--gray);font-size:.88rem;line-height:1.5;margin:0;}
+    .notice-box strong{color:var(--white);font-weight:700;}
+    main{padding:3rem 5% 6rem;max-width:1400px;margin:0 auto;}
+    .templates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem;}
+    .template-card{background:var(--glass);border:1px solid rgba(181,21,191,.2);border-radius:24px;overflow:hidden;transition:all .4s ease;display:flex;flex-direction:column;position:relative;}
+    .template-card:hover{transform:translateY(-10px);border-color:var(--cyan);box-shadow:0 20px 50px rgba(51,197,232,.15);}
+    .template-cover{height:220px;width:100%;position:relative;overflow:hidden;}
+    .template-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+    .template-card:hover .template-cover img{transform:scale(1.05);}
+    .template-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to bottom,transparent 0%,rgba(9,9,9,.8) 100%);}
+    .template-badge{position:absolute;top:14px;left:14px;background:linear-gradient(135deg,var(--magenta),var(--cyan));color:var(--white);padding:.3rem .9rem;border-radius:50px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;z-index:1;}
+    .template-info{padding:2rem;flex-grow:1;display:flex;flex-direction:column;}
+    .template-tag{display:inline-block;background:rgba(181,21,191,.2);color:var(--cyan);padding:.25rem .75rem;border-radius:50px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.8rem;align-self:flex-start;}
+    .template-title{font-family:'Urbanist',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:.5rem;}
+    .template-desc{color:var(--gray);font-size:.9rem;margin-bottom:1.2rem;flex-grow:1;line-height:1.6;}
+    .template-features{list-style:none;margin-bottom:1.5rem;}
+    .template-features li{font-size:.82rem;color:var(--gray);padding:.3rem 0 .3rem 1.4rem;position:relative;}
+    .template-features li::before{content:'✓';position:absolute;left:0;color:var(--cyan);font-weight:700;}
+    .btn-view{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:1rem;background:linear-gradient(135deg,var(--magenta),var(--cyan));color:var(--white);text-decoration:none;border-radius:12px;font-weight:700;font-family:'Urbanist',sans-serif;transition:all .3s;font-size:.95rem;}
+    .btn-view:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(181,21,191,.3);}
+    .btn-soon{background:rgba(255,255,255,.07);color:var(--gray);cursor:default;}
+    .btn-soon:hover{transform:none;box-shadow:none;}
+    .cta-section{text-align:center;margin-top:4rem;padding:3.5rem;background:var(--glass);border:1px solid rgba(181,21,191,.2);border-radius:24px;}
+    .cta-section h3{font-family:'Urbanist',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:.8rem;}
+    .cta-section p{color:var(--gray);margin-bottom:2rem;}
+    .cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+    .btn-cta-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:linear-gradient(135deg,var(--magenta),var(--cyan));color:var(--white);text-decoration:none;border-radius:50px;font-weight:700;transition:all .3s;}
+    .btn-cta-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(181,21,191,.4);}
+    .btn-cta-secondary{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;background:transparent;color:var(--white);text-decoration:none;border-radius:50px;font-weight:700;border:1.5px solid rgba(255,255,255,.2);transition:all .3s;}
+    .btn-cta-secondary:hover{border-color:var(--cyan);color:var(--cyan);}
+    footer{text-align:center;padding:2rem;color:var(--gray);border-top:1px solid rgba(255,255,255,.08);font-size:.88rem;}
+    footer a{color:var(--cyan);text-decoration:none;}
+    @media(max-width:768px){.templates-grid{grid-template-columns:1fr;}header{padding:1.5rem 5%;}}
+  </style>
+</head>
+<body>
+
+  <div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo">TECHCODESIGN</a>
+    <a href="index.html#modelos" class="btn-back"><i class="ri-arrow-left-line"></i> Voltar aos Modelos</a>
+  </header>
+
+  <div class="page-hero">
+    <div class="badge"><i class="ri-boxing-line"></i> Academia &amp; Personal Trainer</div>
+    <h1>Modelos de Site para <span class="gradient-text">Academia</span></h1>
+    <p>Templates energéticos e modernos para academias, studios e personal trainers. Adaptados com suas informações.</p>
+    <span class="model-count-badge">12 modelos disponíveis</span>
+  </div>
+
+  <div class="notice-bar">
+    <div class="notice-box">
+      <div class="notice-icon"><i class="ri-information-fill"></i></div>
+      <p><strong>Sites demonstrativos.</strong> Todos os dados exibidos (nome, telefone, endereço e conteúdo) são fictícios e serão substituídos pelas informações reais do seu negócio.</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="templates-grid">
+
+      <!-- MODELO 1 -->
+      <div class="template-card">
+        <div class="template-cover">
+
+          <iframe src="academia1.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Destaque</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 01</span>
+          <h3 class="template-title">FitCoach Pro</h3>
+          <p class="template-desc">Design escuro e impactante em vermelho e preto. Ideal para personal trainers que desejam transmitir força, resultados e profissionalismo.</p>
+          <ul class="template-features">
+            <li>Hero com stats animados</li>
+            <li>Seções: Sobre, Serviços, Depoimentos, Blog, FAQ</li>
+            <li>Calculadora de IMC integrada</li>
+            <li>Planos de preço e botão WhatsApp flutuante</li>
+          </ul>
+          <a href="academia1.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 2 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia2.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 02</span>
+          <h3 class="template-title">PowerGym</h3>
+          <p class="template-desc">Visual moderno com gradiente laranja e cinza escuro. Focado em academias completas com grade de aulas, modalidades e planos mensais.</p>
+          <ul class="template-features">
+            <li>Grade de modalidades com ícones</li>
+            <li>Seção de horários e agendamento</li>
+            <li>Planos mensais comparativos</li>
+            <li>Galeria de fotos da estrutura</li>
+          </ul>
+          <a href="academia2.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 3 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia3.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Popular</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 03</span>
+          <h3 class="template-title">Studio Fit</h3>
+          <p class="template-desc">Design clean e feminino para studios de pilates, yoga e musculação voltados ao público feminino. Tons claros com detalhes em rosa e dourado.</p>
+          <ul class="template-features">
+            <li>Hero com vídeo de fundo</li>
+            <li>Seção de transformações (antes/depois)</li>
+            <li>Depoimentos em carrossel</li>
+            <li>Agendamento online integrado</li>
+          </ul>
+          <a href="academia3.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 4 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia4.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Premium</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 04</span>
+          <h3 class="template-title">Elite Performance</h3>
+          <p class="template-desc">Layout minimalista em preto e dourado para personal trainers premium e academias de alto padrão. Transmite exclusividade e resultados de elite.</p>
+          <ul class="template-features">
+            <li>Design premium em preto e dourado</li>
+            <li>Portfólio de transformações</li>
+            <li>Avaliação gratuita em destaque</li>
+            <li>Integração com Google Maps e WhatsApp</li>
+          </ul>
+          <a href="academia4.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 5 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia5.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 05</span>
+          <h3 class="template-title">Gym Power</h3>
+          <p class="template-desc">Template para academias de grande porte. Design vibrante em vermelho, focado em alta energia, estrutura e vendas de planos.</p>
+          <ul class="template-features">
+            <li>Grade de horários completa</li>
+            <li>Galeria da estrutura</li>
+            <li>Página de planos detalhada</li>
+            <li>Formulário de matrícula</li>
+          </ul>
+          <a href="academia5.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 6 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia6.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Clean</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 06</span>
+          <h3 class="template-title">Personal Pro</h3>
+          <p class="template-desc">Site pessoal para treinadores focados em resultados. Design clean em laranja e branco, destacando a metodologia e casos de sucesso.</p>
+          <ul class="template-features">
+            <li>Seção de antes e depois</li>
+            <li>Explicação da metodologia</li>
+            <li>Depoimentos de alunos</li>
+            <li>Agendamento experimental</li>
+          </ul>
+          <a href="academia6.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 7 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia7.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Zen</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 07</span>
+          <h3 class="template-title">Alma Wellness</h3>
+          <p class="template-desc">Ideal para studios de Yoga e Pilates. Design suave em tons de verde sálvia, transmitindo paz, equilíbrio e bem-estar.</p>
+          <ul class="template-features">
+            <li>Design leve e minimalista</li>
+            <li>Apresentação de instrutores</li>
+            <li>Grade de aulas zen</li>
+            <li>FAQ integrado</li>
+          </ul>
+          <a href="academia7.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 8 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia8.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Hardcore</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 08</span>
+          <h3 class="template-title">Forge Box</h3>
+          <p class="template-desc">Template para boxes de CrossFit e funcional. Estilo industrial e agressivo com amarelo e preto. Inclui WOD do dia e ranking.</p>
+          <ul class="template-features">
+            <li>WOD diário em destaque</li>
+            <li>Ranking de atletas</li>
+            <li>Planos de assinatura</li>
+            <li>Área de comunidade</li>
+          </ul>
+          <a href="academia8.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 9 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia9.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 09</span>
+          <h3 class="template-title">Gym Power V2</h3>
+          <p class="template-desc">Layout agressivo e motivador em vermelho. Focado em resultados e matrículas.</p>
+          <ul class="template-features"><li>Vendas</li><li>Energia</li><li>Vermelho</li></ul>
+          <a href="academia9.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 10 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia10.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 10</span>
+          <h3 class="template-title">Personal Pro V2</h3>
+          <p class="template-desc">Design clean e focado na metodologia do personal trainer. Tons de laranja.</p>
+          <ul class="template-features"><li>Personal</li><li>Metodologia</li><li>Laranja</li></ul>
+          <a href="academia10.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 11 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia11.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 11</span>
+          <h3 class="template-title">Wellness Studio V2</h3>
+          <p class="template-desc">Estilo zen e minimalista para studios de yoga e pilates. Tons de verde sálvia.</p>
+          <ul class="template-features"><li>Yoga/Pilates</li><li>Zen</li><li>Verde Sálvia</li></ul>
+          <a href="academia11.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+      <!-- MODELO 12 -->
+      <div class="template-card">
+        <div class="template-cover">
+          <iframe src="academia12.html" title="Modelo" scrolling="no" style="width: 200%; height: 200%; border: none; transform: scale(0.5); transform-origin: 0 0; pointer-events: none;"></iframe>
+          <div class="template-overlay"></div>
+          <span class="template-badge">Novo</span>
+        </div>
+        <div class="template-info">
+          <span class="template-tag">Modelo 12</span>
+          <h3 class="template-title">Box & Cross V2</h3>
+          <p class="template-desc">Design industrial para box de crossfit. Amarelo e preto com destaque para WOD.</p>
+          <ul class="template-features"><li>Crossfit</li><li>Industrial</li><li>Amarelo</li></ul>
+          <a href="academia12.html" class="btn-view">Ver Demonstração <i class="ri-eye-line"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cta-section">
+      <h3>Gostou de algum modelo? <span class="gradient-text">Adaptamos para você!</span></h3>
+      <p>Personalizamos o template com nome, cores, serviços e informações reais do seu negócio.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/5581996273630?text=Ol%C3%A1!%20Tenho%20interesse%20em%20um%20modelo%20de%20site%20para%20academia%2Fpersonal." target="_blank" class="btn-cta-primary">
+          <i class="ri-whatsapp-line"></i> Falar no WhatsApp
+        </a>
+        <a href="index.html#orcamento" class="btn-cta-secondary">
+          <i class="ri-calculator-line"></i> Fazer Orçamento Online
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <a href="index.html">TechCoDesign</a> — Desenvolvimento de Sites &amp; Identidade Visual · (81) 9 9627-3630</p>
+  </footer>
+
+</body>
+</html>s

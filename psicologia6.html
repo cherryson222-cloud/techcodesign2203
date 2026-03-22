@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. André Lima | Psicólogo — Presença Terapêutica · Recife PE</title>
+<meta name="description" content="Psicólogo clínico especializado em saúde mental masculina, ansiedade e desenvolvimento pessoal. Atendimento presencial em Recife e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a2e;
+  --ink2:#2d2d4e;
+  --teal:#2a9d8f;
+  --teal-light:#52b8ad;
+  --teal-pale:#e8f5f4;
+  --sand:#f5f0e8;
+  --white:#ffffff;
+  --gray:#6b7280;
+  --line:rgba(42,157,143,.15);
+  --shadow:0 8px 40px rgba(26,26,46,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;}
+
+/* BTN VOLTAR */
+.btn-voltar{position:fixed;top:20px;left:20px;z-index:9999;background:var(--teal);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(42,157,143,.35);transition:background .3s;}
+.btn-voltar:hover{background:#22837a;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;transition:.4s;}
+nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);box-shadow:0 2px 24px rgba(26,26,46,.07);}
+.logo{display:flex;flex-direction:column;line-height:1.1;}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--ink);}
+.logo-sub{font-size:.7rem;font-weight:300;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;}
+.nav-links{display:flex;gap:34px;list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:400;color:var(--gray);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--teal);}
+.nav-btn{background:var(--ink);color:#fff;padding:12px 28px;border-radius:8px;font-size:.85rem;font-weight:500;text-decoration:none;transition:.3s;}
+.nav-btn:hover{background:var(--teal);}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.ham span{width:22px;height:2px;background:var(--ink);display:block;border-radius:2px;transition:.3s;}
+.mob{display:none;position:fixed;inset:0;background:var(--white);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mob.open{display:flex;}
+.mob a{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--ink);text-decoration:none;transition:color .3s;}
+.mob a:hover{color:var(--teal);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--ink);}
+
+/* HERO */
+.hero{background:var(--ink);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-left{padding:140px 5% 80px 8%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(42,157,143,.4);padding:8px 18px;border-radius:6px;font-size:.75rem;color:var(--teal-light);letter-spacing:.1em;text-transform:uppercase;margin-bottom:36px;width:fit-content;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:700;line-height:1.1;color:#fff;margin-bottom:24px;}
+.hero-title span{color:var(--teal);}
+.hero-title em{font-style:italic;font-weight:400;}
+.hero-text{font-size:1rem;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8;max-width:420px;margin-bottom:44px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-hero{background:var(--teal);color:#fff;padding:16px 36px;border-radius:8px;font-size:.92rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.3s;}
+.btn-hero:hover{background:var(--teal-light);}
+.btn-hero-out{border:1.5px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8);padding:16px 36px;border-radius:8px;font-size:.92rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.3s;}
+.btn-hero-out:hover{border-color:var(--teal);color:var(--teal);}
+.hero-stats{display:flex;gap:40px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap;}
+.stat strong{display:block;font-family:'Playfair Display',serif;font-size:2rem;color:#fff;}
+.stat span{font-size:.8rem;font-weight:300;color:rgba(255,255,255,.45);letter-spacing:.06em;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;opacity:.55;filter:grayscale(20%);}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--ink) 0%,transparent 40%);}
+.hero-deco{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;border:1px solid rgba(42,157,143,.2);border-radius:50%;pointer-events:none;}
+.hero-deco2{width:200px;height:200px;border-color:rgba(42,157,143,.12);}
+
+/* SOBRE */
+.sobre{padding:110px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;background:var(--sand);}
+.sobre-content .tag{font-size:.75rem;font-weight:500;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;}
+.sobre-content h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--ink);margin-bottom:22px;line-height:1.2;}
+.sobre-content h2 em{font-style:italic;color:var(--teal);}
+.sobre-content p{font-size:.97rem;font-weight:300;color:var(--gray);line-height:1.9;margin-bottom:18px;}
+.creds{margin:28px 0;display:flex;flex-direction:column;gap:14px;}
+.cred{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--ink);}
+.cred i{width:36px;height:36px;background:var(--teal-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:1rem;flex-shrink:0;}
+.sobre-img-wrap{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);position:relative;}
+.sobre-img-wrap img{width:100%;height:540px;object-fit:cover;display:block;}
+.sobre-tag-card{position:absolute;bottom:28px;right:28px;background:var(--ink);color:#fff;border-radius:12px;padding:18px 22px;text-align:center;}
+.sobre-tag-card strong{display:block;font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--teal);}
+.sobre-tag-card span{font-size:.75rem;opacity:.6;letter-spacing:.06em;}
+
+/* ESPECIALIDADES */
+.espec{padding:110px 6%;}
+.sec-h{text-align:center;max-width:560px;margin:0 auto 64px;}
+.sec-h .tag{font-size:.75rem;font-weight:500;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;}
+.sec-h h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--ink);margin-bottom:14px;line-height:1.2;}
+.sec-h h2 em{font-style:italic;color:var(--teal);}
+.sec-h p{font-size:.97rem;font-weight:300;color:var(--gray);line-height:1.8;}
+.espec-list{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(26,26,46,.06);border-radius:16px;overflow:hidden;}
+.espec-box{background:#fff;padding:36px 30px;transition:.3s;}
+.espec-box:hover{background:var(--teal-pale);}
+.espec-box i{font-size:1.6rem;color:var(--teal);margin-bottom:16px;display:block;}
+.espec-box h4{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink);margin-bottom:10px;}
+.espec-box p{font-size:.87rem;font-weight:300;color:var(--gray);line-height:1.7;}
+
+/* SAÚDE MENTAL MASCULINA */
+.masc{background:var(--ink);padding:110px 6%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.masc-img{border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.masc-img img{width:100%;height:500px;object-fit:cover;display:block;filter:grayscale(10%);}
+.masc-content .tag{font-size:.75rem;font-weight:500;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;}
+.masc-content h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;margin-bottom:22px;line-height:1.2;}
+.masc-content h2 em{font-style:italic;color:var(--teal);}
+.masc-content p{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:18px;}
+.masc-items{display:flex;flex-direction:column;gap:16px;margin-top:32px;}
+.masc-item{display:flex;align-items:flex-start;gap:14px;}
+.masc-item i{color:var(--teal);font-size:1.1rem;margin-top:2px;flex-shrink:0;}
+.masc-item span{font-size:.93rem;color:rgba(255,255,255,.7);line-height:1.6;}
+
+/* PROCESSO */
+.processo{background:var(--sand);padding:110px 6%;}
+.proc-steps{display:flex;gap:0;position:relative;margin-top:64px;}
+.proc-steps::before{content:'';position:absolute;top:36px;left:calc(100%/8);right:calc(100%/8);height:1px;background:var(--line);}
+.proc-step{flex:1;text-align:center;padding:0 16px;}
+.proc-step-num{width:72px;height:72px;border-radius:50%;border:1.5px solid var(--teal);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--teal);margin:0 auto 24px;background:#fff;position:relative;z-index:1;}
+.proc-step h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--ink);margin-bottom:10px;}
+.proc-step p{font-size:.84rem;font-weight:300;color:var(--gray);line-height:1.7;}
+
+/* DEPOIMENTOS */
+.depoi{padding:110px 6%;}
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;}
+.depoi-card{border:1px solid rgba(26,26,46,.08);border-radius:16px;padding:32px 28px;transition:.3s;}
+.depoi-card:hover{border-color:var(--teal);box-shadow:0 8px 30px rgba(42,157,143,.1);}
+.depoi-quote{font-size:2rem;color:var(--teal);font-family:'Playfair Display',serif;line-height:1;margin-bottom:16px;}
+.depoi-text{font-size:.93rem;font-weight:300;color:var(--gray);line-height:1.8;margin-bottom:24px;font-style:italic;}
+.depoi-author{display:flex;align-items:center;gap:12px;}
+.depoi-av{width:42px;height:42px;border-radius:50%;background:var(--teal-pale);display:flex;align-items:center;justify-content:center;color:var(--teal);font-weight:600;flex-shrink:0;}
+.depoi-author strong{font-size:.9rem;color:var(--ink);display:block;}
+.depoi-author span{font-size:.78rem;color:var(--gray);}
+
+/* AGENDAMENTO */
+.agenda{background:var(--ink);padding:110px 6%;}
+.agenda-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+.agenda-info .tag{font-size:.75rem;font-weight:500;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;}
+.agenda-info h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;margin-bottom:22px;line-height:1.2;}
+.agenda-info h2 em{font-style:italic;color:var(--teal);}
+.agenda-info p{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:32px;}
+.contact-items{display:flex;flex-direction:column;gap:16px;}
+.contact-item{display:flex;align-items:center;gap:14px;}
+.contact-item i{font-size:1.1rem;color:var(--teal);}
+.contact-item span{font-size:.92rem;color:rgba(255,255,255,.65);}
+.agenda-form{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:40px 36px;}
+.form-g{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.form-g label{font-size:.75rem;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;}
+.form-g input,.form-g select,.form-g textarea{padding:13px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.93rem;color:#fff;transition:.3s;}
+.form-g input::placeholder{color:rgba(255,255,255,.3);}
+.form-g input:focus,.form-g select:focus,.form-g textarea:focus{outline:none;border-color:var(--teal);}
+.form-g select option{background:var(--ink2);color:#fff;}
+.form-g textarea{resize:vertical;min-height:90px;}
+.btn-agenda{width:100%;background:#25d366;color:#fff;padding:16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.3s;margin-top:8px;}
+.btn-agenda:hover{background:#1da851;}
+
+/* FAQ */
+.faq{background:var(--sand);padding:110px 6%;}
+.faq-inner{max-width:740px;margin:0 auto;}
+.faq-item{border-bottom:1px solid rgba(26,26,46,.1);padding:24px 0;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:500;font-size:.97rem;color:var(--ink);user-select:none;}
+.faq-q i{color:var(--teal);transition:transform .3s;font-size:1.1rem;flex-shrink:0;}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{display:none;padding-top:16px;font-size:.9rem;font-weight:300;color:var(--gray);line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+
+/* FOOTER */
+footer{background:var(--ink2);padding:60px 6% 28px;}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.foot-brand p{font-size:.88rem;color:rgba(255,255,255,.4);line-height:1.8;margin-top:14px;max-width:240px;}
+.foot-col h5{font-size:.72rem;font-weight:500;color:rgba(255,255,255,.35);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col ul a{font-size:.88rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s;}
+.foot-col ul a:hover{color:var(--teal);}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-bottom p{font-size:.8rem;color:rgba(255,255,255,.3);}
+.soc-row{display:flex;gap:12px;}
+.soc-a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.95rem;text-decoration:none;transition:.3s;}
+.soc-a:hover{background:var(--teal);border-color:var(--teal);color:#fff;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:130px 6% 80px;}
+  .sobre,.masc{grid-template-columns:1fr;}
+  .sobre-img-wrap,.masc-img{display:none;}
+  .espec-list{grid-template-columns:1fr 1fr;}
+  .proc-steps{flex-direction:column;gap:32px;}
+  .proc-steps::before{display:none;}
+  .agenda-inner{grid-template-columns:1fr;}
+  .foot-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-btn{display:none;}
+  .ham{display:flex;}
+  .espec-list{grid-template-columns:1fr;}
+  .depoi-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:24px;}
+  .foot-top{grid-template-columns:1fr;}
+  .foot-bottom{flex-direction:column;text-align:center;}
+  .hero-left{padding:100px 5% 60px;}
+}
+@media(max-width:480px){
+  .proc-steps{gap:24px;}
+  .hero-actions{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<a href="javascript:history.back()" class="btn-voltar" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+<nav id="nav" aria-label="Navegação principal">
+  <div class="logo">
+    <div class="logo-name">Dr. André Lima</div>
+    <div class="logo-sub">Psicólogo Clínico · CRP 02/789012</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#agendamento" class="nav-btn">Agendar Sessão</a>
+  <button class="ham" id="ham" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob" id="mob" role="dialog" aria-label="Menu mobile">
+  <button class="mob-close" id="mob-close" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#sobre" onclick="cM()">Sobre</a>
+  <a href="#especialidades" onclick="cM()">Especialidades</a>
+  <a href="#processo" onclick="cM()">Processo</a>
+  <a href="#depoimentos" onclick="cM()">Depoimentos</a>
+  <a href="#agendamento" onclick="cM()">Agendar Sessão</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <div class="hero-left">
+    <div class="hero-pill"><i class="ri-mental-health-line"></i> Psicologia Clínica & Saúde Mental</div>
+    <h1 class="hero-title">Cuidar da mente<br>é um ato de<br><em><span>coragem.</span></em></h1>
+    <p class="hero-text">Atendimento psicológico humanizado para quem busca clareza, equilíbrio emocional e uma vida com mais sentido. Especialista em saúde mental masculina e ansiedade.</p>
+    <div class="hero-actions">
+      <a href="#agendamento" class="btn-hero"><i class="ri-calendar-2-line"></i> Agendar Consulta</a>
+      <a href="#sobre" class="btn-hero-out"><i class="ri-arrow-down-line"></i> Conhecer mais</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>10+</strong><span>Anos de experiência</span></div>
+      <div class="stat"><strong>2.000+</strong><span>Pacientes atendidos</span></div>
+      <div class="stat"><strong>98%</strong><span>Satisfação dos pacientes</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=900&fit=crop&crop=face&auto=format" alt="Dr. André Lima" loading="eager">
+    <div class="hero-deco"></div>
+    <div class="hero-deco hero-deco2"></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-content">
+    <div class="tag">Quem sou eu</div>
+    <h2>Dr. André Lima,<br><em>Psicólogo Clínico</em></h2>
+    <p>Com mais de dez anos de experiência clínica, dedico minha prática a oferecer um espaço genuíno de cuidado e transformação. Acredito que a terapia não é um luxo — é uma necessidade tão legítima quanto cuidar da saúde física.</p>
+    <p>Minha abordagem combina rigor técnico com escuta humana. Cada pessoa que atendo carrega uma história única, e meu compromisso é com essa singularidade.</p>
+    <div class="creds">
+      <div class="cred"><i class="ri-graduation-cap-line"></i><span>Psicologia — UFPE (2013)</span></div>
+      <div class="cred"><i class="ri-award-line"></i><span>Especialização em Psicologia Clínica</span></div>
+      <div class="cred"><i class="ri-book-open-line"></i><span>Formação em Terapia Cognitivo-Comportamental</span></div>
+      <div class="cred"><i class="ri-group-line"></i><span>CRP 02/789012 — Ativo</span></div>
+    </div>
+    <a href="#agendamento" class="btn-hero" style="width:fit-content;margin-top:8px;"><i class="ri-calendar-line"></i> Agendar Primeira Consulta</a>
+  </div>
+  <div class="sobre-img-wrap">
+    <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=700&h=900&fit=crop&auto=format" alt="Consultório Dr. André Lima" loading="lazy">
+    <div class="sobre-tag-card"><strong>10+</strong><span>Anos<br>Experiência</span></div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section class="espec" id="especialidades">
+  <div class="sec-h">
+    <div class="tag">Áreas de atuação</div>
+    <h2>Em que posso<br><em>te ajudar</em></h2>
+    <p>Atendimento especializado para diversas demandas da saúde mental e desenvolvimento humano.</p>
+  </div>
+  <div class="espec-list">
+    <div class="espec-box"><i class="ri-storm-line"></i><h4>Ansiedade e Pânico</h4><p>Tratamento de transtornos ansiosos, crises de pânico e preocupações que impedem o dia a dia.</p></div>
+    <div class="espec-box"><i class="ri-cloudy-2-line"></i><h4>Depressão</h4><p>Acompanhamento especializado para episódios depressivos, desmotivação e perda de prazer.</p></div>
+    <div class="espec-box"><i class="ri-fire-line"></i><h4>Burnout e Estresse</h4><p>Esgotamento profissional, pressão no trabalho e recuperação do equilíbrio emocional.</p></div>
+    <div class="espec-box"><i class="ri-user-3-line"></i><h4>Saúde Mental Masculina</h4><p>Espaço seguro para homens falarem sobre emoções, pressões e desafios da masculinidade.</p></div>
+    <div class="espec-box"><i class="ri-links-line"></i><h4>Relacionamentos</h4><p>Dificuldades em vínculos afetivos, comunicação não-violenta e padrões relacionais.</p></div>
+    <div class="espec-box"><i class="ri-compass-3-line"></i><h4>Desenvolvimento Pessoal</h4><p>Autoconhecimento, tomada de decisões, propósito de vida e construção de identidade.</p></div>
+  </div>
+</section>
+
+<!-- SAÚDE MENTAL MASCULINA DESTAQUE -->
+<section class="masc">
+  <div class="masc-img">
+    <img src="https://images.unsplash.com/photo-1596460107916-430662021049?w=700&h=700&fit=crop&auto=format" alt="Saúde Mental Masculina" loading="lazy">
+  </div>
+  <div class="masc-content">
+    <div class="tag">Especialidade em destaque</div>
+    <h2>Saúde Mental<br><em>Masculina</em></h2>
+    <p>Homens são condicionados a acreditar que pedir ajuda é fraqueza. Mas ignorar a dor emocional tem consequências reais. Meu consultório é um espaço sem julgamentos, onde você pode ser honesto sobre o que sente.</p>
+    <p>Trabalho com homens que enfrentam pressão profissional, dificuldades nos relacionamentos, sensação de vazio, ou simplesmente querem se conhecer melhor.</p>
+    <div class="masc-items">
+      <div class="masc-item"><i class="ri-check-line"></i><span>Sem julgamentos sobre expressões emocionais</span></div>
+      <div class="masc-item"><i class="ri-check-line"></i><span>Abordagem prática e orientada a resultados</span></div>
+      <div class="masc-item"><i class="ri-check-line"></i><span>Sigilo absoluto em todas as sessões</span></div>
+      <div class="masc-item"><i class="ri-check-line"></i><span>Presencial em Recife ou online, com flexibilidade de horário</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="processo" id="processo">
+  <div class="sec-h">
+    <div class="tag">Como funciona</div>
+    <h2>O processo<br><em>terapêutico</em></h2>
+  </div>
+  <div class="proc-steps">
+    <div class="proc-step"><div class="proc-step-num">1</div><h4>Primeiro Contato</h4><p>Você entra em contato pelo WhatsApp ou formulário. Respondo em até 24 horas.</p></div>
+    <div class="proc-step"><div class="proc-step-num">2</div><h4>Sessão Inicial</h4><p>Uma conversa para nos conhecermos, entender sua demanda e ver a nossa compatibilidade.</p></div>
+    <div class="proc-step"><div class="proc-step-num">3</div><h4>Planejamento</h4><p>Definimos os objetivos e frequência do tratamento conforme suas necessidades.</p></div>
+    <div class="proc-step"><div class="proc-step-num">4</div><h4>Acompanhamento</h4><p>Sessões regulares com reavaliações periódicas para garantir sua evolução.</p></div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoi" id="depoimentos">
+  <div class="sec-h">
+    <div class="tag">Depoimentos</div>
+    <h2>O que meus<br><em>pacientes dizem</em></h2>
+  </div>
+  <div class="depoi-grid">
+    <div class="depoi-card"><div class="depoi-quote">"</div><p class="depoi-text">Como homem, nunca achei que terapia fosse para mim. O Dr. André mudou isso completamente. Me sinto mais presente no trabalho e nos meus relacionamentos.</p><div class="depoi-author"><div class="depoi-av">C</div><div><strong>Carlos R.</strong><span>Paciente há 1 ano e 3 meses</span></div></div></div>
+    <div class="depoi-card"><div class="depoi-quote">"</div><p class="depoi-text">Cheguei com burnout total. Hoje consigo trabalhar sem aquela angústia constante. O processo foi intenso, mas absolutamente necessário.</p><div class="depoi-author"><div class="depoi-av">L</div><div><strong>Lucas M.</strong><span>Paciente há 9 meses</span></div></div></div>
+    <div class="depoi-card"><div class="depoi-quote">"</div><p class="depoi-text">Fui para tratar ansiedade e descobri muito mais. Aprendi a me conhecer, estabelecer limites e tomar decisões alinhadas com quem eu realmente sou.</p><div class="depoi-author"><div class="depoi-av">B</div><div><strong>Beatriz F.</strong><span>Paciente há 7 meses</span></div></div></div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section class="agenda" id="agendamento">
+  <div class="agenda-inner">
+    <div class="agenda-info">
+      <div class="tag">Agendamento</div>
+      <h2>Pronto para<br><em>dar o primeiro passo?</em></h2>
+      <p>Entre em contato para agendar sua primeira sessão. Atendo presencialmente em Recife e online para todo o Brasil.</p>
+      <div class="contact-items">
+        <div class="contact-item"><i class="ri-whatsapp-line"></i><span>(81) 9 9627-3630</span></div>
+        <div class="contact-item"><i class="ri-mail-line"></i><span>andre@andrelima.com.br</span></div>
+        <div class="contact-item"><i class="ri-map-pin-line"></i><span>Boa Viagem, Recife — PE</span></div>
+        <div class="contact-item"><i class="ri-time-line"></i><span>Seg a Sex: 8h–20h · Sáb: 9h–14h</span></div>
+        <div class="contact-item"><i class="ri-shield-check-line"></i><span>CRP 02/789012 — Ativo</span></div>
+      </div>
+    </div>
+    <div class="agenda-form">
+      <div class="form-g"><label>Nome</label><input type="text" id="aNome" placeholder="Seu nome completo"></div>
+      <div class="form-g"><label>WhatsApp</label><input type="tel" id="aTel" placeholder="(81) 9 0000-0000"></div>
+      <div class="form-g"><label>Modalidade</label>
+        <select id="aMod"><option value="">Selecione</option><option>Presencial — Recife, PE</option><option>Online — Videochamada</option></select>
+      </div>
+      <div class="form-g"><label>Principal demanda</label>
+        <select id="aDem"><option value="">Selecione</option><option>Ansiedade / Pânico</option><option>Burnout / Estresse</option><option>Saúde Mental Masculina</option><option>Depressão</option><option>Relacionamentos</option><option>Autoconhecimento</option><option>Outro</option></select>
+      </div>
+      <div class="form-g"><label>Motivo da busca (opcional)</label><textarea id="aMsg" placeholder="Conte brevemente o que te trouxe..."></textarea></div>
+      <button class="btn-agenda" onclick="agendarWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="sec-h" style="text-align:left;margin:0 0 48px;">
+      <div class="tag">Dúvidas</div>
+      <h2>Perguntas <em>frequentes</em></h2>
+    </div>
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Quanto tempo dura o processo terapêutico?</span><i class="ri-add-line"></i></div><div class="faq-a">O tempo varia conforme cada pessoa e seus objetivos. Algumas demandas pontuais podem ser resolvidas em poucos meses. Processos mais aprofundados de autoconhecimento podem durar mais. Definimos isso juntos ao longo do tratamento.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>O que acontece na primeira sessão?</span><i class="ri-add-line"></i></div><div class="faq-a">Na primeira sessão nos conhecemos, você conta sobre sua história e o que te trouxe. Não há pressão para falar sobre tudo de uma vez. Avaliamos juntos se existe compatibilidade e, se sim, traçamos os próximos passos.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Atende pelo plano de saúde?</span><i class="ri-add-line"></i></div><div class="faq-a">Atendo de forma particular. Emito recibo para que você possa solicitar reembolso ao seu plano de saúde, caso ele preveja esse benefício. Consulte sua operadora para verificar as condições.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Preciso ter diagnóstico para começar?</span><i class="ri-add-line"></i></div><div class="faq-a">Não. A maioria das pessoas que busca terapia não tem um diagnóstico. Dificuldades emocionais, vontade de se conhecer melhor ou de mudar algum aspecto da vida são razões mais que suficientes.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>O sigilo é garantido?</span><i class="ri-add-line"></i></div><div class="faq-a">Sim. O sigilo profissional é um dever ético do psicólogo, previsto no Código de Ética Profissional. Tudo o que é compartilhado nas sessões é absolutamente confidencial.</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="logo"><div class="logo-name" style="color:#fff">Dr. André Lima</div><div class="logo-sub">Psicólogo Clínico · CRP 02/789012</div></div>
+      <p>Cuidando da saúde mental com responsabilidade, ética e profundo respeito pela singularidade de cada pessoa.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Navegação</h5>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="https://wa.me/5581996273630">(81) 9 9627-3630</a></li>
+        <li><a href="mailto:andre@andrelima.com.br">andre@andrelima.com.br</a></li>
+        <li><a href="#">Recife — PE</a></li>
+        <li><a href="#">CRP 02/789012</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>&copy; 2026 Dr. André Lima · Psicólogo CRP 02/789012 · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</p>
+    <div class="soc-row">
+      <a href="#" class="soc-a" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+      <a href="https://wa.me/5581996273630" class="soc-a" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+      <a href="#" class="soc-a" aria-label="LinkedIn"><i class="ri-linkedin-line"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="wa-float" aria-label="Fale pelo WhatsApp"><i class="ri-whatsapp-line"></i></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var ham=document.getElementById('ham');
+  var mob=document.getElementById('mob');
+  var mobClose=document.getElementById('mob-close');
+
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);});
+
+  function openM(){mob.classList.add('open');document.body.style.overflow='hidden';ham.setAttribute('aria-expanded','true');}
+  function closeM(){mob.classList.remove('open');document.body.style.overflow='';ham.setAttribute('aria-expanded','false');}
+  ham.addEventListener('click',openM);
+  mobClose.addEventListener('click',closeM);
+  window.cM=closeM;
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href');
+      if(!h||h==='#')return;
+      var el=document.querySelector(h);
+      if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+
+  window.tFaq=function(item){
+    var o=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
+    if(!o)item.classList.add('open');
+  };
+
+  window.agendarWpp=function(){
+    var nome=document.getElementById('aNome').value.trim();
+    var tel=document.getElementById('aTel').value.trim();
+    var mod=document.getElementById('aMod').value;
+    var dem=document.getElementById('aDem').value;
+    var msg=document.getElementById('aMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var texto='*🧠 Agendamento — Dr. André Lima*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(mod?'%0A*Modalidade:* '+encodeURIComponent(mod):'')
+      +(dem?'%0A*Demanda:* '+encodeURIComponent(dem):'')
+      +(msg?'%0A%0A*Mensagem:* '+encodeURIComponent(msg):'')
+      +'%0A%0A_Gostaria de agendar minha primeira consulta. Aguardo contato!_';
+    window.open('https://wa.me/5581996273630?text='+texto,'_blank');
+  };
+})();
+</script>
+</body>
+</html>

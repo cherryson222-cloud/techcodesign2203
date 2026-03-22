@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Personal Pro | Thiago Melo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee;--white:#ffffff;--dark:#0c0c10;
+  --orange:#d4500a;--orange2:#f06020;--orange3:rgba(212,80,10,.1);
+  --g1:#5a5870;--g2:#9896a8;--line:#e4e2ec;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+.grad{background:linear-gradient(135deg,var(--orange),var(--orange2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,243,238,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:.9rem 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.nav-logo{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:900;color:var(--dark);}
+.nav-logo span{background:linear-gradient(135deg,var(--orange),var(--orange2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:.84rem;font-weight:500;color:var(--g1);transition:color .3s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-cta{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;padding:.52rem 1.3rem;border-radius:50px;font-size:.82rem;font-weight:700;transition:var(--tr);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(212,80,10,.25);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.ham span{display:block;width:22px;height:2px;background:var(--dark);border-radius:1px;}
+.mob{display:none;position:fixed;inset:0;background:rgba(245,243,238,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateY(-100%);transition:transform .5s;}
+.mob.open{transform:translateY(0);}
+.mob a{font-family:'Urbanist',sans-serif;font-size:1.5rem;font-weight:800;color:var(--dark);}
+.mob a:hover{color:var(--orange);}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:var(--white);}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem clamp(2rem,5vw,4rem) 4rem clamp(1rem,4vw,2rem);position:relative;z-index:1;}
+.hero-kicker{display:flex;align-items:center;gap:.6rem;margin-bottom:1.8rem;}
+.hk-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,80,10,.4);}50%{box-shadow:0 0 0 6px rgba(212,80,10,0);}}
+.hk-txt{font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);}
+.hero-title{font-family:'Urbanist',sans-serif;font-size:clamp(2.6rem,5vw,4rem);font-weight:900;letter-spacing:-2.5px;line-height:1.02;margin-bottom:1.2rem;}
+.hero-sub{font-size:.98rem;color:var(--g1);line-height:1.85;max-width:440px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-orange{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;padding:.9rem 1.8rem;border-radius:50px;font-size:.88rem;font-weight:700;transition:var(--tr);}
+.btn-orange:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(212,80,10,.25);}
+.btn-out{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--dark);border:1.5px solid var(--line);padding:.88rem 1.7rem;border-radius:50px;font-size:.88rem;font-weight:600;transition:var(--tr);}
+.btn-out:hover{border-color:var(--orange);color:var(--orange);}
+.hero-creds{display:flex;gap:2rem;flex-wrap:wrap;}
+.hc-n{font-family:'Urbanist',sans-serif;font-size:1.8rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--orange),var(--orange2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hc-l{font-size:.7rem;color:var(--g2);text-transform:uppercase;letter-spacing:1px;margin-top:.15rem;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;object-position:top center;}
+.hero-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--white) 0%,transparent 15%);z-index:1;}
+.hero-badge{position:absolute;bottom:2.5rem;right:2rem;z-index:2;background:rgba(12,12,16,.9);border:1px solid rgba(212,80,10,.25);padding:1.1rem 1.5rem;backdrop-filter:blur(12px);}
+.hb-n{font-family:'Urbanist',sans-serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--orange),var(--orange2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hb-l{font-size:.68rem;color:rgba(240,238,232,.5);margin-top:.2rem;}
+
+.section{padding:clamp(4rem,7vw,6rem) 0;}
+.sec-eye{font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:.7rem;}
+.sec-title{font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.1;color:var(--dark);}
+.sec-sub{font-size:.95rem;color:var(--g1);line-height:1.8;max-width:560px;margin-top:.7rem;}
+.center{text-align:center;}
+.center .sec-sub{margin-left:auto;margin-right:auto;}
+
+/* METODOLOGIA */
+.met-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;}
+.met-card{background:var(--white);border:1px solid var(--line);padding:1.8rem;transition:var(--tr);}
+.met-card:hover{border-color:rgba(212,80,10,.3);transform:translateY(-4px);box-shadow:0 12px 32px rgba(212,80,10,.08);}
+.mc-num{font-family:'Urbanist',sans-serif;font-size:2.8rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--orange),var(--orange2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.8rem;}
+.mc-name{font-family:'Urbanist',sans-serif;font-size:.95rem;font-weight:800;margin-bottom:.4rem;color:var(--dark);}
+.mc-desc{font-size:.82rem;color:var(--g1);line-height:1.7;}
+
+/* ANTES E DEPOIS */
+.ab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.ab-card{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:var(--tr);}
+.ab-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.07);}
+.ab-imgs{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.ab-img{height:180px;overflow:hidden;position:relative;}
+.ab-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3);}
+.ab-label{position:absolute;bottom:.5rem;left:.5rem;background:rgba(12,12,16,.8);color:#fff;font-size:.6rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:.2rem .5rem;}
+.ab-body{padding:1.2rem;}
+.ab-name{font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:800;color:var(--dark);}
+.ab-result{font-size:.78rem;color:var(--orange);font-weight:700;margin-top:.2rem;}
+.ab-time{font-size:.72rem;color:var(--g2);margin-top:.1rem;}
+
+/* PLANOS PERSONAL */
+.pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.pp-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:2rem;transition:var(--tr);position:relative;}
+.pp-card.feat{border-color:var(--orange);box-shadow:0 12px 40px rgba(212,80,10,.1);}
+.pp-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font-size:.62rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:.28rem .85rem;border-radius:50px;white-space:nowrap;}
+.pp-name{font-family:'Urbanist',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:.5rem;}
+.pp-sess{font-family:'Urbanist',sans-serif;font-size:1.4rem;font-weight:900;color:var(--dark);margin-bottom:.2rem;}
+.pp-price{font-size:.82rem;color:var(--g1);margin-bottom:1.2rem;}
+.pp-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.6rem;}
+.pp-list li{display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--g1);}
+.pp-list li i{font-size:.9rem;color:var(--orange);flex-shrink:0;}
+.pp-btn{width:100%;padding:.85rem;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.84rem;font-weight:800;cursor:pointer;border:none;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.pp-btn.primary{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;}
+.pp-btn.primary:hover{box-shadow:0 8px 20px rgba(212,80,10,.25);}
+.pp-btn.out{background:transparent;color:var(--dark);border:1.5px solid var(--line);}
+.pp-btn.out:hover{border-color:var(--orange);color:var(--orange);}
+
+/* AGENDA */
+.agenda-form{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:2.5rem;max-width:600px;margin:3rem auto 0;position:relative;}
+.agenda-form::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:20px 20px 0 0;}
+.af-title{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:800;color:var(--dark);margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem;}
+.af-title i{color:var(--orange);}
+.cf-field{margin-bottom:.8rem;position:relative;}
+.cf-field i.fi{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--g2);font-size:.88rem;pointer-events:none;}
+.cf-input{width:100%;padding:.8rem .9rem .8rem 2.5rem;background:var(--bg);border:1.5px solid var(--line);color:var(--dark);font-family:'Figtree',sans-serif;font-size:.85rem;border-radius:12px;transition:border-color .3s;}
+.cf-input:focus{outline:none;border-color:var(--orange);}
+.cf-input::placeholder{color:var(--g2);}
+.cf-ta{resize:none;height:80px;padding-top:.8rem;}
+.cf-btn{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;border:none;border-radius:12px;font-family:'Urbanist',sans-serif;font-size:.88rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:var(--tr);}
+.cf-btn:hover{box-shadow:0 10px 28px rgba(212,80,10,.25);}
+
+/* DEP */
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;}
+.dep-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.8rem;transition:border-color .3s;}
+.dep-card:hover{border-color:rgba(212,80,10,.25);}
+.dep-stars{display:flex;gap:.2rem;margin-bottom:1rem;}
+.dep-stars i{font-size:.85rem;color:var(--orange);}
+.dep-text{font-size:.85rem;color:var(--g1);line-height:1.75;font-style:italic;margin-bottom:1.2rem;}
+.dep-author{display:flex;align-items:center;gap:.8rem;}
+.dep-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange2));display:flex;align-items:center;justify-content:center;font-family:'Urbanist',sans-serif;font-size:.85rem;font-weight:900;color:#fff;flex-shrink:0;}
+.dep-name{font-size:.85rem;font-weight:700;color:var(--dark);}
+.dep-role{font-size:.72rem;color:var(--g2);}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;margin-top:3rem;max-width:760px;margin-left:auto;margin-right:auto;}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .3s;}
+.faq-item.open{border-color:rgba(212,80,10,.3);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;user-select:none;}
+.faq-q-txt{font-family:'Urbanist',sans-serif;font-size:.9rem;font-weight:700;color:var(--dark);}
+.faq-tog{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(212,80,10,.25);display:flex;align-items:center;justify-content:center;color:var(--orange);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-tog{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 1.3rem;}
+.faq-item.open .faq-a{max-height:200px;padding:0 1.3rem 1.1rem;}
+.faq-a p{font-size:.83rem;color:var(--g1);line-height:1.8;}
+
+footer{background:#0c0c10;padding:3.5rem 0 1.5rem;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.fb-name{font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:900;color:#f0eee8;margin-bottom:.5rem;}
+.fb-about{font-size:.78rem;color:#4a4860;line-height:1.7;max-width:220px;}
+.footer-col h4{font-family:'Urbanist',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(240,238,232,.25);margin-bottom:.9rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.footer-col ul li a{font-size:.8rem;color:#4a4860;transition:color .3s;}
+.footer-col ul li a:hover{color:#f0eee8;}
+.footer-bottom{padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:.74rem;color:#4a4860;}
+.soc-row{display:flex;gap:.5rem;}
+.soc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#4a4860;font-size:.9rem;transition:var(--tr);}
+.soc:hover{background:var(--orange);color:#fff;border-color:var(--orange);}
+
+@media(max-width:1024px){.hero{grid-template-columns:1fr;}.hero-right{display:none;}.hero-left{padding-top:7rem;}.met-grid{grid-template-columns:1fr 1fr;}.ab-grid{grid-template-columns:1fr 1fr;}.pp-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none;}.ham{display:flex;}.mob{display:flex;}.ab-grid{grid-template-columns:1fr;}.dep-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.hero-btns{flex-direction:column;}.hero-btns a{justify-content:center;}.met-grid{grid-template-columns:1fr 1fr;}.hero-creds{gap:1.2rem;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo"><span>Thiago</span> Melo · Personal</div>
+      <ul class="nav-links">
+        <li><a href="#metodologia">Metodologia</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="https://wa.me/5581999999999" class="nav-cta" target="_blank">Agendar sessão</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<nav class="mob" id="mob">
+  <a href="#metodologia" class="ml">Metodologia</a>
+  <a href="#resultados" class="ml">Resultados</a>
+  <a href="#planos" class="ml">Planos</a>
+  <a href="#agenda" class="ml">Agenda</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-kicker"><span class="hk-dot"></span><span class="hk-txt">Personal Trainer · CREF 12345 · Recife</span></div>
+    <h1 class="hero-title">Seu corpo.<br>Minha <span class="grad">expertise.</span><br>Resultado garantido.</h1>
+    <p class="hero-sub">Treinamento 100% personalizado, metodologia comprovada e acompanhamento completo para você alcançar o corpo que sempre quis.</p>
+    <div class="hero-btns">
+      <a href="#agenda" class="btn-orange"><i class="ri-calendar-check-line"></i> Agendar sessão experimental</a>
+      <a href="#resultados" class="btn-out">Ver resultados <i class="ri-arrow-right-line"></i></a>
+    </div>
+    <div class="hero-creds">
+      <div><div class="hc-n">320+</div><div class="hc-l">Alunos transformados</div></div>
+      <div><div class="hc-n">12a</div><div class="hc-l">De experiência</div></div>
+      <div><div class="hc-n">4.9★</div><div class="hc-l">Avaliação</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&h=900&fit=crop" alt="Thiago Melo Personal Trainer">
+    <div class="hero-badge"><div class="hb-n">CREF</div><div class="hb-l">12345-G/PE · Certificado</div></div>
+  </div>
+</section>
+
+<section class="section" id="metodologia" style="background:var(--white);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Como funciona</div>
+      <h2 class="sec-title">Minha <span class="grad">metodologia</span></h2>
+      <p class="sec-sub">Um processo estruturado para maximizar seus resultados de forma segura, progressiva e sustentável.</p>
+    </div>
+    <div class="met-grid">
+      <div class="met-card"><div class="mc-num">01</div><div class="mc-name">Avaliação completa</div><div class="mc-desc">Bioimpedância, anamnese, testes funcionais e análise postural para entender seu ponto de partida.</div></div>
+      <div class="met-card"><div class="mc-num">02</div><div class="mc-name">Planejamento</div><div class="mc-desc">Periodização individualizada com micro e macrociclos adaptados ao seu objetivo e estilo de vida.</div></div>
+      <div class="met-card"><div class="mc-num">03</div><div class="mc-name">Execução supervisionada</div><div class="mc-desc">Cada sessão com acompanhamento técnico presencial para garantir segurança e máximo rendimento.</div></div>
+      <div class="met-card"><div class="mc-num">04</div><div class="mc-name">Reavaliação mensal</div><div class="mc-desc">Medições e ajustes mensais para adaptar o programa à sua evolução e manter o progresso acelerado.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="resultados">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Transformações reais</div>
+      <h2 class="sec-title">Antes e <span class="grad">depois</span></h2>
+      <p class="sec-sub">Resultados reais de alunos reais. Cada transformação é única e conquistada com dedicação mútua.</p>
+    </div>
+    <div class="ab-grid">
+      <div class="ab-card">
+        <div class="ab-imgs">
+          <div class="ab-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=300&h=360&fit=crop" alt="Antes"><span class="ab-label">Antes</span></div>
+          <div class="ab-img"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=300&h=360&fit=crop" alt="Depois"><span class="ab-label">Depois</span></div>
+        </div>
+        <div class="ab-body"><div class="ab-name">Carlos M., 34 anos</div><div class="ab-result">− 22kg · +8kg massa muscular</div><div class="ab-time">Em 8 meses de treino</div></div>
+      </div>
+      <div class="ab-card">
+        <div class="ab-imgs">
+          <div class="ab-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300&h=360&fit=crop" alt="Antes"><span class="ab-label">Antes</span></div>
+          <div class="ab-img"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&h=360&fit=crop" alt="Depois"><span class="ab-label">Depois</span></div>
+        </div>
+        <div class="ab-body"><div class="ab-name">Marina S., 28 anos</div><div class="ab-result">− 15kg · Definição completa</div><div class="ab-time">Em 6 meses de treino</div></div>
+      </div>
+      <div class="ab-card">
+        <div class="ab-imgs">
+          <div class="ab-img"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=300&h=360&fit=crop" alt="Antes"><span class="ab-label">Antes</span></div>
+          <div class="ab-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=300&h=360&fit=crop" alt="Depois"><span class="ab-label">Depois</span></div>
+        </div>
+        <div class="ab-body"><div class="ab-name">Roberto F., 45 anos</div><div class="ab-result">− 18kg · Saúde recuperada</div><div class="ab-time">Em 10 meses de treino</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="planos" style="background:var(--white);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Investimento</div>
+      <h2 class="sec-title">Planos de <span class="grad">treinamento</span></h2>
+    </div>
+    <div class="pp-grid">
+      <div class="pp-card">
+        <div class="pp-name">Starter</div>
+        <div class="pp-sess">2 sessões/semana</div>
+        <div class="pp-price">Consulte o valor mensal</div>
+        <ul class="pp-list">
+          <li><i class="ri-check-line"></i> Avaliação física completa</li>
+          <li><i class="ri-check-line"></i> Programa personalizado</li>
+          <li><i class="ri-check-line"></i> Acompanhamento presencial</li>
+          <li><i class="ri-check-line"></i> Suporte via WhatsApp</li>
+        </ul>
+        <button class="pp-btn out" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Saber mais</button>
+      </div>
+      <div class="pp-card feat">
+        <div class="pp-badge">Mais resultado</div>
+        <div class="pp-name">Intensivo</div>
+        <div class="pp-sess">4 sessões/semana</div>
+        <div class="pp-price">Consulte o valor mensal</div>
+        <ul class="pp-list">
+          <li><i class="ri-check-line"></i> Tudo do Starter</li>
+          <li><i class="ri-check-line"></i> Avaliação quinzenal</li>
+          <li><i class="ri-check-line"></i> Planilha de dieta</li>
+          <li><i class="ri-check-line"></i> Treino de férias incluso</li>
+        </ul>
+        <button class="pp-btn primary" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-fire-line"></i> Quero este plano</button>
+      </div>
+      <div class="pp-card">
+        <div class="pp-name">Elite</div>
+        <div class="pp-sess">6 sessões/semana</div>
+        <div class="pp-price">Consulte o valor mensal</div>
+        <ul class="pp-list">
+          <li><i class="ri-check-line"></i> Tudo do Intensivo</li>
+          <li><i class="ri-check-line"></i> Acompanhamento diário</li>
+          <li><i class="ri-check-line"></i> Suporte nutricional completo</li>
+          <li><i class="ri-check-line"></i> Disponibilidade prioritária</li>
+        </ul>
+        <button class="pp-btn out" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Saber mais</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="agenda">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Experimente</div>
+      <h2 class="sec-title">Agende sua <span class="grad">primeira sessão</span></h2>
+      <p class="sec-sub">A primeira sessão é experimental e gratuita. Vamos nos conhecer e montar seu plano.</p>
+    </div>
+    <div class="agenda-form">
+      <div class="af-title"><i class="ri-calendar-check-line"></i> Agendar sessão experimental gratuita</div>
+      <div class="cf-field"><i class="fi ri-user-3-line"></i><input type="text" class="cf-input" placeholder="Seu nome completo"></div>
+      <div class="cf-field"><i class="fi ri-whatsapp-line"></i><input type="tel" class="cf-input" placeholder="WhatsApp com DDD"></div>
+      <div class="cf-field"><i class="fi ri-focus-3-line"></i>
+        <select class="cf-input" style="padding-left:2.5rem;appearance:none;">
+          <option value="">Seu objetivo principal</option>
+          <option>Emagrecimento</option><option>Ganho de massa</option>
+          <option>Condicionamento</option><option>Saúde e qualidade de vida</option>
+          <option>Reabilitação</option><option>Performance esportiva</option>
+        </select>
+      </div>
+      <div class="cf-field"><i class="fi ri-map-pin-line"></i>
+        <select class="cf-input" style="padding-left:2.5rem;appearance:none;">
+          <option value="">Local de preferência</option>
+          <option>Na academia parceira</option>
+          <option>Em domicílio</option>
+          <option>Ao ar livre</option>
+          <option>Online (por vídeo)</option>
+        </select>
+      </div>
+      <button class="cf-btn" onclick="window.open('https://wa.me/5581999999999','_blank')"><i class="ri-whatsapp-line"></i> Agendar sessão gratuita</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="center">
+      <div class="sec-eye">Depoimentos</div>
+      <h2 class="sec-title">O que dizem <span class="grad">meus alunos</span></h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Thiago mudou minha vida. Em 8 meses perdi 22kg e ganhei uma confiança que não tinha há anos. Cada detalhe do treino é pensado especialmente para mim."</p><div class="dep-author"><div class="dep-av">CM</div><div><div class="dep-name">Carlos M.</div><div class="dep-role">Aluno há 10 meses</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"O acompanhamento é impressionante. Ele sabe exatamente quando aumentar a carga, quando descansar e como me motivar mesmo nos dias mais difíceis."</p><div class="dep-author"><div class="dep-av">MS</div><div><div class="dep-name">Marina S.</div><div class="dep-role">Aluna há 7 meses</div></div></div></div>
+      <div class="dep-card"><div class="dep-stars"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i></div><p class="dep-text">"Comecei com 45 anos achando que era tarde demais. Thiago me provou o contrário. Nunca me senti tão forte e saudável na vida."</p><div class="dep-author"><div class="dep-av">RF</div><div><div class="dep-name">Roberto F.</div><div class="dep-role">Aluno há 11 meses</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="center"><div class="sec-eye">Dúvidas</div><h2 class="sec-title">Perguntas <span class="grad">frequentes</span></h2></div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">A sessão experimental é realmente gratuita?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim, 100% gratuita. Inclui avaliação física, conversa sobre seus objetivos e uma sessão de treino experimental de 45 minutos. Sem compromisso de contratar.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Atende a domicílio?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Sim! Atendo em domicílio, academias parceiras, parques e de forma online. O local é adaptado conforme sua preferência e disponibilidade de equipamentos.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Preciso ter experiência com treino?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Não. Atendo desde iniciantes absolutos até atletas de alto rendimento. O programa é sempre adaptado ao seu nível atual e progride de forma segura e gradual.</p></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q"><span class="faq-q-txt">Os planos têm duração mínima?</span><div class="faq-tog"><i class="ri-add-line"></i></div></div><div class="faq-a"><p>Trabalho com mínimo de 1 mês, mas recomendo pelo menos 3 meses para ver resultados consistentes. Resultados reais levam tempo — e meu trabalho é acelerar esse processo ao máximo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="fb-name" style="background:linear-gradient(135deg,var(--orange),var(--orange2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Thiago Melo</div><div style="font-size:.72rem;color:#4a4860;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:1px;">Personal Trainer · CREF 12345-G/PE</div><p class="fb-about">12 anos transformando vidas através do treinamento personalizado e dedicação total.</p><div class="soc-row" style="margin-top:1rem;"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-youtube-fill"></i></a><a href="https://wa.me/5581999999999" target="_blank" class="soc"><i class="ri-whatsapp-fill"></i></a></div></div>
+      <div class="footer-col"><h4>Serviços</h4><ul><li><a href="#">Treino presencial</a></li><li><a href="#">Treino online</a></li><li><a href="#">Avaliação física</a></li><li><a href="#">Consultoria nutricional</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="#">(81) 9 9666-7788</a></li><li><a href="#">thiago@personalpro.com.br</a></li><li><a href="#">Recife – PE e região</a></li><li><a href="#">Seg–Sáb · 6h–21h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Thiago Melo Personal Trainer. CREF 12345-G/PE.</p><div class="soc-row"><a href="#" class="soc"><i class="ri-instagram-fill"></i></a><a href="#" class="soc"><i class="ri-youtube-fill"></i></a></div></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var ham=document.getElementById('ham'),mob=document.getElementById('mob');
+  if(ham&&mob){ham.addEventListener('click',function(){mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');document.body.style.overflow='';});});}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.toggleFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+})();
+</script>
+</body>
+</html>

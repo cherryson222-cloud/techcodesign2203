@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Felipe Ramos | Nutrição Esportiva & Performance · Recife PE</title>
+<meta name="description" content="Nutricionista esportivo especializado em performance, ganho muscular e emagrecimento para atletas. Atendimento presencial em Recife e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{
+  --orange:#e8610a;
+  --orange-light:#ff7b2e;
+  --orange-pale:#fff3ec;
+  --dark:#0f0a06;
+  --dark2:#1c1208;
+  --gray:#9a8a7a;
+  --sand:#f5f0e8;
+  --white:#fff;
+  --line:rgba(232,97,10,.2);
+  --shadow:0 8px 40px rgba(15,10,6,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;}
+
+.btn-voltar{position:fixed;top:20px;left:20px;z-index:9999;background:var(--orange);color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(232,97,10,.4);transition:background .3s;}
+.btn-voltar:hover{background:#bf500a;}
+
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;transition:.4s;}
+nav.scrolled{background:rgba(15,10,6,.95);backdrop-filter:blur(14px);box-shadow:0 2px 24px rgba(0,0,0,.4);}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#fff;text-decoration:none;letter-spacing:.04em;}
+.nav-logo span{color:var(--orange);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:400;color:rgba(255,255,255,.6);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-btn{background:var(--orange);color:#fff;padding:11px 26px;border-radius:6px;font-size:.85rem;font-weight:600;text-decoration:none;transition:.3s;}
+.nav-btn:hover{background:var(--orange-light);}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.ham span{width:22px;height:2px;background:#fff;display:block;border-radius:2px;transition:.3s;}
+.mob{display:none;position:fixed;inset:0;background:var(--dark);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mob.open{display:flex;}
+.mob a{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;color:#fff;text-decoration:none;transition:color .3s;}
+.mob a:hover{color:var(--orange);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#fff;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--dark) 45%,#2a1200 100%);}
+.hero-left{padding:140px 5% 80px 8%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 18px;border-radius:4px;font-size:.75rem;color:var(--orange-light);letter-spacing:.12em;text-transform:uppercase;margin-bottom:36px;width:fit-content;}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,5vw,4.4rem);font-weight:800;line-height:1.05;color:#fff;margin-bottom:24px;}
+.hero-title span{color:var(--orange);}
+.hero-text{font-size:1rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;max-width:420px;margin-bottom:44px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-ora{background:var(--orange);color:#fff;padding:16px 36px;border-radius:6px;font-size:.92rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.3s;}
+.btn-ora:hover{background:var(--orange-light);}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);padding:16px 36px;border-radius:6px;font-size:.92rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:.3s;}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);}
+.hero-stats{display:flex;gap:40px;margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap;}
+.stat strong{display:block;font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#fff;}
+.stat span{font-size:.78rem;color:rgba(255,255,255,.4);letter-spacing:.06em;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;filter:grayscale(15%) contrast(1.1);}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--dark) 0%,transparent 40%);}
+
+/* MACROS */
+.macros{background:var(--dark2);padding:80px 6%;}
+.macros-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.macro-box{padding:40px 32px;text-align:center;border-right:1px solid rgba(255,255,255,.05);}
+.macro-box:last-child{border-right:none;}
+.macro-pct{font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;line-height:1;margin-bottom:8px;}
+.macro-name{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
+.macro-desc{font-size:.84rem;color:rgba(255,255,255,.4);line-height:1.6;}
+.macro-box:nth-child(1) .macro-pct{color:var(--orange);}
+.macro-box:nth-child(2) .macro-pct{color:#f0c94a;}
+.macro-box:nth-child(3) .macro-pct{color:#52b8ad;}
+
+/* SEÇÕES */
+section{padding:100px 6%;}
+.sec-inner{max-width:1100px;margin:0 auto;}
+.sec-tag{font-size:.72rem;font-weight:600;color:var(--orange);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;}
+.sec-h{font-family:'Syne',sans-serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:800;line-height:1.15;color:#fff;margin-bottom:16px;}
+.sec-h em{color:var(--orange);font-style:normal;}
+.sec-sub{font-size:.97rem;color:rgba(255,255,255,.5);line-height:1.8;}
+.center{text-align:center;}
+.center .sec-sub{max-width:560px;margin:0 auto 56px;}
+.bg-dark2{background:var(--dark2);}
+.light-section{background:var(--sand);color:var(--dark);}
+.light-section .sec-h{color:var(--dark);}
+.light-section .sec-sub{color:#6b5a4a;}
+.light-section .sec-tag{color:var(--orange);}
+
+/* SOBRE */
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.sobre-img-wrap{border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);position:relative;}
+.sobre-img-wrap img{width:100%;height:540px;object-fit:cover;display:block;filter:grayscale(10%);}
+.sobre-badge{position:absolute;bottom:28px;right:28px;background:var(--orange);color:#fff;border-radius:8px;padding:16px 20px;text-align:center;}
+.sobre-badge strong{display:block;font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;}
+.sobre-badge span{font-size:.75rem;opacity:.85;}
+.creds{margin:24px 0;display:flex;flex-direction:column;gap:12px;}
+.cred{display:flex;align-items:center;gap:12px;font-size:.9rem;color:rgba(255,255,255,.65);}
+.cred i{color:var(--orange);flex-shrink:0;}
+
+/* ESPECIALIDADES */
+.espec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.04);border-radius:12px;overflow:hidden;margin-top:56px;}
+.espec-box{background:var(--dark2);padding:32px 28px;transition:.3s;}
+.espec-box:hover{background:rgba(232,97,10,.12);}
+.espec-box i{font-size:1.6rem;color:var(--orange);margin-bottom:14px;display:block;}
+.espec-box h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px;}
+.espec-box p{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.7;}
+
+/* PROCESSO */
+.proc-steps{display:flex;gap:0;position:relative;margin-top:56px;}
+.proc-steps::before{content:'';position:absolute;top:32px;left:calc(100%/8);right:calc(100%/8);height:1px;background:var(--line);}
+.proc-step{flex:1;text-align:center;padding:0 16px;}
+.proc-num{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--orange);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--orange);margin:0 auto 20px;background:var(--dark);position:relative;z-index:1;}
+.proc-step h4{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:8px;}
+.proc-step p{font-size:.83rem;color:rgba(255,255,255,.45);line-height:1.7;}
+
+/* PLANOS */
+.planos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.plano{border:1.5px solid rgba(255,255,255,.08);border-radius:12px;padding:36px 28px;transition:.3s;background:var(--dark2);}
+.plano.destaque{border-color:var(--orange);background:var(--orange);}
+.plano-badge{font-size:.7rem;font-weight:700;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;}
+.plano.destaque .plano-badge{color:rgba(255,255,255,.7);}
+.plano-preco{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;color:#fff;margin-bottom:4px;}
+.plano-per{font-size:.8rem;color:rgba(255,255,255,.45);margin-bottom:24px;}
+.plano.destaque .plano-per{color:rgba(255,255,255,.7);}
+.plano-feats{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.plano-feats li{display:flex;align-items:center;gap:10px;font-size:.87rem;color:rgba(255,255,255,.6);}
+.plano.destaque .plano-feats li{color:rgba(255,255,255,.9);}
+.plano-feats i{color:var(--orange);flex-shrink:0;}
+.plano.destaque .plano-feats i{color:#fff;}
+.btn-plano{display:block;text-align:center;padding:13px;border-radius:6px;font-size:.88rem;font-weight:600;text-decoration:none;transition:.3s;background:rgba(232,97,10,.15);color:var(--orange);}
+.btn-plano:hover{background:var(--orange);color:#fff;}
+.plano.destaque .btn-plano{background:#fff;color:var(--orange);}
+.plano.destaque .btn-plano:hover{background:var(--dark);color:#fff;}
+
+/* DEPOIMENTOS */
+.depoi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.dcard{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:28px;transition:.3s;}
+.dcard:hover{border-color:var(--orange);}
+.dcard-result{display:inline-flex;align-items:center;gap:6px;background:rgba(232,97,10,.15);color:var(--orange);font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:4px;margin-bottom:14px;letter-spacing:.06em;}
+.dcard-text{font-size:.9rem;color:rgba(255,255,255,.65);line-height:1.8;font-style:italic;margin-bottom:18px;}
+.dcard-name{font-size:.88rem;font-weight:600;color:#fff;}
+.dcard-info{font-size:.75rem;color:rgba(255,255,255,.4);}
+
+/* FAQ */
+.faq-list{max-width:740px;margin:48px auto 0;display:flex;flex-direction:column;gap:10px;}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.08);padding:22px 0;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:500;font-size:.95rem;color:#fff;user-select:none;}
+.faq-q i{color:var(--orange);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{display:none;padding-top:14px;font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.8;}
+.faq-item.open .faq-a{display:block;}
+
+/* CONTATO */
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:56px;}
+.ci-item{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.ci-icon{width:40px;height:40px;background:rgba(232,97,10,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--orange);flex-shrink:0;}
+.ci-label{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;display:block;}
+.ci-text{font-size:.88rem;color:rgba(255,255,255,.7);}
+.form-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:36px;}
+.fg{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.fg label{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{padding:13px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;font-family:'Inter',sans-serif;font-size:.93rem;color:#fff;transition:border .3s;}
+.fg input::placeholder{color:rgba(255,255,255,.3);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--orange);}
+.fg select option{background:var(--dark2);}
+.fg textarea{resize:vertical;min-height:80px;}
+.btn-wpp{width:100%;background:#25d366;color:#fff;padding:15px;border-radius:8px;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.3s;margin-top:8px;}
+.btn-wpp:hover{background:#1da851;}
+
+footer{background:var(--dark2);padding:64px 6% 28px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.foot-brand p{font-size:.88rem;color:rgba(255,255,255,.35);line-height:1.8;margin-top:14px;max-width:240px;}
+.foot-col h5{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-col ul a{font-size:.88rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s;}
+.foot-col ul a:hover{color:var(--orange);}
+.foot-bot{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.foot-bot p{font-size:.78rem;color:rgba(255,255,255,.25);}
+.soc-row{display:flex;gap:10px;}
+.soc-a{width:36px;height:36px;border-radius:6px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);text-decoration:none;transition:.3s;}
+.soc-a:hover{background:var(--orange);border-color:var(--orange);color:#fff;}
+.wa-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:999;transition:transform .3s;}
+.wa-float:hover{transform:scale(1.1);}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:130px 6% 80px;}
+  .sobre-grid{grid-template-columns:1fr;}
+  .sobre-img-wrap{display:none;}
+  .espec-grid{grid-template-columns:1fr 1fr;}
+  .macros-inner{grid-template-columns:1fr 1fr;}
+  .proc-steps{flex-direction:column;gap:24px;}
+  .proc-steps::before{display:none;}
+  .planos-grid{grid-template-columns:1fr 1fr;}
+  .depoi-grid{grid-template-columns:1fr 1fr;}
+  .contato-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-btn{display:none;}
+  .ham{display:flex;}
+  .espec-grid{grid-template-columns:1fr;}
+  .planos-grid{grid-template-columns:1fr;}
+  .depoi-grid{grid-template-columns:1fr;}
+  .macros-inner{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .foot-bot{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<a href="javascript:history.back()" class="btn-voltar" aria-label="Voltar"><i class="ri-arrow-left-line"></i> Voltar</a>
+
+<nav id="nav" aria-label="Navegação principal">
+  <a href="#" class="nav-logo">Felipe<span>Ramos</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-btn">Agendar Consulta</a>
+  <button class="ham" id="ham" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob" id="mob" role="dialog" aria-label="Menu mobile">
+  <button class="mob-close" id="mob-close" aria-label="Fechar menu"><i class="ri-close-line"></i></button>
+  <a href="#sobre" onclick="cM()">Sobre</a>
+  <a href="#especialidades" onclick="cM()">Especialidades</a>
+  <a href="#planos" onclick="cM()">Planos</a>
+  <a href="#depoimentos" onclick="cM()">Depoimentos</a>
+  <a href="#contato" onclick="cM()">Agendar</a>
+</div>
+
+<section class="hero" aria-label="Apresentação">
+  <div class="hero-left">
+    <div class="hero-pill"><i class="ri-award-line"></i> Nutricionista Esportivo · CRN 1/78901 · Recife PE</div>
+    <h1 class="hero-title">Nutrição que<br>transforma <span>performance</span><br>em resultado.</h1>
+    <p class="hero-text">Especialista em nutrição esportiva, hipertrofia e emagrecimento para atletas amadores e de alto rendimento. Ciência aplicada ao seu objetivo.</p>
+    <div class="hero-btns">
+      <a href="#contato" class="btn-ora"><i class="ri-calendar-line"></i> Agendar Consulta</a>
+      <a href="#sobre" class="btn-ghost"><i class="ri-arrow-down-line"></i> Saiba mais</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>8+</strong><span>Anos de experiência</span></div>
+      <div class="stat"><strong>700+</strong><span>Atletas atendidos</span></div>
+      <div class="stat"><strong>95%</strong><span>Atingem o objetivo</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=1000&fit=crop&auto=format" alt="Dr. Felipe Ramos — Nutricionista Esportivo" loading="eager">
+  </div>
+</section>
+
+<div class="macros">
+  <div class="macros-inner">
+    <div class="macro-box"><div class="macro-pct">30%</div><div class="macro-name">Proteína</div><p class="macro-desc">Recuperação muscular, síntese proteica e composição corporal ideal.</p></div>
+    <div class="macro-box"><div class="macro-pct">50%</div><div class="macro-name">Carboidratos</div><p class="macro-desc">Energia para treinos de alta intensidade e reposição de glicogênio.</p></div>
+    <div class="macro-box"><div class="macro-pct">20%</div><div class="macro-name">Gorduras</div><p class="macro-desc">Regulação hormonal, absorção de vitaminas e saúde articular.</p></div>
+  </div>
+</div>
+
+<section id="sobre">
+  <div class="sec-inner">
+    <div class="sobre-grid">
+      <div class="sobre-img-wrap">
+        <img src="https://images.unsplash.com/photo-1530822847156-5df684ec5933?w=700&h=900&fit=crop&auto=format" alt="Dr. Felipe Ramos" loading="lazy">
+        <div class="sobre-badge"><strong>8+</strong><span>Anos de exp.</span></div>
+      </div>
+      <div>
+        <div class="sec-tag">Sobre mim</div>
+        <h2 class="sec-h">Dr. <em>Felipe Ramos</em></h2>
+        <p style="font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.9;margin-bottom:14px;">Nutricionista esportivo com 8 anos de experiência atendendo atletas amadores e profissionais. Especializado em otimização de composição corporal, periodização nutricional e suplementação baseada em evidências.</p>
+        <p style="font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.9;">Meu método combina ciência do esporte com individualização: cada protocolo é construído para o seu corpo, seu treino e sua vida.</p>
+        <div class="creds">
+          <div class="cred"><i class="ri-graduation-cap-line"></i> Nutrição — UFPE (2016)</div>
+          <div class="cred"><i class="ri-award-line"></i> Especialização em Nutrição Esportiva — SBME</div>
+          <div class="cred"><i class="ri-trophy-line"></i> Nutricionista oficial — equipes de atletismo e crossfit</div>
+          <div class="cred"><i class="ri-id-card-line"></i> CRN 1/78901 — Ativo</div>
+        </div>
+        <a href="#contato" class="btn-ora" style="width:fit-content;margin-top:24px;display:inline-flex;"><i class="ri-calendar-line"></i> Agendar consulta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="especialidades" class="bg-dark2">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Especialidades</div><h2 class="sec-h">Onde eu posso <em>ajudar</em></h2><p class="sec-sub">Protocolos baseados em ciência para cada modalidade e objetivo.</p></div>
+    <div class="espec-grid">
+      <div class="espec-box"><i class="ri-run-line"></i><h4>Emagrecimento com Performance</h4><p>Redução de gordura corporal sem perda de massa muscular, mantendo energia e rendimento nos treinos.</p></div>
+      <div class="espec-box"><i class="ri-muscle-line"></i><h4>Hipertrofia Muscular</h4><p>Protocolos de ganho de massa com periodização nutricional e estratégias de refeed e ciclagem de carboidratos.</p></div>
+      <div class="espec-box"><i class="ri-heart-pulse-line"></i><h4>Endurance & Corrida</h4><p>Nutrição para corredores, triatletas e esportes de longa duração: carbo-loading, hidratação e suplementação.</p></div>
+      <div class="espec-box"><i class="ri-boxing-line"></i><h4>Crossfit & Funcionais</h4><p>Otimização para treinos HIIT, Crossfit e funcionais de alta intensidade com foco em recuperação.</p></div>
+      <div class="espec-box"><i class="ri-scales-3-line"></i><h4>Recomposição Corporal</h4><p>Perda de gordura e ganho muscular simultâneos com estratégias avançadas de nutrição periódica.</p></div>
+      <div class="espec-box"><i class="ri-capsule-line"></i><h4>Suplementação</h4><p>Orientação baseada em evidências sobre suplementos: whey, creatina, cafeína, beta-alanina e mais.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos" class="light-section">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Planos</div><h2 class="sec-h" style="color:var(--dark);">Seu protocolo <em>personalizado</em></h2><p class="sec-sub" style="color:#6b5a4a;">Escolha o plano ideal para seu objetivo e nível de comprometimento.</p></div>
+    <div class="planos-grid" style="margin-top:56px;">
+      <div class="plano"><div class="plano-badge">Básico</div><div class="plano-preco">R$ 320</div><div class="plano-per">consulta avulsa</div><ul class="plano-feats"><li><i class="ri-check-line"></i> Avaliação nutricional</li><li><i class="ri-check-line"></i> Protocolo alimentar</li><li><i class="ri-check-line"></i> Orientação de suplementação</li><li><i class="ri-check-line"></i> Retorno em 30 dias</li></ul><a href="#contato" class="btn-plano">Começar</a></div>
+      <div class="plano destaque"><div class="plano-badge">Performance</div><div class="plano-preco">R$ 560</div><div class="plano-per">por mês · 2 consultas</div><ul class="plano-feats"><li><i class="ri-check-line"></i> 2 consultas/mês</li><li><i class="ri-check-line"></i> Protocolo por treino</li><li><i class="ri-check-line"></i> Suporte WhatsApp</li><li><i class="ri-check-line"></i> Ajustes semanais</li><li><i class="ri-check-line"></i> Análise de exames</li></ul><a href="#contato" class="btn-plano">Começar</a></div>
+      <div class="plano"><div class="plano-badge">Elite</div><div class="plano-preco">R$ 980</div><div class="plano-per">por mês · acesso total</div><ul class="plano-feats"><li><i class="ri-check-line"></i> Consultas ilimitadas</li><li><i class="ri-check-line"></i> Periodização completa</li><li><i class="ri-check-line"></i> Suporte diário</li><li><i class="ri-check-line"></i> Bioimpedância</li><li><i class="ri-check-line"></i> Gestão de competição</li></ul><a href="#contato" class="btn-plano">Começar</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Depoimentos</div><h2 class="sec-h">Resultados <em>reais</em></h2></div>
+    <div class="depoi-grid">
+      <div class="dcard"><div class="dcard-result"><i class="ri-arrow-down-line"></i> −14kg em 16 semanas</div><p class="dcard-text">"Protocolo cirúrgico. Emagreci 14kg mantendo toda a massa muscular. Dr. Felipe sabe exatamente o que está fazendo."</p><div class="dcard-name">Rodrigo T.</div><div class="dcard-info">Atleta amador de Crossfit</div></div>
+      <div class="dcard"><div class="dcard-result"><i class="ri-arrow-up-line"></i> +7kg de massa em 5 meses</div><p class="dcard-text">"Hipertrofiei de verdade pela primeira vez. Entendi que o problema nunca foi o treino — era a nutrição."</p><div class="dcard-name">Lucas M.</div><div class="dcard-info">Praticante de musculação</div></div>
+      <div class="dcard"><div class="dcard-result"><i class="ri-timer-line"></i> PR nos 42km</div><p class="dcard-text">"A periodização nutricional para a maratona foi transformadora. Bati meu recorde pessoal com energia sobrando."</p><div class="dcard-name">Ana C.</div><div class="dcard-info">Corredora — Maratona Recife</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-dark2">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Dúvidas</div><h2 class="sec-h">Perguntas <em>frequentes</em></h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>A nutrição esportiva é só para atletas profissionais?</span><i class="ri-add-line"></i></div><div class="faq-a">Não. A maioria dos meus pacientes são praticantes amadores de musculação, corrida, crossfit e outros esportes. Qualquer pessoa que treina pode se beneficiar de um protocolo nutricional adequado.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Vou precisar usar suplementos?</span><i class="ri-add-line"></i></div><div class="faq-a">Depende do seu objetivo e da análise individual. A suplementação é uma ferramenta complementar — não obrigatória. Quando recomendada, sempre com base em evidências científicas, e você decide se quer ou não usar.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Como funciona o atendimento online?</span><i class="ri-add-line"></i></div><div class="faq-a">Idêntico ao presencial em qualidade. Fazemos a consulta por videochamada, você recebe o protocolo digitalizado e tem suporte por WhatsApp entre as sessões.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="tFaq(this.parentElement)"><span>Em quanto tempo vejo resultados?</span><i class="ri-add-line"></i></div><div class="faq-a">Os primeiros resultados costumam aparecer em 3 a 6 semanas, dependendo do objetivo. Transformações de composição corporal significativas geralmente ocorrem entre 8 e 16 semanas.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="sec-inner">
+    <div class="center"><div class="sec-tag">Contato</div><h2 class="sec-h">Pronto para <em>evoluir?</em></h2></div>
+    <div class="contato-grid">
+      <div>
+        <p style="font-size:.95rem;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:28px;">Atendo presencialmente em Recife e online para todo o Brasil. Respondo em até 24 horas.</p>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-whatsapp-line"></i></div><div><span class="ci-label">WhatsApp</span><span class="ci-text">(81) 9 9627-3630</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-mail-line"></i></div><div><span class="ci-label">E-mail</span><span class="ci-text">felipe@feliperamos.com.br</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-map-pin-line"></i></div><div><span class="ci-label">Consultório</span><span class="ci-text">Av. Boa Viagem, 1200 · Recife – PE</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="ri-time-line"></i></div><div><span class="ci-label">Horários</span><span class="ci-text">Seg–Sex: 7h–20h · Sáb: 8h–14h</span></div></div>
+      </div>
+      <div class="form-box">
+        <div class="fg"><label>Nome</label><input type="text" id="cNome" placeholder="Seu nome completo"></div>
+        <div class="fg"><label>WhatsApp</label><input type="tel" id="cTel" placeholder="(81) 9 9999-9999"></div>
+        <div class="fg"><label>Modalidade de treino</label>
+          <select id="cMod"><option value="">Selecione...</option><option>Musculação / Hipertrofia</option><option>Corrida / Endurance</option><option>Crossfit / Funcionais</option><option>Natação</option><option>Ciclismo</option><option>Esportes coletivos</option><option>Outro</option></select>
+        </div>
+        <div class="fg"><label>Objetivo principal</label>
+          <select id="cObj"><option value="">Selecione...</option><option>Emagrecimento</option><option>Hipertrofia / Ganho muscular</option><option>Recomposição corporal</option><option>Performance / PR</option><option>Saúde geral</option></select>
+        </div>
+        <div class="fg"><label>Mensagem (opcional)</label><textarea id="cMsg" placeholder="Conte sobre seu treino atual e objetivos..."></textarea></div>
+        <button class="btn-wpp" onclick="enviarWpp()"><i class="ri-whatsapp-line"></i> Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;">Felipe<span style="color:var(--orange)">Ramos</span></a>
+      <p>Nutrição esportiva baseada em evidências para quem leva performance a sério.</p>
+    </div>
+    <div class="foot-col"><h5>Navegação</h5><ul><li><a href="#sobre">Sobre</a></li><li><a href="#especialidades">Especialidades</a></li><li><a href="#planos">Planos</a></li><li><a href="#depoimentos">Depoimentos</a></li></ul></div>
+    <div class="foot-col"><h5>Contato</h5><ul><li><a href="https://wa.me/5581996273630">(81) 9 9627-3630</a></li><li><a href="mailto:felipe@feliperamos.com.br">felipe@feliperamos.com.br</a></li><li><a href="#">Recife – PE</a></li><li><a href="#">CRN 1/78901</a></li></ul></div>
+  </div>
+  <div class="foot-bot">
+    <p>&copy; 2026 Dr. Felipe Ramos · CRN 1/78901 · Todos os direitos reservados · Desenvolvido pela <strong>TechCoDesign</strong> · (81) 9 9627-3630</p>
+    <div class="soc-row">
+      <a href="#" class="soc-a" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+      <a href="https://wa.me/5581996273630" class="soc-a" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5581996273630" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var ham=document.getElementById('ham');
+  var mob=document.getElementById('mob');
+  var mobClose=document.getElementById('mob-close');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>60);});
+  function openM(){mob.classList.add('open');document.body.style.overflow='hidden';ham.setAttribute('aria-expanded','true');}
+  function closeM(){mob.classList.remove('open');document.body.style.overflow='';ham.setAttribute('aria-expanded','false');}
+  ham.addEventListener('click',openM);
+  mobClose.addEventListener('click',closeM);
+  window.cM=closeM;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(!h||h==='#')return;var el=document.querySelector(h);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}});});
+  window.tFaq=function(item){var o=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!o)item.classList.add('open');};
+  window.enviarWpp=function(){
+    var nome=document.getElementById('cNome').value.trim();
+    var tel=document.getElementById('cTel').value.trim();
+    var mod=document.getElementById('cMod').value;
+    var obj=document.getElementById('cObj').value;
+    var msg=document.getElementById('cMsg').value.trim();
+    if(!nome){alert('Por favor, informe seu nome.');return;}
+    if(!tel){alert('Por favor, informe seu WhatsApp.');return;}
+    var txt='*⚡ Agendamento — Dr. Felipe Ramos | Nutrição Esportiva*'
+      +'%0A%0A*Nome:* '+encodeURIComponent(nome)
+      +'%0A*WhatsApp:* '+encodeURIComponent(tel)
+      +(mod?'%0A*Modalidade de treino:* '+encodeURIComponent(mod):'')
+      +(obj?'%0A*Objetivo:* '+encodeURIComponent(obj):'')
+      +(msg?'%0A%0A*Sobre meu treino:*%0A'+encodeURIComponent(msg):'')
+      +'%0A%0A_Aguardo contato. Obrigado!_';
+    window.open('https://wa.me/5581996273630?text='+txt,'_blank');
+  };
+})();
+</script>
+</body>
+</html>
